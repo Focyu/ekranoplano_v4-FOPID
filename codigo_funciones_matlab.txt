@@ -1,7 +1,7 @@
 ==========================================================
 REPORTE DE CÓDIGO INTERNO - MATLAB FUNCTIONS
 Modelo: FOpid_RL
-Fecha: 24-Nov-2026 12:06:31
+Fecha: 02-Dec-2026 08:44:36
 ==========================================================
 
 ----------------------------------------------------------
@@ -912,360 +912,246 @@ end
 % end
 
 ----------------------------------------------------------
-BLOQUE [18]: FOpid_RL/Subsystem2/MATLAB Function - fopid_roll
+BLOQUE [18]: FOpid_RL/Subsystem-AlturaFOPID_RL/MATLAB Function
 ----------------------------------------------------------
-function u= fopid_roll(e, y, kp, ki, kd)
-
+function [theta_sp, u_elev, params_log] = FOPID_RBF_Controller(e_h, y_h, y_p)
 %#codegen
-% FOPI^lambda D discreto - ALTURA
-% e : error de altura
-% y : medicion de altura
-% u : referencia de pitch (theta_sp)
+% ========================================================================
+% FOPID-RBF cascada Altura -> Pitch  (versión RÁPIDA para Simulink)
+%
+% IMPORTANTE (evita t en notación científica / sim lenta):
+%   1) En el bloque MATLAB Function:
+%        Sample Time = 0.01
+%   2) En Configuration Parameters:
+%        Solver type  = Fixed-step
+%        Solver       = ode4 (Runge-Kutta)  o  discrete (sin estados continuos)
+%        Fixed-step size = 0.01
+%   3) NO uses Variable-step (ode45/ode23) con este bloque: lo evaluará
+%      miles de veces por segundo de simulación.
+% ========================================================================
 
-mu     = 0.9;
-lambda = 0.7;
-Ts     = 0.01;
-wc     = 1.0;
-u_min  = -0.1;
-u_max  =  0.1;
+Ts = 0.01;
+L  = 5;   % memoria GL (12 basta; 15 era más caro sin ganar mucho)
 
-alpha = wc / tan(wc * Ts / 2);
+% [Kp Ki Kd lambda mu]
+base_h  = [ 0.25,  0.05,  0.08, 0.92, 0.70];
+lim_h   = [ 0.08,  0.02,  0.03, 0.10, 0.10];
+sgn_h   =  1.0;
+u_max_h =  0.150;
 
-KP = kp;
-KD = kd * (alpha^mu);
-KI = ki * (alpha^(-lambda));
+base_p  = [-1.40, -0.10, -0.08, 0.95, 0.85];
+lim_p   = [ 0.25,  0.03,  0.03, 0.10, 0.10];
+sgn_p   = -1.0;
+u_max_p =  0.205;
 
-f0 = 1;
-f1 = -2*mu;
-f2 = 2*mu^2;
-f3 = (-4*mu^3)/3 - (2*mu)/3;
-f4 = (2*mu^4)/3 + (4*mu^2)/3;
-f5 = (-4*mu^5)/15 - (4*mu^3)/3 - (2*mu)/5;
-
-lm = 1 - lambda;
-g0 = 1;
-g1 = -2*lm;
-g2 = 2*lm^2;
-g3 = (-4*lm^3)/3 - (2*lm)/3;
-g4 = (2*lm^4)/3 + (4*lm^2)/3;
-g5 = (-4*lm^5)/15 - (4*lm^3)/3 - (2*lm)/5;
-
-% Actualizacion de historias
-
-
-persistent e1 e2 e3 e4 e5 e6 e7
-persistent y1 y2 y3 y4 y5 y6 y7
-persistent sumI u_prev u_prev2
-% 
-if isempty(e1)
-    e1 = 0; e2 = 0; e3 = 0; e4 = 0; e5 = 0; e6 = 0; e7 = 0;
-    y1 = 0; y2 = 0; y3 = 0; y4 = 0; y5 = 0; y6 = 0; y7 = 0;
-    sumI = 0;
-    u_prev = 0;
-    u_prev2 = 0;
-end
-
-% 
-% 
-% e7 = e6; e6 = e5; e5 = e4; e4 = e3; e3 = e2; e2 = e1; e1 = e;
-% y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
-
-% Derivada fraccional sobre la medicion
-sumD = KD * ( ...
-    f0*(y  - 2*y1 + y2) ...
-    + f1*(y1 - 2*y2 + y3) ...
-    + f2*(y2 - 2*y3 + y4) ...
-    + f3*(y3 - 2*y4 + y5) ...
-    + f4*(y4 - 2*y5 + y6) ...
-    + f5*(y5 - 2*y6 + y7) );
-
-
-
-% Integral fraccional sobre el error
-sumI = KI * ( ...
-    g0*(e  + 2*e1 + e2) ...
-    + g1*(e1 + 2*e2 + e3) ...
-    + g2*(e2 + 2*e3 + e4) ...
-    + g3*(e3 + 2*e4 + e5) ...
-    + g4*(e4 + 2*e5 + e6) ...
-    + g5*(e5 + 2*e6 + e7) );
-
-% Salida final
-
-u_raw = u_prev + KP*(e - e1) + sumD + sumI;
-u = max(min(u_raw, u_max), u_min);
-
-u_prev2 = u_prev;
-u_prev  = u;
-
-e7 = e6; e6 = e5; e5 = e4; e4 = e3; e3 = e2; e2 = e1; e1 = e;
-y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
-
-end
-
-
-----------------------------------------------------------
-BLOQUE [19]: FOpid_RL/Subsystem3/MATLAB Function - fopid_yaw
-----------------------------------------------------------
-function u= fopid_yaw(e, y, kp, ki, kd)
-
-%#codegen
-% FOPI^lambda D discreto - ALTURA
-% e : error de altura
-% y : medicion de altura
-% u : referencia de pitch (theta_sp)
-
-mu     = 0.5;
-lambda = 0.7;
-Ts     = 0.01;
-wc     = 1.0;
-u_min  = -0.09;
-u_max  =  0.09;
-
-alpha = wc / tan(wc * Ts / 2);
-
-KP = kp;
-KD = kd * (alpha^mu);
-KI = ki * (alpha^(-lambda));
-
-f0 = 1;
-f1 = -2*mu;
-f2 = 2*mu^2;
-f3 = (-4*mu^3)/3 - (2*mu)/3;
-f4 = (2*mu^4)/3 + (4*mu^2)/3;
-f5 = (-4*mu^5)/15 - (4*mu^3)/3 - (2*mu)/5;
-
-lm = 1 - lambda;
-g0 = 1;
-g1 = -2*lm;
-g2 = 2*lm^2;
-g3 = (-4*lm^3)/3 - (2*lm)/3;
-g4 = (2*lm^4)/3 + (4*lm^2)/3;
-g5 = (-4*lm^5)/15 - (4*lm^3)/3 - (2*lm)/5;
-
-% Actualizacion de historias
-
-
-persistent e1 e2 e3 e4 e5 e6 e7
-persistent y1 y2 y3 y4 y5 y6 y7
-persistent sumI u_prev u_prev2
-% 
-if isempty(e1)
-    e1 = 0; e2 = 0; e3 = 0; e4 = 0; e5 = 0; e6 = 0; e7 = 0;
-    y1 = 0; y2 = 0; y3 = 0; y4 = 0; y5 = 0; y6 = 0; y7 = 0;
-    sumI = 0;
-    u_prev = 0;
-    u_prev2 = 0;
-end
-
-% 
-% 
-% e7 = e6; e6 = e5; e5 = e4; e4 = e3; e3 = e2; e2 = e1; e1 = e;
-% y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
-
-% Derivada fraccional sobre la medicion
-sumD = KD * ( ...
-    f0*(y  - 2*y1 + y2) ...
-    + f1*(y1 - 2*y2 + y3) ...
-    + f2*(y2 - 2*y3 + y4) ...
-    + f3*(y3 - 2*y4 + y5) ...
-    + f4*(y4 - 2*y5 + y6) ...
-    + f5*(y5 - 2*y6 + y7) );
-
-
-
-% Integral fraccional sobre el error
-sumI = KI * ( ...
-    g0*(e  + 2*e1 + e2) ...
-    + g1*(e1 + 2*e2 + e3) ...
-    + g2*(e2 + 2*e3 + e4) ...
-    + g3*(e3 + 2*e4 + e5) ...
-    + g4*(e4 + 2*e5 + e6) ...
-    + g5*(e5 + 2*e6 + e7) );
-
-% Salida final
-
-u_raw = u_prev + KP*(e - e1) + sumD + sumI;
-u = max(min(u_raw, u_max), u_min);
-
-u_prev2 = u_prev;
-u_prev  = u;
-
-e7 = e6; e6 = e5; e5 = e4; e4 = e3; e3 = e2; e2 = e1; e1 = e;
-y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
-
-end
-
-
-----------------------------------------------------------
-BLOQUE [20]: FOpid_RL/Subsystem-AlturaFOPID_RL/MATLAB Function
-----------------------------------------------------------
-function [u_h, u_p, params_log] = FOPID_RBF_Controller(e_h, y_h, e_p, y_p)
-%#codegen
-Ts = 0.01; % Tiempo de muestreo (asegúrate de tener ZOH o Sample Time = 0.01)
-L  = 15;   % Memoria corta Grünwald-Letnikov (15 muestras)
-
-% --- 1. GANANCIAS BASE EXACTAS DE TU EKRANOPLANO ---
-% Lazo de Altura (Positivo): [Kp_h, Ki_h, Kd_h, lambda_h, mu_h]
-% Añadimos Kd_h = 0.05 fraccionario para mejorar el amortiguamiento frente al PI
-base_h = [0.50, 0.10, 0.05, 0.92, 0.70];
-lim_h  = [0.20, 0.05, 0.04, 0.20, 0.20]; % Variación máx permitida a la RBF
-sgn_h  =  1.0; % Signo de la planta en lazo de altura
-
-% Lazo Interno de Elevador / Pitch (Negativo): [Kp_p, Ki_p, Kd_p, lambda_p, mu_p]
-base_p = [-0.90, -0.08, -0.01, 0.95, 0.85];
-lim_p  = [ 0.30,  0.04,  0.01, 0.20, 0.20]; % Variación máx permitida a la RBF
-sgn_p  = -1.0; % Signo invertido por convención de elevador
-
-% Límites de saturación de tus actuadores / salidas de lazo
-u_max_h = 0.50; % Ajusta si este lazo va a theta_ref o directo a superficie
-u_max_p = 0.35; % Límite de deflexión del elevador (rad)
-
-% --- 2. MEMORIA PERSISTENTE ---
 persistent init_done
 persistent eh_buf ep_buf int_eh int_ep
 persistent Wc_h Wc_p Wi_h Wi_p
-persistent yh_prev yp_prev uh_prev up_prev
+persistent uh_prev up_prev
+persistent jhat_h jhat_p
+persistent freeze_h freeze_p ema_h ema_p bad_h bad_p
+persistent cD_h cI_h cD_p cI_p lam_h_prev mu_h_prev lam_p_prev mu_p_prev
+persistent Ts_pow_h Ts_pow_p
 
 if isempty(init_done)
     init_done = true;
-    eh_buf = zeros(L, 1);
-    ep_buf = zeros(L, 1);
-    int_eh = 0;
-    int_ep = 0;
-    
-    % Pesos RBF (7 neuronas x 5 parámetros FOPID) inicializados en 0
-    % Así en t=0 el controlador arranca exactamente con tus ganancias base
-    Wc_h = zeros(7, 5);
-    Wc_p = zeros(7, 5);
-    
-    % Pesos del Identificador Jacobiano
-    Wi_h =  0.5 * ones(7, 1);
-    Wi_p = -0.5 * ones(7, 1);
-    
-    yh_prev = y_h; yp_prev = y_p;
-    uh_prev = 0;   up_prev = 0;
+    eh_buf = zeros(L,1);
+    ep_buf = zeros(L,1);
+    int_eh = 0; int_ep = 0;
+    Wc_h = zeros(7,5); Wc_p = zeros(7,5);
+    Wi_h =  0.4*ones(7,1);
+    Wi_p = -0.4*ones(7,1);
+    uh_prev = 0; up_prev = 0;
+    jhat_h = 0.4; jhat_p = 0.4;
+    freeze_h = false; freeze_p = false;
+    ema_h = abs(e_h); ema_p = 0;
+    bad_h = 0; bad_p = 0;
+    cD_h = zeros(L,1); cI_h = zeros(L,1);
+    cD_p = zeros(L,1); cI_p = zeros(L,1);
+    lam_h_prev = -1; mu_h_prev = -1;
+    lam_p_prev = -1; mu_p_prev = -1;
+    Ts_pow_h = [1; 1];  % [Ts^(-mu); Ts^lam]
+    Ts_pow_p = [1; 1];
 end
 
-% Actualizar buffers FIFO de error
+% ---- Altura -> theta_sp ----
 eh_buf = [e_h; eh_buf(1:L-1)];
+[theta_sp, params_h, Wc_h, Wi_h, int_eh, jhat_h, freeze_h, ema_h, bad_h, ...
+ cD_h, cI_h, lam_h_prev, mu_h_prev, Ts_pow_h] = step_fast( ...
+    e_h, y_h, uh_prev, eh_buf, int_eh, Wc_h, Wi_h, ...
+    base_h, lim_h, sgn_h, u_max_h, Ts, L, ...
+    jhat_h, freeze_h, ema_h, bad_h, ...
+    cD_h, cI_h, lam_h_prev, mu_h_prev, Ts_pow_h);
+
+% ---- Pitch -> elevador ----
+e_p = theta_sp - y_p;
 ep_buf = [e_p; ep_buf(1:L-1)];
+if ema_p == 0
+    ema_p = abs(e_p);
+end
+[u_elev, params_p, Wc_p, Wi_p, int_ep, jhat_p, freeze_p, ema_p, bad_p, ...
+ cD_p, cI_p, lam_p_prev, mu_p_prev, Ts_pow_p] = step_fast( ...
+    e_p, y_p, up_prev, ep_buf, int_ep, Wc_p, Wi_p, ...
+    base_p, lim_p, sgn_p, u_max_p, Ts, L, ...
+    jhat_p, freeze_p, ema_p, bad_p, ...
+    cD_p, cI_p, lam_p_prev, mu_p_prev, Ts_pow_p);
 
-% --- 3. EJECUCIÓN DE LOS DOS LAZOS ---
-[u_h, params_h, Wc_h, Wi_h, int_eh] = step_loop_rbf( ...
-    e_h, y_h, yh_prev, uh_prev, eh_buf, int_eh, ...
-    Wc_h, Wi_h, base_h, lim_h, sgn_h, u_max_h, Ts, L);
-
-[u_p, params_p, Wc_p, Wi_p, int_ep] = step_loop_rbf( ...
-    e_p, y_p, yp_prev, up_prev, ep_buf, int_ep, ...
-    Wc_p, Wi_p, base_p, lim_p, sgn_p, u_max_p, Ts, L);
-
-yh_prev = y_h; yp_prev = y_p;
-uh_prev = u_h; up_prev = u_p;
-
-% Vector 10x1 para graficar evolución de parámetros en el Scope
-params_log = [params_h(:); params_p(:)];
+uh_prev = theta_sp;
+up_prev = u_elev;
+params_log = [params_h(:); double(freeze_h); params_p(:); double(freeze_p)];
 end
 
 %% ========================================================================
-% FUNCIÓN INTERNA: Adaptación RBF-NN + Operador Fraccionario GL
-%% ========================================================================
-function [u, params, Wc, Wi, int_e] = step_loop_rbf( ...
-    e, y, ~, u_prev, e_buf, int_e, Wc, Wi, base_p, lim_p, sgn, u_max, Ts, L)
+function [u, params, Wc, Wi, int_e, jhat, freeze, ema_abs, bad_cnt, ...
+          cD, cI, lam_prev, mu_prev, Ts_pow] = step_fast( ...
+    e, y, u_prev, e_buf, int_e, Wc, Wi, base_p, lim_p, sgn, u_max, Ts, L, ...
+    jhat, freeze, ema_abs, bad_cnt, cD, cI, lam_prev, mu_prev, Ts_pow)
 
-de = (e_buf(1) - e_buf(2)) / Ts;
-
-% Entradas normalizadas a la red RBF [-1, 1]
-x_in = [tanh(e * 2.5); tanh(de * 0.5); tanh(u_prev / u_max)];
+% RBF (7 neuronas) — centros fijos, 3 entradas
+de = (e_buf(1) - e_buf(2)) * (1/Ts);
+x1 = tanh(e * 2.5);
+x2 = tanh(de * 0.4);
+x3 = tanh(u_prev / max(u_max, 1e-3));
 
 c_centers = [-1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0];
-sigma = 0.65;
-
-phi = zeros(7, 1);
+inv2s2 = 1.0 / (2 * 0.70 * 0.70);   % 1/(2*sigma^2)
+phi = zeros(7,1);
 for j = 1:7
-    dist_sq = (x_in(1) - c_centers(j))^2 + ...
-              (x_in(2) - c_centers(j))^2 + ...
-              (x_in(3) - c_centers(j))^2;
-    phi(j) = exp(-dist_sq / (2 * sigma^2));
+    d1 = x1 - c_centers(j);
+    d2 = x2 - c_centers(j);
+    d3 = x3 - c_centers(j);
+    phi(j) = exp(-(d1*d1 + d2*d2 + d3*d3) * inv2s2);
+end
+phi_n = sqrt(phi.' * phi) + 1e-3;
+
+% Identificador Jacobiano (lento)
+y_hat = Wi.' * phi;
+e_id  = y - y_hat;
+if abs(e_id) > 0.002
+    Wi = Wi + 0.03 * e_id * phi - 0.004 * Wi;
+    for k = 1:7
+        if Wi(k) >  2, Wi(k) =  2; end
+        if Wi(k) < -2, Wi(k) = -2; end
+    end
+end
+j_raw = abs(Wi.' * phi) + 0.08;
+if j_raw > 1.2, j_raw = 1.2; end
+if j_raw < 0.08, j_raw = 0.08; end
+jhat  = 0.95 * jhat + 0.05 * j_raw;
+dy_du = sgn * jhat;
+
+% Supervisor
+ema_abs = 0.995 * ema_abs + 0.005 * abs(e);
+if abs(e) > 1.8 * max(ema_abs, 1e-3) && abs(e) > 0.02
+    bad_cnt = bad_cnt + 1;
+else
+    bad_cnt = max(bad_cnt - 1, 0);
+end
+if bad_cnt > 40
+    freeze = true;
+    Wc = 0.98 * Wc;
+elseif bad_cnt == 0
+    freeze = false;
 end
 
-% --- A. IDENTIFICADOR ONLINE DEL JACOBIANO (dy/du) ---
-y_hat = dot(Wi, phi);
-e_id  = y - y_hat;
-Wi    = Wi + 0.10 * e_id * phi - 0.001 * Wi;
-
-% Magnitud de sensibilidad con el signo correcto de la planta (sgn)
-dy_du = sgn * max(min(abs(dot(Wi, phi)) + 0.05, 1.5), 0.05);
-
-% --- B. CÁLCULO DE GANANCIAS Y ÓRDENES FRACCIONARIOS ---
-raw_net = (Wc' * phi)'; 
+% Parámetros FOPID
+raw_net = (Wc.' * phi).';   % 1x5
 delta_p = lim_p .* tanh(raw_net);
 params  = base_p + delta_p;
 
-% Asegurar que Kp, Ki, Kd mantengan siempre su signo físico (positivo o negativo)
 if sgn > 0
-    Kp = max(params(1), 0.02);
-    Ki = max(params(2), 0.0);
-    Kd = max(params(3), 0.0);
+    Kp = params(1); if Kp < 0.05, Kp = 0.05; end
+    if Kp > base_p(1)+lim_p(1), Kp = base_p(1)+lim_p(1); end
+    Ki = params(2); if Ki < 0, Ki = 0; end
+    if Ki > base_p(2)+lim_p(2), Ki = base_p(2)+lim_p(2); end
+    Kd = params(3); if Kd < 0, Kd = 0; end
+    if Kd > base_p(3)+lim_p(3), Kd = base_p(3)+lim_p(3); end
 else
-    Kp = min(params(1), -0.02);
-    Ki = min(params(2),  0.0);
-    Kd = min(params(3),  0.0);
+    Kp = params(1); if Kp > -0.05, Kp = -0.05; end
+    if Kp < base_p(1)-lim_p(1), Kp = base_p(1)-lim_p(1); end
+    Ki = params(2); if Ki > 0, Ki = 0; end
+    if Ki < base_p(2)-lim_p(2), Ki = base_p(2)-lim_p(2); end
+    Kd = params(3); if Kd > 0, Kd = 0; end
+    if Kd < base_p(3)-lim_p(3), Kd = base_p(3)-lim_p(3); end
 end
-
-% Órdenes fraccionarios siempre positivos en [0.25, 1.30]
-lam = min(max(params(4), 0.25), 1.30);
-mu  = min(max(params(5), 0.25), 1.30);
+lam = params(4); if lam < 0.45, lam = 0.45; end; if lam > 1.15, lam = 1.15; end
+mu  = params(5); if mu  < 0.40, mu  = 0.40; end; if mu  > 1.05, mu  = 1.05; end
 params = [Kp, Ki, Kd, lam, mu];
 
-% --- C. OPERADORES FRACCIONARIOS (GRÜNWALD-LETNIKOV) ---
-% 1. Derivada Fraccionaria D^(mu) e(t)
+% Coeficientes GL: SOLO se recalculan si cambió el orden (clave de velocidad)
+if abs(mu - mu_prev) > 1e-4 || abs(lam - lam_prev) > 1e-4
+    cD = gl_weights(mu, L);
+    cI = gl_weights(-(lam - 1.0), L);
+    Ts_pow = [Ts^(-mu); Ts^lam];
+    mu_prev  = mu;
+    lam_prev = lam;
+end
+
+% Derivada e integral fraccionarias
 D_mu_e = 0;
-c_mu = 1.0;
-for j = 0:(L-1)
-    if j > 0
-        c_mu = c_mu * (1.0 - (1.0 + mu) / j);
-    end
-    D_mu_e = D_mu_e + c_mu * e_buf(j+1);
+I_gl   = 0;
+for j = 1:L
+    D_mu_e = D_mu_e + cD(j) * e_buf(j);
+    I_gl   = I_gl   + cI(j) * e_buf(j);
 end
-D_mu_e = max(min(D_mu_e * (Ts^(-mu)), 8.0), -8.0);
+D_mu_e = D_mu_e * Ts_pow(1);
+if D_mu_e >  6, D_mu_e =  6; end
+if D_mu_e < -6, D_mu_e = -6; end
 
-% 2. Integral Fraccionaria I^(lambda) e(t) con Anti-Windup
-int_e = max(min(int_e + e * Ts, 0.8), -0.8);
-I_gl = 0;
-c_lam = 1.0;
-alpha_int = -(lam - 1.0);
-for j = 0:(L-1)
-    if j > 0
-        c_lam = c_lam * (1.0 - (1.0 + alpha_int) / j);
-    end
-    I_gl = I_gl + c_lam * e_buf(j+1);
+int_e = int_e + e * Ts;
+if int_e >  0.6, int_e =  0.6; end
+if int_e < -0.6, int_e = -0.6; end
+if (u_prev >=  0.98*u_max && e*sgn > 0) || (u_prev <= -0.98*u_max && e*sgn < 0)
+    int_e = int_e - e * Ts;
 end
-I_lam_e = 0.75 * int_e + 0.25 * I_gl * (Ts^lam);
+I_lam_e = 0.80 * int_e + 0.20 * I_gl * Ts_pow(2);
 
-% --- D. LEY DE CONTROL TOTAL ---
-u_unsat = Kp * e + Ki * I_lam_e + Kd * D_mu_e;
-u = max(min(u_unsat, u_max), -u_max);
+u_unsat = Kp*e + Ki*I_lam_e + Kd*D_mu_e;
+if u_unsat >  u_max, u =  u_max;
+elseif u_unsat < -u_max, u = -u_max;
+else, u = u_unsat;
+end
 
-% --- E. APRENDIZAJE ONLINE DE PESOS RBF (Regla de la Cadena) ---
-d_lam_approx =  I_lam_e * log(Ts + 1e-4) * 0.1;
-d_mu_approx  = -D_mu_e  * log(Ts + 1e-4) * 0.1;
-sens = [e, I_lam_e, D_mu_e, Ki * d_lam_approx, Kd * d_mu_approx];
+% Aprendizaje (solo si no está congelado)
+if ~freeze
+    logTs = log(Ts + 1e-4);
+    d_lam =  I_lam_e * logTs * 0.05;
+    d_mu  = -D_mu_e  * logTs * 0.05;
+    sens = [e, I_lam_e, D_mu_e, Ki*d_lam, Kd*d_mu];
+    eta_c = [0.015, 0.006, 0.010, 0.003, 0.003];
+    leak  = 0.008;
+    dtanh = 1.0 - tanh(raw_net).^2;
 
-% Tasas de aprendizaje suaves [Kp, Ki, Kd, lambda, mu]
-eta_c = [0.05, 0.02, 0.03, 0.015, 0.015];
-leak  = 0.002;
-dtanh = 1.0 - (tanh(raw_net)).^2;
+    e_learn = e;
+    if abs(e) < 0.004
+        e_learn = 0;
+    end
 
-for p_idx = 1:5
-    grad_p = e * dy_du * sens(p_idx) * lim_p(p_idx) * dtanh(p_idx);
-    Wc(:, p_idx) = Wc(:, p_idx) + eta_c(p_idx) * grad_p * phi - leak * Wc(:, p_idx);
-    Wc(:, p_idx) = max(min(Wc(:, p_idx), 3.0), -3.0);
+    for p_idx = 1:5
+        grad_p = e_learn * dy_du * sens(p_idx) * lim_p(p_idx) * dtanh(p_idx);
+        grad_p = grad_p / phi_n;
+        if grad_p >  1, grad_p =  1; end
+        if grad_p < -1, grad_p = -1; end
+        Wc(:, p_idx) = Wc(:, p_idx) + eta_c(p_idx)*grad_p*phi - leak*Wc(:, p_idx);
+        for k = 1:7
+            if Wc(k,p_idx) >  2, Wc(k,p_idx) =  2; end
+            if Wc(k,p_idx) < -2, Wc(k,p_idx) = -2; end
+        end
+    end
+end
+end
+
+%% Pesos Grünwald-Letnikov: c_0=1, c_j = c_{j-1}*(1-(1+alpha)/j)
+function c = gl_weights(alpha, L)
+c = zeros(L,1);
+c(1) = 1.0;
+for j = 1:(L-1)
+    c(j+1) = c(j) * (1.0 - (1.0 + alpha) / j);
 end
 end
 
 ----------------------------------------------------------
-BLOQUE [21]: FOpid_RL/Subsystem-AlturaFOPID_RL/MATLAB Function - fopid_altura
+BLOQUE [19]: FOpid_RL/Subsystem-AlturaFOPID_RL/MATLAB Function - fopid_altura
 ----------------------------------------------------------
 function u= fopid_altura(e, y, kp, ki, kd)
 
@@ -1364,5 +1250,191 @@ y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
 end
 
 
+
+
+----------------------------------------------------------
+BLOQUE [20]: FOpid_RL/Subsystem2/MATLAB Function - fopid_roll
+----------------------------------------------------------
+function u= fopid_roll(e, y, kp, ki, kd)
+
+%#codegen
+% FOPI^lambda D discreto - ALTURA
+% e : error de altura
+% y : medicion de altura
+% u : referencia de pitch (theta_sp)
+
+mu     = 0.9;
+lambda = 0.7;
+Ts     = 0.01;
+wc     = 1.0;
+u_min  = -0.1;
+u_max  =  0.1;
+
+alpha = wc / tan(wc * Ts / 2);
+
+KP = kp;
+KD = kd * (alpha^mu);
+KI = ki * (alpha^(-lambda));
+
+f0 = 1;
+f1 = -2*mu;
+f2 = 2*mu^2;
+f3 = (-4*mu^3)/3 - (2*mu)/3;
+f4 = (2*mu^4)/3 + (4*mu^2)/3;
+f5 = (-4*mu^5)/15 - (4*mu^3)/3 - (2*mu)/5;
+
+lm = 1 - lambda;
+g0 = 1;
+g1 = -2*lm;
+g2 = 2*lm^2;
+g3 = (-4*lm^3)/3 - (2*lm)/3;
+g4 = (2*lm^4)/3 + (4*lm^2)/3;
+g5 = (-4*lm^5)/15 - (4*lm^3)/3 - (2*lm)/5;
+
+% Actualizacion de historias
+
+
+persistent e1 e2 e3 e4 e5 e6 e7
+persistent y1 y2 y3 y4 y5 y6 y7
+persistent sumI u_prev u_prev2
+% 
+if isempty(e1)
+    e1 = 0; e2 = 0; e3 = 0; e4 = 0; e5 = 0; e6 = 0; e7 = 0;
+    y1 = 0; y2 = 0; y3 = 0; y4 = 0; y5 = 0; y6 = 0; y7 = 0;
+    sumI = 0;
+    u_prev = 0;
+    u_prev2 = 0;
+end
+
+% 
+% 
+% e7 = e6; e6 = e5; e5 = e4; e4 = e3; e3 = e2; e2 = e1; e1 = e;
+% y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
+
+% Derivada fraccional sobre la medicion
+sumD = KD * ( ...
+    f0*(y  - 2*y1 + y2) ...
+    + f1*(y1 - 2*y2 + y3) ...
+    + f2*(y2 - 2*y3 + y4) ...
+    + f3*(y3 - 2*y4 + y5) ...
+    + f4*(y4 - 2*y5 + y6) ...
+    + f5*(y5 - 2*y6 + y7) );
+
+
+
+% Integral fraccional sobre el error
+sumI = KI * ( ...
+    g0*(e  + 2*e1 + e2) ...
+    + g1*(e1 + 2*e2 + e3) ...
+    + g2*(e2 + 2*e3 + e4) ...
+    + g3*(e3 + 2*e4 + e5) ...
+    + g4*(e4 + 2*e5 + e6) ...
+    + g5*(e5 + 2*e6 + e7) );
+
+% Salida final
+
+u_raw = u_prev + KP*(e - e1) + sumD + sumI;
+u = max(min(u_raw, u_max), u_min);
+
+u_prev2 = u_prev;
+u_prev  = u;
+
+e7 = e6; e6 = e5; e5 = e4; e4 = e3; e3 = e2; e2 = e1; e1 = e;
+y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
+
+end
+
+
+----------------------------------------------------------
+BLOQUE [21]: FOpid_RL/Subsystem3/MATLAB Function - fopid_yaw
+----------------------------------------------------------
+function u= fopid_yaw(e, y, kp, ki, kd)
+
+%#codegen
+% FOPI^lambda D discreto - ALTURA
+% e : error de altura
+% y : medicion de altura
+% u : referencia de pitch (theta_sp)
+
+mu     = 0.5;
+lambda = 0.7;
+Ts     = 0.01;
+wc     = 1.0;
+u_min  = -0.09;
+u_max  =  0.09;
+
+alpha = wc / tan(wc * Ts / 2);
+
+KP = kp;
+KD = kd * (alpha^mu);
+KI = ki * (alpha^(-lambda));
+
+f0 = 1;
+f1 = -2*mu;
+f2 = 2*mu^2;
+f3 = (-4*mu^3)/3 - (2*mu)/3;
+f4 = (2*mu^4)/3 + (4*mu^2)/3;
+f5 = (-4*mu^5)/15 - (4*mu^3)/3 - (2*mu)/5;
+
+lm = 1 - lambda;
+g0 = 1;
+g1 = -2*lm;
+g2 = 2*lm^2;
+g3 = (-4*lm^3)/3 - (2*lm)/3;
+g4 = (2*lm^4)/3 + (4*lm^2)/3;
+g5 = (-4*lm^5)/15 - (4*lm^3)/3 - (2*lm)/5;
+
+% Actualizacion de historias
+
+
+persistent e1 e2 e3 e4 e5 e6 e7
+persistent y1 y2 y3 y4 y5 y6 y7
+persistent sumI u_prev u_prev2
+% 
+if isempty(e1)
+    e1 = 0; e2 = 0; e3 = 0; e4 = 0; e5 = 0; e6 = 0; e7 = 0;
+    y1 = 0; y2 = 0; y3 = 0; y4 = 0; y5 = 0; y6 = 0; y7 = 0;
+    sumI = 0;
+    u_prev = 0;
+    u_prev2 = 0;
+end
+
+% 
+% 
+% e7 = e6; e6 = e5; e5 = e4; e4 = e3; e3 = e2; e2 = e1; e1 = e;
+% y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
+
+% Derivada fraccional sobre la medicion
+sumD = KD * ( ...
+    f0*(y  - 2*y1 + y2) ...
+    + f1*(y1 - 2*y2 + y3) ...
+    + f2*(y2 - 2*y3 + y4) ...
+    + f3*(y3 - 2*y4 + y5) ...
+    + f4*(y4 - 2*y5 + y6) ...
+    + f5*(y5 - 2*y6 + y7) );
+
+
+
+% Integral fraccional sobre el error
+sumI = KI * ( ...
+    g0*(e  + 2*e1 + e2) ...
+    + g1*(e1 + 2*e2 + e3) ...
+    + g2*(e2 + 2*e3 + e4) ...
+    + g3*(e3 + 2*e4 + e5) ...
+    + g4*(e4 + 2*e5 + e6) ...
+    + g5*(e5 + 2*e6 + e7) );
+
+% Salida final
+
+u_raw = u_prev + KP*(e - e1) + sumD + sumI;
+u = max(min(u_raw, u_max), u_min);
+
+u_prev2 = u_prev;
+u_prev  = u;
+
+e7 = e6; e6 = e5; e5 = e4; e4 = e3; e3 = e2; e2 = e1; e1 = e;
+y7 = y6; y6 = y5; y5 = y4; y4 = y3; y3 = y2; y2 = y1; y1 = y;
+
+end
 
 
