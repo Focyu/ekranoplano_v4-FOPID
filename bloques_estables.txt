@@ -25,12 +25,6 @@ FOpid_RL/Constant12
 FOpid_RL/Constant13
 FOpid_RL/Constant14
 FOpid_RL/Constant2
-FOpid_RL/Constant3
-FOpid_RL/Constant4
-FOpid_RL/Constant5
-FOpid_RL/Constant6
-FOpid_RL/Constant7
-FOpid_RL/Constant8
 FOpid_RL/Constant9
 FOpid_RL/Constant_U
 FOpid_RL/Coordinate Transformation Conversion
@@ -157,7 +151,6 @@ FOpid_RL/Goto5
 FOpid_RL/Goto6
 FOpid_RL/Goto7
 FOpid_RL/MATLAB Function
-FOpid_RL/MATLAB Function - fopid_pitch
 FOpid_RL/MATLAB Function - fopid_velocidad
 FOpid_RL/MATLAB Function-IMU2
 FOpid_RL/MATLAB Function-MODELO
@@ -170,6 +163,7 @@ FOpid_RL/MATLAB Function-ned_to_TwistStamped
 FOpid_RL/MATLAB Function-ned_to_gazebo
 FOpid_RL/MATLAB Function-ned_to_imu
 FOpid_RL/MATLAB Function-ned_to_odometry
+FOpid_RL/MATLAB Function1
 FOpid_RL/MATLAB Function2
 FOpid_RL/Manual Switch
 FOpid_RL/Manual Switch1
@@ -372,15 +366,16 @@ FOpid_RL/Saturation_roll_sp
 FOpid_RL/Scopes-States
 FOpid_RL/Subscribe-ALTURA
 FOpid_RL/Subscribe-YAW
-FOpid_RL/Subsystem1
-FOpid_RL/Subsystem1/e
-FOpid_RL/Subsystem1/y
-FOpid_RL/Subsystem1/kp
-FOpid_RL/Subsystem1/ki
-FOpid_RL/Subsystem1/kd
-FOpid_RL/Subsystem1/Enable
-FOpid_RL/Subsystem1/MATLAB Function - fopid_altura
-FOpid_RL/Subsystem1/u
+FOpid_RL/Subsystem-AlturaFOPID_RL
+FOpid_RL/Subsystem-AlturaFOPID_RL/e_h
+FOpid_RL/Subsystem-AlturaFOPID_RL/y_h
+FOpid_RL/Subsystem-AlturaFOPID_RL/e_p
+FOpid_RL/Subsystem-AlturaFOPID_RL/y_p
+FOpid_RL/Subsystem-AlturaFOPID_RL/Enable
+FOpid_RL/Subsystem-AlturaFOPID_RL/MATLAB Function
+FOpid_RL/Subsystem-AlturaFOPID_RL/u_h
+FOpid_RL/Subsystem-AlturaFOPID_RL/u_p
+FOpid_RL/Subsystem-AlturaFOPID_RL/params_log
 FOpid_RL/Subsystem2
 FOpid_RL/Subsystem2/e
 FOpid_RL/Subsystem2/y
@@ -424,7 +419,12 @@ FOpid_RL/To Workspace6
 FOpid_RL/To Workspace7
 FOpid_RL/To Workspace8
 FOpid_RL/To Workspace9
+FOpid_RL/Unit Delay
 FOpid_RL/Unit Delay2
 FOpid_RL/Unit Delay3
+FOpid_RL/Unit Delay4
+FOpid_RL/Unit Delay5
+FOpid_RL/Unit Delay6
+FOpid_RL/Unit Delay7
 FOpid_RL/controlsig
 FOpid_RL/nominal_control
