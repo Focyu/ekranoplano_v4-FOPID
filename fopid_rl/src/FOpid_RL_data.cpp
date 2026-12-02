@@ -6,9 +6,9 @@
  *
  * Code generation for model "FOpid_RL".
  *
- * Model version              : 14.3
+ * Model version              : 14.4
  * Simulink Coder version : 26.2 (R2026b) 22-May-2026
- * C++ source code generated on : Tue Nov 24 12:04:19 2026
+ * C++ source code generated on : Wed Dec  2 08:42:40 2026
  *
  * Target selection: ert.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -100,18 +100,6 @@ const ConstP_FOpid_RL_T FOpid_RL_ConstP = {
    */
   { 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.026179938779914945, 0.0, 0.0, 0.0,
     -0.25 },
-
-  /* Expression: rep_seq_y
-   * Referenced by: '<S32>/Look-Up Table1'
-   */
-  { 0.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 17.5, 17.5, 17.5, 17.5, 20.0, 20.0,
-    20.0, 20.0, 20.0, 20.0 },
-
-  /* Expression: rep_seq_t - min(rep_seq_t)
-   * Referenced by: '<S32>/Look-Up Table1'
-   */
-  { 0.0, 8.0, 20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0,
-    220.0, 240.0, 260.0, 280.0, 300.0 },
 
   /* Expression: h_vec
    * Referenced by: '<S66>/PreLook-Up Index Search  (altitude)'

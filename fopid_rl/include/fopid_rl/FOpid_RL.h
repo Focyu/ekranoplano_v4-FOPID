@@ -6,9 +6,9 @@
  *
  * Code generation for model "FOpid_RL".
  *
- * Model version              : 14.3
+ * Model version              : 14.4
  * Simulink Coder version : 26.2 (R2026b) 22-May-2026
- * C++ source code generated on : Tue Nov 24 12:04:19 2026
+ * C++ source code generated on : Wed Dec  2 08:42:40 2026
  *
  * Target selection: ert.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -197,67 +197,70 @@ struct B_FOpid_RL_T {
                                       /* '<Root>/Bus Assignment-PoseStaamped' */
   SL_Bus_geometry_msgs_TwistStamped BusAssignmentTwistStamped;
                                       /* '<Root>/Bus Assignment-TwistStamped' */
-  real_T rtb_UnitDelay_m[15];
+  uint8_T stringOut_n[128];            /* '<Root>/MATLAB Function-IMU2' */
+  uint8_T stringOut_d[128];            /* '<Root>/MATLAB Function' */
+  real_T dv[15];
   real_T IC[12];                       /* '<S33>/IC' */
   real_T x[12];                        /* '<S33>/Integrator' */
   real_T R[9];
   real_T RotationAnglestoDirectionCo[9];
                         /* '<S33>/Rotation Angles to Direction Cosine Matrix' */
-  real_T dv[9];
+  real_T dv1[9];
   real_T phi[7];
+  real_T phi_m[7];
   real_T phi_c[7];
+  real_T sens[5];
+  real_T dtanh[5];
   real_T TmpSignalConversionAtSFunct[5];/* '<S33>/MATLAB Function - MODEL' */
   real_T raw_net[5];
-  real_T sens[5];
-  real_T raw_net_k[5];
-  real_T sens_c[5];
+  real_T sens_k[5];
+  real_T raw_net_c[5];
+  real_T sens_b[5];
+  real_T dtanh_p[5];
   char_T b_zeroDelimTopic[26];
-  char_T b_zeroDelimTopic_b[25];
-  char_T b_zeroDelimTopic_p[25];
+  char_T b_zeroDelimTopic_c[25];
+  char_T b_zeroDelimTopic_f[25];
+  real_T Memory[3];                    /* '<S33>/Memory' */
   real_T Memory1[3];                   /* '<S33>/Memory1' */
   real_T wbe_b[3];
   real_T FE1_b[3];
   real_T F_b[3];
   real_T Reshape1_b[3];                /* '<S72>/Reshape1' */
   real_T Dtot[3];
-  char_T b_zeroDelimTopic_c[22];
-  char_T b_zeroDelimTopic_f[22];
-  char_T b_zeroDelimTopic_g[18];
-  char_T b_zeroDelimTopic_g1[17];
-  char_T b_zeroDelimTopic_m[17];
+  char_T b_zeroDelimTopic_g[22];
+  char_T b_zeroDelimTopic_g1[22];
+  char_T b_zeroDelimTopic_m[18];
   char_T b_zeroDelimTopic_n[17];
+  char_T b_zeroDelimTopic_p[17];
+  char_T b_zeroDelimTopic_l[17];
   sJ4ih70VmKcvCeguWN0mNVF deadline;
-  sJ4ih70VmKcvCeguWN0mNVF deadline_p;
-  sJ4ih70VmKcvCeguWN0mNVF deadline_l;
   sJ4ih70VmKcvCeguWN0mNVF deadline_j;
   sJ4ih70VmKcvCeguWN0mNVF deadline_d;
   sJ4ih70VmKcvCeguWN0mNVF deadline_g;
-  sJ4ih70VmKcvCeguWN0mNVF deadline_ld;
+  sJ4ih70VmKcvCeguWN0mNVF deadline_l;
   sJ4ih70VmKcvCeguWN0mNVF deadline_dh;
   sJ4ih70VmKcvCeguWN0mNVF deadline_dy;
-  sJ4ih70VmKcvCeguWN0mNVF lifespan;
   sJ4ih70VmKcvCeguWN0mNVF deadline_lx;
-  sJ4ih70VmKcvCeguWN0mNVF lifespan_o;
+  sJ4ih70VmKcvCeguWN0mNVF deadline_o;
+  sJ4ih70VmKcvCeguWN0mNVF lifespan;
   sJ4ih70VmKcvCeguWN0mNVF deadline_b;
+  sJ4ih70VmKcvCeguWN0mNVF lifespan_n;
+  sJ4ih70VmKcvCeguWN0mNVF deadline_bs;
   real_T Product1_l[2];                /* '<S73>/Product1' */
-  real_T dv1[2];
   real_T dv2[2];
   real_T dv3[2];
   real_T dv4[2];
   real_T dv5[2];
   real_T dv6[2];
-  real_T dv7[2];
   real_T GainZ;                        /* '<Root>/Gain-Z' */
   real_T Switch3;                      /* '<Root>/Switch3' */
   real_T RateLimiter2;                 /* '<Root>/Rate Limiter2' */
   real_T Sum5;                         /* '<Root>/Sum5' */
   real_T Saturation_roll_sp;           /* '<Root>/Saturation_roll_sp' */
   real_T Sum4;                         /* '<Root>/Sum4' */
-  real_T Saturation1;                  /* '<Root>/Saturation1' */
+  real_T UnitDelay8;                   /* '<Root>/Unit Delay8' */
   real_T Sum3;                         /* '<Root>/Sum3' */
-  real_T RateLimitertheta_sp;          /* '<Root>/Rate Limiter-theta_sp' */
   real_T Product[4];                   /* '<S59>/Product' */
-  real_T Memory[3];                    /* '<S33>/Memory' */
   real_T Output;                       /* '<S39>/Output' */
   real_T SumOLA1[3];                   /* '<S33>/SumOLA1' */
   real_T SumOLA[3];                    /* '<S33>/SumOLA' */
@@ -266,7 +269,6 @@ struct B_FOpid_RL_T {
   real_T EnergykWh;                    /* '<S33>/Gain1' */
   real_T powerdemand;                  /* '<S33>/Divide' */
   real_T loadtorque;                   /* '<S33>/Divide1' */
-  real_T Sum1;                         /* '<Root>/Sum1' */
   real_T Sum2;                         /* '<Root>/Sum2' */
   real_T Sum2_j;                       /* '<S22>/Sum2' */
   real_T Sum2_f;                       /* '<S23>/Sum2' */
@@ -274,10 +276,10 @@ struct B_FOpid_RL_T {
   real_T Sum2_jg;                      /* '<S25>/Sum2' */
   real_T Sum2_ba;                      /* '<S26>/Sum2' */
   real_T startTime;                    /* '<S31>/startTime' */
+  real_T startTime_m;                  /* '<S32>/startTime' */
   real_T u;                            /* '<S38>/MATLAB Function - fopid_yaw' */
   real_T u_b;                         /* '<S37>/MATLAB Function - fopid_roll' */
-  real_T u_h;                          /* '<S36>/MATLAB Function' */
-  real_T u_p;                          /* '<S36>/MATLAB Function' */
+  real_T u_elev;                       /* '<S36>/MATLAB Function' */
   real_T XDOT[40];                     /* '<S33>/MATLAB Function - MODEL' */
   real_T w[2];                         /* '<S65>/w' */
   real_T w_a[2];                       /* '<S65>/w ' */
@@ -297,6 +299,7 @@ struct B_FOpid_RL_T {
   real_T u2;
   real_T q_aero;
   real_T Q;
+  real_T CL_w_IGE;
   real_T CL_h_IGE;
   real_T CD_iw_IGE;
   real_T CD_ih_IGE;
@@ -304,7 +307,7 @@ struct B_FOpid_RL_T {
   real_T Ltot;
   real_T CQ;
   real_T Cl;
-  real_T Vd1;
+  real_T Vd2;
   real_T L_dec;
   real_T c_phi;
   real_T s_phi;
@@ -318,11 +321,10 @@ struct B_FOpid_RL_T {
   real_T cosa;
   real_T cosb;
   real_T cosc;
-  real_T Saturation2;                  /* '<Root>/Saturation2' */
   real_T FE_b;
-  real_T rtb_CoordinateTransformationC_n;
-  real_T rtb_CoordinateTransformationC_b;
   real_T rtb_CoordinateTransformationC_l;
+  real_T rtb_CoordinateTransformationC_h;
+  real_T rtb_CoordinateTransformationC_b;
   real_T FE2_b_idx_0;
   real_T FE2_b_idx_2;
   real_T Fg_b_idx_2;
@@ -332,7 +334,7 @@ struct B_FOpid_RL_T {
   real_T FA_b_idx_1;
   real_T FA_b_idx_2;
   real_T R_tmp;
-  real_T R_tmp_h;
+  real_T R_tmp_d;
   real_T Switch2;                      /* '<Root>/Switch2' */
   real_T y_hat;
   real_T Kp;
@@ -347,22 +349,17 @@ struct B_FOpid_RL_T {
   real_T x_in_idx_1;
   real_T d;
   real_T d1;
-  real_T y_hat_b;
-  real_T Kp_d;
-  real_T lam_e;
-  real_T mu_b;
-  real_T c_mu_j;
-  real_T I_gl_f;
-  real_T c_lam_a;
-  real_T e_buf_j;
-  real_T x_in_idx_0_j;
-  real_T x_in_idx_2_o;
+  real_T x1;
+  real_T x2;
+  real_T x3;
   SL_Bus_std_msgs_Float64 SourceBlock_o2_d;/* '<S34>/SourceBlock' */
   SL_Bus_std_msgs_Float64 SourceBlock_o2;/* '<S35>/SourceBlock' */
   SL_Bus_std_msgs_Float64 SourceBlock_o2_k;/* '<S46>/SourceBlock' */
   SL_Bus_std_msgs_Float64 SourceBlock_o2_p;/* '<S45>/SourceBlock' */
   uint32_T bpIndex[2];
+  int32_T RelayEnableFlight;           /* '<Root>/Relay-Enable-Flight' */
   int32_T i;
+  int32_T Wc_h_tmp;
   int32_T j;
   uint32_T currentLen;                 /* '<Root>/MATLAB Function-Odometry1' */
   uint32_T receivedLen;                /* '<Root>/MATLAB Function-Odometry1' */
@@ -374,9 +371,7 @@ struct B_FOpid_RL_T {
   uint8_T str_out[128];                /* '<Root>/MATLAB Function-Odometry1' */
   uint8_T str_out_e[128];              /* '<Root>/MATLAB Function-Odometry' */
   uint8_T stringOut[128];              /* '<Root>/MATLAB Function-MODELO' */
-  uint8_T stringOut_n[128];            /* '<Root>/MATLAB Function-IMU2' */
-  uint8_T stringOut_d[128];            /* '<Root>/MATLAB Function' */
-  uint32_T rtb_nsec_n;
+  uint32_T rtb_nsec_e;
   boolean_T Compare;                   /* '<S40>/Compare' */
   boolean_T SourceBlock_o1;            /* '<S35>/SourceBlock' */
   boolean_T SourceBlock_o1_o;          /* '<S34>/SourceBlock' */
@@ -410,16 +405,14 @@ struct DW_FOpid_RL_T {
   ros_slros2_internal_block_Sub_T obj_hy;/* '<S45>/SourceBlock' */
   ros_slros2_internal_block_Sub_T obj_h4;/* '<S44>/SourceBlock' */
   real_T UnitDelay3_DSTATE;            /* '<Root>/Unit Delay3' */
-  real_T UnitDelay7_DSTATE;            /* '<Root>/Unit Delay7' */
   real_T UnitDelay2_DSTATE;            /* '<Root>/Unit Delay2' */
-  real_T UnitDelay_DSTATE;             /* '<Root>/Unit Delay' */
+  real_T UnitDelay8_DSTATE;            /* '<Root>/Unit Delay8' */
+  real_T UnitDelay9_DSTATE;            /* '<Root>/Unit Delay9' */
   real_T UnitDelay4_DSTATE;            /* '<Root>/Unit Delay4' */
-  real_T UnitDelay5_DSTATE;            /* '<Root>/Unit Delay5' */
   real_T UnitDelay6_DSTATE;            /* '<Root>/Unit Delay6' */
   real_T Memory2_PreviousInput[12];    /* '<S33>/Memory2' */
   real_T PrevY;                        /* '<Root>/Rate Limiter2' */
   real_T PrevY_e;                      /* '<Root>/Rate Limiter3' */
-  real_T PrevY_g;                      /* '<Root>/Rate Limiter-theta_sp' */
   real_T NextOutput[4];                /* '<S59>/White Noise' */
   real_T Memory_PreviousInput[3];      /* '<S33>/Memory' */
   real_T Memory1_PreviousInput[3];     /* '<S33>/Memory1' */
@@ -454,8 +447,8 @@ struct DW_FOpid_RL_T {
   real_T y6_k;                        /* '<S37>/MATLAB Function - fopid_roll' */
   real_T y7_p;                        /* '<S37>/MATLAB Function - fopid_roll' */
   real_T u_prev_e;                    /* '<S37>/MATLAB Function - fopid_roll' */
-  real_T eh_buf[15];                   /* '<S36>/MATLAB Function' */
-  real_T ep_buf[15];                   /* '<S36>/MATLAB Function' */
+  real_T eh_buf[5];                    /* '<S36>/MATLAB Function' */
+  real_T ep_buf[5];                    /* '<S36>/MATLAB Function' */
   real_T int_eh;                       /* '<S36>/MATLAB Function' */
   real_T int_ep;                       /* '<S36>/MATLAB Function' */
   real_T Wc_h[35];                     /* '<S36>/MATLAB Function' */
@@ -464,6 +457,22 @@ struct DW_FOpid_RL_T {
   real_T Wi_p[7];                      /* '<S36>/MATLAB Function' */
   real_T uh_prev;                      /* '<S36>/MATLAB Function' */
   real_T up_prev;                      /* '<S36>/MATLAB Function' */
+  real_T jhat_h;                       /* '<S36>/MATLAB Function' */
+  real_T jhat_p;                       /* '<S36>/MATLAB Function' */
+  real_T ema_h;                        /* '<S36>/MATLAB Function' */
+  real_T ema_p;                        /* '<S36>/MATLAB Function' */
+  real_T bad_h;                        /* '<S36>/MATLAB Function' */
+  real_T bad_p;                        /* '<S36>/MATLAB Function' */
+  real_T cD_h[5];                      /* '<S36>/MATLAB Function' */
+  real_T cI_h[5];                      /* '<S36>/MATLAB Function' */
+  real_T cD_p[5];                      /* '<S36>/MATLAB Function' */
+  real_T cI_p[5];                      /* '<S36>/MATLAB Function' */
+  real_T lam_h_prev;                   /* '<S36>/MATLAB Function' */
+  real_T mu_h_prev;                    /* '<S36>/MATLAB Function' */
+  real_T lam_p_prev;                   /* '<S36>/MATLAB Function' */
+  real_T mu_p_prev;                    /* '<S36>/MATLAB Function' */
+  real_T Ts_pow_h[2];                  /* '<S36>/MATLAB Function' */
+  real_T Ts_pow_p[2];                  /* '<S36>/MATLAB Function' */
   real_T eh_buf_k[15];                 /* '<Root>/MATLAB Function1' */
   real_T ep_buf_m[15];                 /* '<Root>/MATLAB Function1' */
   real_T int_eh_i;                     /* '<Root>/MATLAB Function1' */
@@ -525,6 +534,8 @@ struct DW_FOpid_RL_T {
   boolean_T IntegratorSecondOrderLimited__l;
                                   /* '<S26>/Integrator, Second-Order Limited' */
   boolean_T init_done_not_empty;       /* '<S36>/MATLAB Function' */
+  boolean_T freeze_h;                  /* '<S36>/MATLAB Function' */
+  boolean_T freeze_p;                  /* '<S36>/MATLAB Function' */
   boolean_T objisempty;                /* '<S35>/SourceBlock' */
   boolean_T objisempty_g;              /* '<S34>/SourceBlock' */
   boolean_T objisempty_a;              /* '<S47>/SourceBlock' */
@@ -683,16 +694,6 @@ struct ConstP_FOpid_RL_T {
    */
   real_T pooled13[12];
 
-  /* Expression: rep_seq_y
-   * Referenced by: '<S32>/Look-Up Table1'
-   */
-  real_T LookUpTable1_tableData[17];
-
-  /* Expression: rep_seq_t - min(rep_seq_t)
-   * Referenced by: '<S32>/Look-Up Table1'
-   */
-  real_T LookUpTable1_bp01Data[17];
-
   /* Expression: h_vec
    * Referenced by: '<S66>/PreLook-Up Index Search  (altitude)'
    */
@@ -847,6 +848,11 @@ class FOpid_RL
   void FOpid_RL_Subscriber_setupImpl_b(const ros_slros2_internal_block_Sub_T
     *obj);
   real_T FOpid_RL_rt_powd_snf(real_T u0, real_T u1);
+  void FOpid_RL_step_fast(real_T e, real_T y, real_T u_prev, const real_T e_buf
+    [5], real_T *int_e, real_T Wc[35], real_T Wi[7], const real_T base_p[5],
+    const real_T lim_p[5], real_T *jhat, boolean_T *freeze, real_T *ema_abs,
+    real_T *bad_cnt, real_T cD[5], real_T cI[5], real_T *lam_prev, real_T
+    *mu_prev, real_T Ts_pow[2], real_T *u, real_T params[5]);
   void FOpid_RL_step_loop_rbf(real_T e, real_T y, real_T u_prev, const real_T
     e_buf[15], real_T *int_e, real_T Wc[35], real_T Wi[7], const real_T base_p[5],
     const real_T lim_p[5], real_T sgn, real_T u_max, real_T *u, real_T params[5]);
@@ -870,13 +876,17 @@ extern volatile boolean_T runModel;
  * These blocks were eliminated from the model due to optimizations:
  *
  * Block '<Root>/Display' : Unused code path elimination
+ * Block '<Root>/Rate Limiter-theta_sp' : Unused code path elimination
  * Block '<S33>/Gain4' : Unused code path elimination
  * Block '<S44>/OnNewReqCall' : Unused code path elimination
  * Block '<S45>/OnNewReqCall' : Unused code path elimination
  * Block '<S46>/OnNewReqCall' : Unused code path elimination
  * Block '<S47>/OnNewReqCall' : Unused code path elimination
+ * Block '<Root>/Saturation2' : Unused code path elimination
  * Block '<S34>/OnNewReqCall' : Unused code path elimination
  * Block '<S35>/OnNewReqCall' : Unused code path elimination
+ * Block '<Root>/Sum1' : Unused code path elimination
+ * Block '<Root>/Unit Delay5' : Unused code path elimination
  * Block '<Root>/Gain1' : Eliminated nontunable gain of 1
  * Block '<Root>/Gain5' : Eliminated nontunable gain of 1
  * Block '<Root>/Manual Switch' : Eliminated due to constant selection input
@@ -894,12 +904,17 @@ extern volatile boolean_T runModel;
  * Block '<S41>/Cast To Double2' : Eliminate redundant data type conversion
  * Block '<S41>/Cast To Double3' : Eliminate redundant data type conversion
  * Block '<S41>/Cast To Double4' : Eliminate redundant data type conversion
- * Block '<Root>/Constant_U' : Unused code path elimination
  * Block '<S31>/Clock' : Unused code path elimination
  * Block '<S31>/Constant' : Unused code path elimination
  * Block '<S31>/Look-Up Table1' : Unused code path elimination
  * Block '<S31>/Math Function' : Unused code path elimination
  * Block '<S31>/Sum' : Unused code path elimination
+ * Block '<S32>/Clock' : Unused code path elimination
+ * Block '<S32>/Constant' : Unused code path elimination
+ * Block '<S32>/Look-Up Table1' : Unused code path elimination
+ * Block '<S32>/Math Function' : Unused code path elimination
+ * Block '<S32>/Sum' : Unused code path elimination
+ * Block '<Root>/Saturation1' : Unused code path elimination
  */
 
 /*-

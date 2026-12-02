@@ -6,9 +6,9 @@
  *
  * Code generation for model "FOpid_RL".
  *
- * Model version              : 14.3
+ * Model version              : 14.4
  * Simulink Coder version : 26.2 (R2026b) 22-May-2026
- * C++ source code generated on : Tue Nov 24 12:04:19 2026
+ * C++ source code generated on : Wed Dec  2 08:42:40 2026
  *
  * Target selection: ert.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -36,68 +36,9 @@ extern "C"
 
 #include <stddef.h>
 #include "zero_crossing_types.h"
-#include <float.h>
 #include "rt_defines.h"
 
 const real_T FOpid_RL_period = 0.01;
-real_T look1_binlxpw(real_T u0, const real_T bp0[], const real_T table[],
-                     uint32_T maxIndex)
-{
-  real_T frac;
-  real_T yL_0d0;
-  uint32_T iLeft;
-
-  /* Column-major Lookup 1-D
-     Search method: 'binary'
-     Use previous index: 'off'
-     Interpolation method: 'Linear point-slope'
-     Extrapolation method: 'Linear'
-     Use last breakpoint for index at or above upper limit: 'off'
-     Remove protection against out-of-range input in generated code: 'off'
-   */
-  /* Prelookup - Index and Fraction
-     Index Search method: 'binary'
-     Extrapolation method: 'Linear'
-     Use previous index: 'off'
-     Use last breakpoint for index at or above upper limit: 'off'
-     Remove protection against out-of-range input in generated code: 'off'
-   */
-  if (u0 <= bp0[0U]) {
-    iLeft = 0U;
-    frac = (u0 - bp0[0U]) / (bp0[1U] - bp0[0U]);
-  } else if (u0 < bp0[maxIndex]) {
-    uint32_T bpIdx;
-    uint32_T iRght;
-
-    /* Binary Search */
-    bpIdx = maxIndex >> 1U;
-    iLeft = 0U;
-    iRght = maxIndex;
-    while (iRght - iLeft > 1U) {
-      if (u0 < bp0[bpIdx]) {
-        iRght = bpIdx;
-      } else {
-        iLeft = bpIdx;
-      }
-
-      bpIdx = (iRght + iLeft) >> 1U;
-    }
-
-    frac = (u0 - bp0[iLeft]) / (bp0[iLeft + 1U] - bp0[iLeft]);
-  } else {
-    iLeft = maxIndex - 1U;
-    frac = (u0 - bp0[maxIndex - 1U]) / (bp0[maxIndex] - bp0[maxIndex - 1U]);
-  }
-
-  /* Column-major Interpolation 1-D
-     Interpolation method: 'Linear point-slope'
-     Use last breakpoint for index at or above upper limit: 'off'
-     Overflow mode: 'portable wrapping'
-   */
-  yL_0d0 = table[iLeft];
-  return (table[iLeft + 1U] - yL_0d0) * frac + yL_0d0;
-}
-
 uint32_T plook_bincpa(real_T u, const real_T bp[], uint32_T maxIndex, real_T
                       *fraction, uint32_T *prevIndex)
 {
@@ -353,24 +294,24 @@ void FOpid_RL::FOpid_RL_Publisher_setupImpl(const
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S27>/SinkBlock' */
-  FOpid_RL_B.deadline_dh.sec = 0.0;
-  FOpid_RL_B.deadline_dh.nsec = 0.0;
+  FOpid_RL_B.deadline_lx.sec = 0.0;
+  FOpid_RL_B.deadline_lx.nsec = 0.0;
   lifespan.sec = 0.0;
   lifespan.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST, static_cast<
                  size_t>(10.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_dh,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_lx,
                  lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
   for (int32_T i = 0; i < 17; i++) {
     /* Start for MATLABSystem: '<S27>/SinkBlock' */
-    FOpid_RL_B.b_zeroDelimTopic_n[i] = b_zeroDelimTopic[i];
+    FOpid_RL_B.b_zeroDelimTopic_l[i] = b_zeroDelimTopic[i];
   }
 
-  Pub_FOpid_RL_548.createPublisher(&FOpid_RL_B.b_zeroDelimTopic_n[0],
+  Pub_FOpid_RL_548.createPublisher(&FOpid_RL_B.b_zeroDelimTopic_l[0],
     qos_profile);
 }
 
@@ -390,8 +331,8 @@ rmw_qos_profile_t FOpid_RL::FO_ROS2PubSubBase_setQOSProfile(rmw_qos_profile_t
   }
 
   sec = floor(input);
-  FOpid_RL_B.deadline_b.sec = sec;
-  FOpid_RL_B.deadline_b.nsec = (input - sec) * 1.0E+9;
+  FOpid_RL_B.deadline_bs.sec = sec;
+  FOpid_RL_B.deadline_bs.nsec = (input - sec) * 1.0E+9;
   input = qosLifespan;
 
   /* Start for MATLABSystem: '<S28>/SinkBlock' */
@@ -415,7 +356,7 @@ rmw_qos_profile_t FOpid_RL::FO_ROS2PubSubBase_setQOSProfile(rmw_qos_profile_t
   SET_QOS_VALUES(rmwProfile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(qosDepth),
                  RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_b,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_bs,
                  lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  qosAvoidROSNamespaceConventions);
@@ -432,24 +373,24 @@ void FOpid_RL::FOpid_RL_Publisher_setupImpl_b(const
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S29>/SinkBlock' */
-  FOpid_RL_B.deadline_l.sec = 0.0;
-  FOpid_RL_B.deadline_l.nsec = 0.0;
+  FOpid_RL_B.deadline_d.sec = 0.0;
+  FOpid_RL_B.deadline_d.nsec = 0.0;
   lifespan.sec = 0.0;
   lifespan.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(10.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_l,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_d,
                  lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
   for (int32_T i = 0; i < 25; i++) {
     /* Start for MATLABSystem: '<S29>/SinkBlock' */
-    FOpid_RL_B.b_zeroDelimTopic_p[i] = b_zeroDelimTopic[i];
+    FOpid_RL_B.b_zeroDelimTopic_f[i] = b_zeroDelimTopic[i];
   }
 
-  Pub_FOpid_RL_811.createPublisher(&FOpid_RL_B.b_zeroDelimTopic_p[0],
+  Pub_FOpid_RL_811.createPublisher(&FOpid_RL_B.b_zeroDelimTopic_f[0],
     qos_profile);
 }
 
@@ -493,15 +434,15 @@ void FOpid_RL::FOpid_Subscriber_setupImpl_bfq4(const
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S34>/SourceBlock' */
-  FOpid_RL_B.deadline_ld.sec = 0.0;
-  FOpid_RL_B.deadline_ld.nsec = 0.0;
+  FOpid_RL_B.deadline_dy.sec = 0.0;
+  FOpid_RL_B.deadline_dy.nsec = 0.0;
   lifespan.sec = 0.0;
   lifespan.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(10.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_ld,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_dy,
                  lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
@@ -509,10 +450,10 @@ void FOpid_RL::FOpid_Subscriber_setupImpl_bfq4(const
   Sub_FOpid_RL_435.setCallbackGroup("default", "callback_group_1");
   for (int32_T i = 0; i < 17; i++) {
     /* Start for MATLABSystem: '<S34>/SourceBlock' */
-    FOpid_RL_B.b_zeroDelimTopic_m[i] = b_zeroDelimTopic[i];
+    FOpid_RL_B.b_zeroDelimTopic_p[i] = b_zeroDelimTopic[i];
   }
 
-  Sub_FOpid_RL_435.createSubscriber(&FOpid_RL_B.b_zeroDelimTopic_m[0],
+  Sub_FOpid_RL_435.createSubscriber(&FOpid_RL_B.b_zeroDelimTopic_p[0],
     qos_profile);
 }
 
@@ -526,15 +467,15 @@ void FOpid_RL::FOpi_Subscriber_setupImpl_bfq4p(const
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S35>/SourceBlock' */
-  FOpid_RL_B.deadline_dy.sec = 0.0;
-  FOpid_RL_B.deadline_dy.nsec = 0.0;
+  FOpid_RL_B.deadline_o.sec = 0.0;
+  FOpid_RL_B.deadline_o.nsec = 0.0;
   FOpid_RL_B.lifespan.sec = 0.0;
   FOpid_RL_B.lifespan.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(10.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_dy,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_o,
                  FOpid_RL_B.lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
@@ -558,24 +499,24 @@ void FOpid_RL::FOpid_R_ServiceCaller_setupImpl(ros_slros2_internal_block_Ser_T
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S6>/ServiceCaller' */
-  FOpid_RL_B.deadline_p.sec = 0.0;
-  FOpid_RL_B.deadline_p.nsec = 0.0;
+  FOpid_RL_B.deadline_j.sec = 0.0;
+  FOpid_RL_B.deadline_j.nsec = 0.0;
   lifespan.sec = 0.0;
   lifespan.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(1.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_p,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_j,
                  lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
   for (int32_T i = 0; i < 25; i++) {
     /* Start for MATLABSystem: '<S6>/ServiceCaller' */
-    FOpid_RL_B.b_zeroDelimTopic_b[i] = b_zeroDelimTopic[i];
+    FOpid_RL_B.b_zeroDelimTopic_c[i] = b_zeroDelimTopic[i];
   }
 
-  ServCall_FOpid_RL_326.createServiceCaller(&FOpid_RL_B.b_zeroDelimTopic_b[0],
+  ServCall_FOpid_RL_326.createServiceCaller(&FOpid_RL_B.b_zeroDelimTopic_c[0],
     qos_profile);
 }
 
@@ -589,15 +530,15 @@ void FOpid_RL::FOpid_RL_Subscriber_setupImpl(const
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S44>/SourceBlock' */
-  FOpid_RL_B.deadline_d.sec = 0.0;
-  FOpid_RL_B.deadline_d.nsec = 0.0;
+  FOpid_RL_B.deadline_l.sec = 0.0;
+  FOpid_RL_B.deadline_l.nsec = 0.0;
   lifespan.sec = 0.0;
   lifespan.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(10.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_d,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_l,
                  lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
@@ -605,10 +546,10 @@ void FOpid_RL::FOpid_RL_Subscriber_setupImpl(const
   Sub_FOpid_RL_423.setCallbackGroup("default", "callback_group_1");
   for (int32_T i = 0; i < 22; i++) {
     /* Start for MATLABSystem: '<S44>/SourceBlock' */
-    FOpid_RL_B.b_zeroDelimTopic_f[i] = b_zeroDelimTopic[i];
+    FOpid_RL_B.b_zeroDelimTopic_g1[i] = b_zeroDelimTopic[i];
   }
 
-  Sub_FOpid_RL_423.createSubscriber(&FOpid_RL_B.b_zeroDelimTopic_f[0],
+  Sub_FOpid_RL_423.createSubscriber(&FOpid_RL_B.b_zeroDelimTopic_g1[0],
     qos_profile);
 }
 
@@ -622,15 +563,15 @@ void FOpid_RL::FOpid_R_Subscriber_setupImpl_bf(const
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S46>/SourceBlock' */
-  FOpid_RL_B.deadline_g.sec = 0.0;
-  FOpid_RL_B.deadline_g.nsec = 0.0;
+  FOpid_RL_B.deadline_dh.sec = 0.0;
+  FOpid_RL_B.deadline_dh.nsec = 0.0;
   lifespan.sec = 0.0;
   lifespan.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(10.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_g,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_dh,
                  lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
@@ -638,10 +579,10 @@ void FOpid_RL::FOpid_R_Subscriber_setupImpl_bf(const
   Sub_FOpid_RL_445.setCallbackGroup("default", "callback_group_1");
   for (int32_T i = 0; i < 17; i++) {
     /* Start for MATLABSystem: '<S46>/SourceBlock' */
-    FOpid_RL_B.b_zeroDelimTopic_g1[i] = b_zeroDelimTopic[i];
+    FOpid_RL_B.b_zeroDelimTopic_n[i] = b_zeroDelimTopic[i];
   }
 
-  Sub_FOpid_RL_445.createSubscriber(&FOpid_RL_B.b_zeroDelimTopic_g1[0],
+  Sub_FOpid_RL_445.createSubscriber(&FOpid_RL_B.b_zeroDelimTopic_n[0],
     qos_profile);
 }
 
@@ -655,15 +596,15 @@ void FOpid_RL::FOpid__Subscriber_setupImpl_bfq(const
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S47>/SourceBlock' */
-  FOpid_RL_B.deadline_j.sec = 0.0;
-  FOpid_RL_B.deadline_j.nsec = 0.0;
+  FOpid_RL_B.deadline_g.sec = 0.0;
+  FOpid_RL_B.deadline_g.nsec = 0.0;
   lifespan.sec = 0.0;
   lifespan.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(10.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_j,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_g,
                  lifespan, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
@@ -671,10 +612,10 @@ void FOpid_RL::FOpid__Subscriber_setupImpl_bfq(const
   Sub_FOpid_RL_417.setCallbackGroup("default", "callback_group_1");
   for (int32_T i = 0; i < 22; i++) {
     /* Start for MATLABSystem: '<S47>/SourceBlock' */
-    FOpid_RL_B.b_zeroDelimTopic_c[i] = b_zeroDelimTopic[i];
+    FOpid_RL_B.b_zeroDelimTopic_g[i] = b_zeroDelimTopic[i];
   }
 
-  Sub_FOpid_RL_417.createSubscriber(&FOpid_RL_B.b_zeroDelimTopic_c[0],
+  Sub_FOpid_RL_417.createSubscriber(&FOpid_RL_B.b_zeroDelimTopic_g[0],
     qos_profile);
 }
 
@@ -688,16 +629,16 @@ void FOpid_RL::FOpid_RL_Subscriber_setupImpl_b(const
   qos_profile = rmw_qos_profile_default;
 
   /* Start for MATLABSystem: '<S45>/SourceBlock' */
-  FOpid_RL_B.deadline_lx.sec = 0.0;
-  FOpid_RL_B.deadline_lx.nsec = 0.0;
-  FOpid_RL_B.lifespan_o.sec = 0.0;
-  FOpid_RL_B.lifespan_o.nsec = 0.0;
+  FOpid_RL_B.deadline_b.sec = 0.0;
+  FOpid_RL_B.deadline_b.nsec = 0.0;
+  FOpid_RL_B.lifespan_n.sec = 0.0;
+  FOpid_RL_B.lifespan_n.nsec = 0.0;
   liveliness_lease_duration.sec = 0.0;
   liveliness_lease_duration.nsec = 0.0;
   SET_QOS_VALUES(qos_profile, RMW_QOS_POLICY_HISTORY_KEEP_LAST,
                  static_cast<size_t>(10.0), RMW_QOS_POLICY_DURABILITY_VOLATILE,
-                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_lx,
-                 FOpid_RL_B.lifespan_o, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
+                 RMW_QOS_POLICY_RELIABILITY_RELIABLE, FOpid_RL_B.deadline_b,
+                 FOpid_RL_B.lifespan_n, RMW_QOS_POLICY_LIVELINESS_AUTOMATIC,
                  liveliness_lease_duration, (bool)
                  obj->QOSAvoidROSNamespaceConventions);
   Sub_FOpid_RL_443.setAsyncEnabled("off", "null");
@@ -772,6 +713,42 @@ real_T rt_roundd_snf(real_T u)
   return y;
 }
 
+real_T rt_atan2d_snf(real_T u0, real_T u1)
+{
+  real_T y;
+  if (rtIsNaN(u0) || rtIsNaN(u1)) {
+    y = (rtNaN);
+  } else if (rtIsInf(u0) && rtIsInf(u1)) {
+    int32_T tmp;
+    int32_T tmp_0;
+    if (u0 > 0.0) {
+      tmp = 1;
+    } else {
+      tmp = -1;
+    }
+
+    if (u1 > 0.0) {
+      tmp_0 = 1;
+    } else {
+      tmp_0 = -1;
+    }
+
+    y = atan2(static_cast<real_T>(tmp), static_cast<real_T>(tmp_0));
+  } else if (u1 == 0.0) {
+    if (u0 > 0.0) {
+      y = RT_PI / 2.0;
+    } else if (u0 < 0.0) {
+      y = -(RT_PI / 2.0);
+    } else {
+      y = 0.0;
+    }
+  } else {
+    y = atan2(u0, u1);
+  }
+
+  return y;
+}
+
 real_T FOpid_RL::FOpid_RL_rt_powd_snf(real_T u0, real_T u1)
 {
   real_T y;
@@ -816,6 +793,273 @@ real_T FOpid_RL::FOpid_RL_rt_powd_snf(real_T u0, real_T u1)
   return y;
 }
 
+/* Function for MATLAB Function: '<S36>/MATLAB Function' */
+void FOpid_RL::FOpid_RL_step_fast(real_T e, real_T y, real_T u_prev, const
+  real_T e_buf[5], real_T *int_e, real_T Wc[35], real_T Wi[7], const real_T
+  base_p[5], const real_T lim_p[5], real_T *jhat, boolean_T *freeze, real_T
+  *ema_abs, real_T *bad_cnt, real_T cD[5], real_T cI[5], real_T *lam_prev,
+  real_T *mu_prev, real_T Ts_pow[2], real_T *u, real_T params[5])
+{
+  real_T I_gl;
+  real_T Kp;
+  real_T d3;
+  real_T e_id;
+  real_T mu;
+  int32_T Wc_tmp;
+  int32_T c_k;
+  int32_T i;
+  static const real_T b[7] = { -1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0 };
+
+  static const real_T c[5] = { 0.015, 0.006, 0.01, 0.003, 0.003 };
+
+  FOpid_RL_B.x1 = tanh(e * 2.5);
+  FOpid_RL_B.x2 = tanh((e_buf[0] - e_buf[1]) * 100.0 * 0.4);
+  FOpid_RL_B.x3 = tanh(u_prev / 0.205);
+  Kp = 0.0;
+  e_id = 0.0;
+  for (i = 0; i < 7; i++) {
+    _mm_storeu_pd(&FOpid_RL_B.dv6[0], _mm_sub_pd(_mm_set_pd(FOpid_RL_B.x2,
+      FOpid_RL_B.x1), _mm_set1_pd(b[i])));
+    d3 = FOpid_RL_B.x3 - b[i];
+    d3 = exp(-((FOpid_RL_B.dv6[0] * FOpid_RL_B.dv6[0] + FOpid_RL_B.dv6[1] *
+                FOpid_RL_B.dv6[1]) + d3 * d3) * 1.0204081632653064);
+    FOpid_RL_B.phi_c[i] = d3;
+    Kp += d3 * d3;
+    e_id += Wi[i] * d3;
+  }
+
+  FOpid_RL_B.x1 = sqrt(Kp);
+  e_id = y - e_id;
+  if (fabs(e_id) > 0.002) {
+    FOpid_RL_B.x2 = 0.03 * e_id;
+    for (i = 0; i < 7; i++) {
+      e_id = Wi[i];
+      e_id = (FOpid_RL_B.x2 * FOpid_RL_B.phi_c[i] + e_id) - 0.004 * e_id;
+      Wi[i] = e_id;
+      if (e_id > 2.0) {
+        e_id = 2.0;
+        Wi[i] = 2.0;
+      }
+
+      if (e_id < -2.0) {
+        Wi[i] = -2.0;
+      }
+    }
+  }
+
+  e_id = 0.0;
+  for (i = 0; i < 7; i++) {
+    e_id += Wi[i] * FOpid_RL_B.phi_c[i];
+  }
+
+  e_id = fabs(e_id);
+  FOpid_RL_B.x2 = e_id + 0.08;
+  if (e_id + 0.08 > 1.2) {
+    FOpid_RL_B.x2 = 1.2;
+  }
+
+  *jhat = 0.95 * *jhat + 0.05 * FOpid_RL_B.x2;
+  e_id = fabs(e);
+  *ema_abs = 0.995 * *ema_abs + 0.005 * e_id;
+  if (*ema_abs >= 0.001) {
+    mu = *ema_abs;
+  } else {
+    mu = 0.001;
+  }
+
+  if ((e_id > 1.8 * mu) && (e_id > 0.02)) {
+    (*bad_cnt)++;
+  } else if (*bad_cnt - 1.0 >= 0.0) {
+    (*bad_cnt)--;
+  } else {
+    *bad_cnt = 0.0;
+  }
+
+  if (*bad_cnt > 40.0) {
+    *freeze = true;
+    for (i = 0; i <= 32; i += 2) {
+      _mm_storeu_pd(&Wc[i], _mm_mul_pd(_mm_set1_pd(0.98), _mm_loadu_pd(&Wc[i])));
+    }
+
+    Wc[34] *= 0.98;
+  } else if (*bad_cnt == 0.0) {
+    *freeze = false;
+  }
+
+  for (c_k = 0; c_k < 5; c_k++) {
+    FOpid_RL_B.x2 = 0.0;
+    for (i = 0; i < 7; i++) {
+      FOpid_RL_B.x2 += Wc[7 * c_k + i] * FOpid_RL_B.phi_c[i];
+    }
+
+    FOpid_RL_B.raw_net_c[c_k] = FOpid_RL_B.x2;
+    params[c_k] = lim_p[c_k] * tanh(FOpid_RL_B.x2) + base_p[c_k];
+  }
+
+  Kp = params[0];
+  if (params[0] > -0.05) {
+    Kp = -0.05;
+  }
+
+  mu = base_p[0] - lim_p[0];
+  if (Kp < mu) {
+    Kp = mu;
+  }
+
+  FOpid_RL_B.x2 = params[1];
+  if (params[1] > 0.0) {
+    FOpid_RL_B.x2 = 0.0;
+  }
+
+  mu = base_p[1] - lim_p[1];
+  if (FOpid_RL_B.x2 < mu) {
+    FOpid_RL_B.x2 = mu;
+  }
+
+  FOpid_RL_B.x3 = params[2];
+  if (params[2] > 0.0) {
+    FOpid_RL_B.x3 = 0.0;
+  }
+
+  mu = base_p[2] - lim_p[2];
+  if (FOpid_RL_B.x3 < mu) {
+    FOpid_RL_B.x3 = mu;
+  }
+
+  d3 = params[3];
+  if (params[3] < 0.45) {
+    d3 = 0.45;
+  }
+
+  if (d3 > 1.15) {
+    d3 = 1.15;
+  }
+
+  mu = params[4];
+  if (params[4] < 0.4) {
+    mu = 0.4;
+  }
+
+  if (mu > 1.05) {
+    mu = 1.05;
+  }
+
+  params[0] = Kp;
+  params[1] = FOpid_RL_B.x2;
+  params[2] = FOpid_RL_B.x3;
+  params[3] = d3;
+  params[4] = mu;
+  if ((fabs(mu - *mu_prev) > 0.0001) || (fabs(d3 - *lam_prev) > 0.0001)) {
+    for (i = 0; i < 5; i++) {
+      cD[i] = 0.0;
+      cI[i] = 0.0;
+    }
+
+    cD[0] = 1.0;
+    cD[1] = 1.0 - (mu + 1.0);
+    cD[2] = (1.0 - (mu + 1.0) / 2.0) * cD[1];
+    cD[3] = (1.0 - (mu + 1.0) / 3.0) * cD[2];
+    cD[4] = (1.0 - (mu + 1.0) / 4.0) * cD[3];
+    cI[0] = 1.0;
+    cI[1] = 1.0 - (1.0 - (d3 - 1.0));
+    cI[2] = (1.0 - (1.0 - (d3 - 1.0)) / 2.0) * cI[1];
+    cI[3] = (1.0 - (1.0 - (d3 - 1.0)) / 3.0) * cI[2];
+    cI[4] = (1.0 - (1.0 - (d3 - 1.0)) / 4.0) * cI[3];
+    Ts_pow[0] = FOpid_RL_rt_powd_snf(0.01, -mu);
+    Ts_pow[1] = FOpid_RL_rt_powd_snf(0.01, d3);
+    *mu_prev = mu;
+    *lam_prev = d3;
+  }
+
+  d3 = 0.0;
+  I_gl = 0.0;
+  for (i = 0; i < 5; i++) {
+    _mm_storeu_pd(&FOpid_RL_B.dv6[0], _mm_add_pd(_mm_mul_pd(_mm_set_pd(cI[i],
+      cD[i]), _mm_set1_pd(e_buf[i])), _mm_set_pd(I_gl, d3)));
+    d3 = FOpid_RL_B.dv6[0];
+    I_gl = FOpid_RL_B.dv6[1];
+  }
+
+  d3 *= Ts_pow[0];
+  if (d3 > 6.0) {
+    d3 = 6.0;
+  }
+
+  if (d3 < -6.0) {
+    d3 = -6.0;
+  }
+
+  mu = e * 0.01;
+  *int_e += mu;
+  if (*int_e > 0.6) {
+    *int_e = 0.6;
+  }
+
+  if (*int_e < -0.6) {
+    *int_e = -0.6;
+  }
+
+  if (((u_prev >= 0.2009) && (-e > 0.0)) || ((u_prev <= -0.2009) && (-e < 0.0)))
+  {
+    *int_e -= mu;
+  }
+
+  mu = 0.2 * I_gl * Ts_pow[1] + 0.8 * *int_e;
+  *u = (Kp * e + FOpid_RL_B.x2 * mu) + FOpid_RL_B.x3 * d3;
+  if (*u > 0.205) {
+    *u = 0.205;
+  } else if (*u < -0.205) {
+    *u = -0.205;
+  }
+
+  if (!*freeze) {
+    FOpid_RL_B.sens_b[0] = e;
+    FOpid_RL_B.sens_b[1] = mu;
+    FOpid_RL_B.sens_b[2] = d3;
+    FOpid_RL_B.sens_b[3] = mu * -4.595219855134923 * 0.05 * FOpid_RL_B.x2;
+    FOpid_RL_B.sens_b[4] = -d3 * -4.595219855134923 * 0.05 * FOpid_RL_B.x3;
+    for (i = 0; i < 5; i++) {
+      FOpid_RL_B.x2 = tanh(FOpid_RL_B.raw_net_c[i]);
+      FOpid_RL_B.raw_net_c[i] = FOpid_RL_B.x2;
+      FOpid_RL_B.dtanh_p[i] = 1.0 - FOpid_RL_B.x2 * FOpid_RL_B.x2;
+    }
+
+    FOpid_RL_B.x2 = e;
+    if (e_id < 0.004) {
+      FOpid_RL_B.x2 = 0.0;
+    }
+
+    for (i = 0; i < 5; i++) {
+      e_id = FOpid_RL_B.x2 * -*jhat * FOpid_RL_B.sens_b[i] * lim_p[i] *
+        FOpid_RL_B.dtanh_p[i] / (FOpid_RL_B.x1 + 0.001);
+      if (e_id > 1.0) {
+        e_id = 1.0;
+      }
+
+      if (e_id < -1.0) {
+        e_id = -1.0;
+      }
+
+      e_id *= c[i];
+      for (c_k = 0; c_k < 7; c_k++) {
+        Wc_tmp = 7 * i + c_k;
+        FOpid_RL_B.x3 = Wc[Wc_tmp];
+        FOpid_RL_B.x3 = (e_id * FOpid_RL_B.phi_c[c_k] + FOpid_RL_B.x3) - 0.008 *
+          FOpid_RL_B.x3;
+        Wc[Wc_tmp] = FOpid_RL_B.x3;
+        if (FOpid_RL_B.x3 > 2.0) {
+          FOpid_RL_B.x3 = 2.0;
+          Wc[Wc_tmp] = 2.0;
+        }
+
+        if (FOpid_RL_B.x3 < -2.0) {
+          Wc[Wc_tmp] = -2.0;
+        }
+      }
+    }
+  }
+}
+
 /* Function for MATLAB Function: '<Root>/MATLAB Function1' */
 void FOpid_RL::FOpid_RL_step_loop_rbf(real_T e, real_T y, real_T u_prev, const
   real_T e_buf[15], real_T *int_e, real_T Wc[35], real_T Wi[7], const real_T
@@ -835,13 +1079,13 @@ void FOpid_RL::FOpid_RL_step_loop_rbf(real_T e, real_T y, real_T u_prev, const
   FOpid_RL_B.x_in_idx_2 = tanh(u_prev / u_max);
   FOpid_RL_B.y_hat = 0.0;
   for (FOpid_RL_B.j = 0; FOpid_RL_B.j < 7; FOpid_RL_B.j++) {
-    _mm_storeu_pd(&FOpid_RL_B.dv4[0], _mm_sub_pd(_mm_set_pd
+    _mm_storeu_pd(&FOpid_RL_B.dv5[0], _mm_sub_pd(_mm_set_pd
       (FOpid_RL_B.x_in_idx_1, FOpid_RL_B.x_in_idx_0), _mm_set1_pd(b[FOpid_RL_B.j])));
     FOpid_RL_B.Kp = FOpid_RL_B.x_in_idx_2 - b[FOpid_RL_B.j];
-    FOpid_RL_B.Kp = exp(-((FOpid_RL_B.dv4[0] * FOpid_RL_B.dv4[0] +
-      FOpid_RL_B.dv4[1] * FOpid_RL_B.dv4[1]) + FOpid_RL_B.Kp * FOpid_RL_B.Kp) /
+    FOpid_RL_B.Kp = exp(-((FOpid_RL_B.dv5[0] * FOpid_RL_B.dv5[0] +
+      FOpid_RL_B.dv5[1] * FOpid_RL_B.dv5[1]) + FOpid_RL_B.Kp * FOpid_RL_B.Kp) /
                         0.8450000000000001);
-    FOpid_RL_B.phi[FOpid_RL_B.j] = FOpid_RL_B.Kp;
+    FOpid_RL_B.phi_m[FOpid_RL_B.j] = FOpid_RL_B.Kp;
     FOpid_RL_B.y_hat += Wi[FOpid_RL_B.j] * FOpid_RL_B.Kp;
   }
 
@@ -849,10 +1093,12 @@ void FOpid_RL::FOpid_RL_step_loop_rbf(real_T e, real_T y, real_T u_prev, const
   FOpid_RL_B.x_in_idx_1 = 0.0;
   for (FOpid_RL_B.j = 0; FOpid_RL_B.j < 7; FOpid_RL_B.j++) {
     FOpid_RL_B.x_in_idx_2 = Wi[FOpid_RL_B.j];
-    FOpid_RL_B.x_in_idx_2 = (FOpid_RL_B.x_in_idx_0 * FOpid_RL_B.phi[FOpid_RL_B.j]
-      + FOpid_RL_B.x_in_idx_2) - 0.001 * FOpid_RL_B.x_in_idx_2;
+    FOpid_RL_B.x_in_idx_2 = (FOpid_RL_B.x_in_idx_0 *
+      FOpid_RL_B.phi_m[FOpid_RL_B.j] + FOpid_RL_B.x_in_idx_2) - 0.001 *
+      FOpid_RL_B.x_in_idx_2;
     Wi[FOpid_RL_B.j] = FOpid_RL_B.x_in_idx_2;
-    FOpid_RL_B.x_in_idx_1 += FOpid_RL_B.x_in_idx_2 * FOpid_RL_B.phi[FOpid_RL_B.j];
+    FOpid_RL_B.x_in_idx_1 += FOpid_RL_B.x_in_idx_2 *
+      FOpid_RL_B.phi_m[FOpid_RL_B.j];
   }
 
   FOpid_RL_B.I_gl = fabs(FOpid_RL_B.x_in_idx_1) + 0.05;
@@ -865,7 +1111,7 @@ void FOpid_RL::FOpid_RL_step_loop_rbf(real_T e, real_T y, real_T u_prev, const
     FOpid_RL_B.x_in_idx_1 = 0.0;
     for (FOpid_RL_B.j = 0; FOpid_RL_B.j < 7; FOpid_RL_B.j++) {
       FOpid_RL_B.x_in_idx_1 += Wc[7 * c_k + FOpid_RL_B.j] *
-        FOpid_RL_B.phi[FOpid_RL_B.j];
+        FOpid_RL_B.phi_m[FOpid_RL_B.j];
     }
 
     FOpid_RL_B.raw_net[c_k] = FOpid_RL_B.x_in_idx_1;
@@ -987,109 +1233,109 @@ void FOpid_RL::FOpid_RL_step_loop_rbf(real_T e, real_T y, real_T u_prev, const
     *u = -u_max;
   }
 
-  FOpid_RL_B.sens[0] = e;
-  FOpid_RL_B.sens[1] = FOpid_RL_B.lam;
-  FOpid_RL_B.sens[2] = FOpid_RL_B.y_hat;
-  FOpid_RL_B.sens[3] = FOpid_RL_B.lam * -4.595219855134923 * 0.1 *
+  FOpid_RL_B.sens_k[0] = e;
+  FOpid_RL_B.sens_k[1] = FOpid_RL_B.lam;
+  FOpid_RL_B.sens_k[2] = FOpid_RL_B.y_hat;
+  FOpid_RL_B.sens_k[3] = FOpid_RL_B.lam * -4.595219855134923 * 0.1 *
     FOpid_RL_B.x_in_idx_1;
-  FOpid_RL_B.sens[4] = -FOpid_RL_B.y_hat * -4.595219855134923 * 0.1 *
+  FOpid_RL_B.sens_k[4] = -FOpid_RL_B.y_hat * -4.595219855134923 * 0.1 *
     FOpid_RL_B.x_in_idx_2;
   for (c_k = 0; c_k < 5; c_k++) {
     FOpid_RL_B.x_in_idx_1 = tanh(FOpid_RL_B.raw_net[c_k]);
     FOpid_RL_B.raw_net[c_k] = FOpid_RL_B.x_in_idx_1;
-    FOpid_RL_B.x_in_idx_1 = e * FOpid_RL_B.x_in_idx_0 * FOpid_RL_B.sens[c_k] *
+    FOpid_RL_B.x_in_idx_1 = e * FOpid_RL_B.x_in_idx_0 * FOpid_RL_B.sens_k[c_k] *
       lim_p[c_k] * (1.0 - FOpid_RL_B.x_in_idx_1 * FOpid_RL_B.x_in_idx_1) * d[c_k];
     tmp = _mm_loadu_pd(&Wc[7 * c_k]);
     tmp_0 = _mm_set1_pd(FOpid_RL_B.x_in_idx_1);
     tmp_1 = _mm_set1_pd(0.002);
-    _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_sub_pd(_mm_add_pd(tmp, _mm_mul_pd
-      (tmp_0, _mm_loadu_pd(&FOpid_RL_B.phi[0]))), _mm_mul_pd(tmp_1, tmp)));
-    if (FOpid_RL_B.dv2[0] <= 3.0) {
-      FOpid_RL_B.x_in_idx_2 = FOpid_RL_B.dv2[0];
+    _mm_storeu_pd(&FOpid_RL_B.dv3[0], _mm_sub_pd(_mm_add_pd(tmp, _mm_mul_pd
+      (tmp_0, _mm_loadu_pd(&FOpid_RL_B.phi_m[0]))), _mm_mul_pd(tmp_1, tmp)));
+    if (FOpid_RL_B.dv3[0] <= 3.0) {
+      FOpid_RL_B.x_in_idx_2 = FOpid_RL_B.dv3[0];
     } else {
       FOpid_RL_B.x_in_idx_2 = 3.0;
     }
 
-    if (FOpid_RL_B.dv2[1] <= 3.0) {
-      FOpid_RL_B.y_hat = FOpid_RL_B.dv2[1];
+    if (FOpid_RL_B.dv3[1] <= 3.0) {
+      FOpid_RL_B.y_hat = FOpid_RL_B.dv3[1];
     } else {
       FOpid_RL_B.y_hat = 3.0;
     }
 
     if (FOpid_RL_B.x_in_idx_2 >= -3.0) {
-      FOpid_RL_B.dv3[0] = FOpid_RL_B.x_in_idx_2;
+      FOpid_RL_B.dv4[0] = FOpid_RL_B.x_in_idx_2;
     } else {
-      FOpid_RL_B.dv3[0] = -3.0;
+      FOpid_RL_B.dv4[0] = -3.0;
     }
 
     if (FOpid_RL_B.y_hat >= -3.0) {
-      FOpid_RL_B.dv3[1] = FOpid_RL_B.y_hat;
+      FOpid_RL_B.dv4[1] = FOpid_RL_B.y_hat;
     } else {
-      FOpid_RL_B.dv3[1] = -3.0;
+      FOpid_RL_B.dv4[1] = -3.0;
     }
 
-    _mm_storeu_pd(&Wc[7 * c_k], _mm_loadu_pd(&FOpid_RL_B.dv3[0]));
+    _mm_storeu_pd(&Wc[7 * c_k], _mm_loadu_pd(&FOpid_RL_B.dv4[0]));
     FOpid_RL_B.j = 7 * c_k + 2;
     tmp = _mm_loadu_pd(&Wc[FOpid_RL_B.j]);
-    _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_sub_pd(_mm_add_pd(tmp, _mm_mul_pd
-      (tmp_0, _mm_loadu_pd(&FOpid_RL_B.phi[2]))), _mm_mul_pd(tmp_1, tmp)));
-    if (FOpid_RL_B.dv2[0] <= 3.0) {
-      FOpid_RL_B.x_in_idx_2 = FOpid_RL_B.dv2[0];
+    _mm_storeu_pd(&FOpid_RL_B.dv3[0], _mm_sub_pd(_mm_add_pd(tmp, _mm_mul_pd
+      (tmp_0, _mm_loadu_pd(&FOpid_RL_B.phi_m[2]))), _mm_mul_pd(tmp_1, tmp)));
+    if (FOpid_RL_B.dv3[0] <= 3.0) {
+      FOpid_RL_B.x_in_idx_2 = FOpid_RL_B.dv3[0];
     } else {
       FOpid_RL_B.x_in_idx_2 = 3.0;
     }
 
-    if (FOpid_RL_B.dv2[1] <= 3.0) {
-      FOpid_RL_B.y_hat = FOpid_RL_B.dv2[1];
+    if (FOpid_RL_B.dv3[1] <= 3.0) {
+      FOpid_RL_B.y_hat = FOpid_RL_B.dv3[1];
     } else {
       FOpid_RL_B.y_hat = 3.0;
     }
 
     if (FOpid_RL_B.x_in_idx_2 >= -3.0) {
-      FOpid_RL_B.dv3[0] = FOpid_RL_B.x_in_idx_2;
+      FOpid_RL_B.dv4[0] = FOpid_RL_B.x_in_idx_2;
     } else {
-      FOpid_RL_B.dv3[0] = -3.0;
+      FOpid_RL_B.dv4[0] = -3.0;
     }
 
     if (FOpid_RL_B.y_hat >= -3.0) {
-      FOpid_RL_B.dv3[1] = FOpid_RL_B.y_hat;
+      FOpid_RL_B.dv4[1] = FOpid_RL_B.y_hat;
     } else {
-      FOpid_RL_B.dv3[1] = -3.0;
+      FOpid_RL_B.dv4[1] = -3.0;
     }
 
-    _mm_storeu_pd(&Wc[FOpid_RL_B.j], _mm_loadu_pd(&FOpid_RL_B.dv3[0]));
+    _mm_storeu_pd(&Wc[FOpid_RL_B.j], _mm_loadu_pd(&FOpid_RL_B.dv4[0]));
     FOpid_RL_B.j = 7 * c_k + 4;
     tmp = _mm_loadu_pd(&Wc[FOpid_RL_B.j]);
-    _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_sub_pd(_mm_add_pd(tmp, _mm_mul_pd
-      (tmp_0, _mm_loadu_pd(&FOpid_RL_B.phi[4]))), _mm_mul_pd(tmp_1, tmp)));
-    if (FOpid_RL_B.dv2[0] <= 3.0) {
-      FOpid_RL_B.x_in_idx_2 = FOpid_RL_B.dv2[0];
+    _mm_storeu_pd(&FOpid_RL_B.dv3[0], _mm_sub_pd(_mm_add_pd(tmp, _mm_mul_pd
+      (tmp_0, _mm_loadu_pd(&FOpid_RL_B.phi_m[4]))), _mm_mul_pd(tmp_1, tmp)));
+    if (FOpid_RL_B.dv3[0] <= 3.0) {
+      FOpid_RL_B.x_in_idx_2 = FOpid_RL_B.dv3[0];
     } else {
       FOpid_RL_B.x_in_idx_2 = 3.0;
     }
 
-    if (FOpid_RL_B.dv2[1] <= 3.0) {
-      FOpid_RL_B.y_hat = FOpid_RL_B.dv2[1];
+    if (FOpid_RL_B.dv3[1] <= 3.0) {
+      FOpid_RL_B.y_hat = FOpid_RL_B.dv3[1];
     } else {
       FOpid_RL_B.y_hat = 3.0;
     }
 
     if (FOpid_RL_B.x_in_idx_2 >= -3.0) {
-      FOpid_RL_B.dv3[0] = FOpid_RL_B.x_in_idx_2;
+      FOpid_RL_B.dv4[0] = FOpid_RL_B.x_in_idx_2;
     } else {
-      FOpid_RL_B.dv3[0] = -3.0;
+      FOpid_RL_B.dv4[0] = -3.0;
     }
 
     if (FOpid_RL_B.y_hat >= -3.0) {
-      FOpid_RL_B.dv3[1] = FOpid_RL_B.y_hat;
+      FOpid_RL_B.dv4[1] = FOpid_RL_B.y_hat;
     } else {
-      FOpid_RL_B.dv3[1] = -3.0;
+      FOpid_RL_B.dv4[1] = -3.0;
     }
 
-    _mm_storeu_pd(&Wc[FOpid_RL_B.j], _mm_loadu_pd(&FOpid_RL_B.dv3[0]));
+    _mm_storeu_pd(&Wc[FOpid_RL_B.j], _mm_loadu_pd(&FOpid_RL_B.dv4[0]));
     FOpid_RL_B.j = 7 * c_k + 6;
     FOpid_RL_B.x_in_idx_2 = Wc[FOpid_RL_B.j];
-    FOpid_RL_B.x_in_idx_2 = (FOpid_RL_B.x_in_idx_1 * FOpid_RL_B.phi[6] +
+    FOpid_RL_B.x_in_idx_2 = (FOpid_RL_B.x_in_idx_1 * FOpid_RL_B.phi_m[6] +
       FOpid_RL_B.x_in_idx_2) - 0.002 * FOpid_RL_B.x_in_idx_2;
     if (!(FOpid_RL_B.x_in_idx_2 <= 3.0)) {
       FOpid_RL_B.x_in_idx_2 = 3.0;
@@ -1101,72 +1347,6 @@ void FOpid_RL::FOpid_RL_step_loop_rbf(real_T e, real_T y, real_T u_prev, const
       Wc[FOpid_RL_B.j] = -3.0;
     }
   }
-}
-
-real_T rt_remd_snf(real_T u0, real_T u1)
-{
-  real_T y;
-  if (rtIsNaN(u0) || rtIsNaN(u1) || rtIsInf(u0)) {
-    y = (rtNaN);
-  } else if (rtIsInf(u1)) {
-    y = u0;
-  } else {
-    real_T q;
-    if (u1 < 0.0) {
-      q = ceil(u1);
-    } else {
-      q = floor(u1);
-    }
-
-    if ((u1 != 0.0) && (u1 != q)) {
-      q = fabs(u0 / u1);
-      if (!(fabs(q - floor(q + 0.5)) > DBL_EPSILON * q)) {
-        y = 0.0 * u0;
-      } else {
-        y = fmod(u0, u1);
-      }
-    } else {
-      y = fmod(u0, u1);
-    }
-  }
-
-  return y;
-}
-
-real_T rt_atan2d_snf(real_T u0, real_T u1)
-{
-  real_T y;
-  if (rtIsNaN(u0) || rtIsNaN(u1)) {
-    y = (rtNaN);
-  } else if (rtIsInf(u0) && rtIsInf(u1)) {
-    int32_T tmp;
-    int32_T tmp_0;
-    if (u0 > 0.0) {
-      tmp = 1;
-    } else {
-      tmp = -1;
-    }
-
-    if (u1 > 0.0) {
-      tmp_0 = 1;
-    } else {
-      tmp_0 = -1;
-    }
-
-    y = atan2(static_cast<real_T>(tmp), static_cast<real_T>(tmp_0));
-  } else if (u1 == 0.0) {
-    if (u0 > 0.0) {
-      y = RT_PI / 2.0;
-    } else if (u0 < 0.0) {
-      y = -(RT_PI / 2.0);
-    } else {
-      y = 0.0;
-    }
-  } else {
-    y = atan2(u0, u1);
-  }
-
-  return y;
 }
 
 /* Model step function */
@@ -1208,13 +1388,25 @@ void FOpid_RL::step()
     static const uint8_T b_1[11] = { 101U, 107U, 114U, 97U, 110U, 111U, 112U,
       108U, 97U, 110U, 111U };
 
-    static const real_T b_2[5] = { 0.5, 0.1, 0.05, 0.92, 0.7 };
+    static const real_T b_2[7] = { -1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0 };
+
+    static const real_T lim_p[5] = { 0.08, 0.02, 0.03, 0.1, 0.1 };
+
+    static const real_T base_p[5] = { 0.25, 0.05, 0.08, 0.92, 0.7 };
+
+    static const real_T d[5] = { 0.015, 0.006, 0.01, 0.003, 0.003 };
+
+    static const real_T e[5] = { -1.4, -0.1, -0.08, 0.95, 0.85 };
+
+    static const real_T f[5] = { 0.25, 0.03, 0.03, 0.1, 0.1 };
+
+    static const real_T b_3[5] = { 0.5, 0.1, 0.05, 0.92, 0.7 };
 
     static const real_T c[5] = { 0.2, 0.05, 0.04, 0.2, 0.2 };
 
-    static const real_T d[5] = { -0.9, -0.08, -0.01, 0.95, 0.85 };
+    static const real_T d_0[5] = { -0.9, -0.08, -0.01, 0.95, 0.85 };
 
-    static const real_T e[5] = { 0.3, 0.04, 0.01, 0.2, 0.2 };
+    static const real_T e_0[5] = { 0.3, 0.04, 0.01, 0.2, 0.2 };
 
     /* BusAssignment: '<Root>/Bus Assignment-IMU' */
     memset(&FOpid_RL_B.BusAssignmentIMU, 0, sizeof(SL_Bus_sensor_msgs_Imu));
@@ -1222,7 +1414,7 @@ void FOpid_RL::step()
     /* RelationalOperator: '<S40>/Compare' incorporates:
      *  Constant: '<S40>/Constant'
      */
-    FOpid_RL_B.Compare = (FOpid_RL_X.Integrator_CSTATE[11] >= 0.18);
+    FOpid_RL_B.Compare = (FOpid_RL_X.Integrator_CSTATE[11] >= 100.18);
 
     /* Outputs for Enabled SubSystem: '<S50>/Hugw(s)' incorporates:
      *  EnablePort: '<S63>/Enable'
@@ -1319,18 +1511,18 @@ void FOpid_RL::step()
     FOpid_RL_B.cosa = cos(FOpid_RL_B.wbe_b[0]);
     FOpid_RL_B.cosb = cos(FOpid_RL_B.wbe_b[1]);
     FOpid_RL_B.cosc = cos(FOpid_RL_B.wbe_b[2]);
-    FOpid_RL_B.rtb_CoordinateTransformationC_b = FOpid_RL_B.cosa *
+    FOpid_RL_B.rtb_CoordinateTransformationC_h = FOpid_RL_B.cosa *
       FOpid_RL_B.cosb;
-    FOpid_RL_B.rtb_CoordinateTransformationC_n = FOpid_RL_B.sina *
+    FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_B.sina *
       FOpid_RL_B.sinb * FOpid_RL_B.sinc +
-      FOpid_RL_B.rtb_CoordinateTransformationC_b * FOpid_RL_B.cosc;
-    FOpid_RL_B.rtb_CoordinateTransformationC_b =
-      FOpid_RL_B.rtb_CoordinateTransformationC_b * FOpid_RL_B.sinc -
+      FOpid_RL_B.rtb_CoordinateTransformationC_h * FOpid_RL_B.cosc;
+    FOpid_RL_B.rtb_CoordinateTransformationC_h =
+      FOpid_RL_B.rtb_CoordinateTransformationC_h * FOpid_RL_B.sinc -
       FOpid_RL_B.cosc * FOpid_RL_B.sina * FOpid_RL_B.sinb;
-    FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_B.cosa *
+    FOpid_RL_B.rtb_CoordinateTransformationC_b = FOpid_RL_B.cosa *
       FOpid_RL_B.cosc * FOpid_RL_B.sinb + FOpid_RL_B.cosb * FOpid_RL_B.sina *
       FOpid_RL_B.sinc;
-    FOpid_RL_B.cosc = FOpid_RL_B.cosb * FOpid_RL_B.cosc * FOpid_RL_B.sina -
+    FOpid_RL_B.cosb = FOpid_RL_B.cosb * FOpid_RL_B.cosc * FOpid_RL_B.sina -
       FOpid_RL_B.cosa * FOpid_RL_B.sinb * FOpid_RL_B.sinc;
     if (tmp_0) {
       /* MATLAB Function: '<Root>/MATLAB Function-IMU2' */
@@ -1348,20 +1540,20 @@ void FOpid_RL::step()
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_gazebo'
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_odometry'
      */
-    FOpid_RL_B.sinb = 0.0 * FOpid_RL_B.rtb_CoordinateTransformationC_l +
-      FOpid_RL_B.rtb_CoordinateTransformationC_b;
+    FOpid_RL_B.sinc = 0.0 * FOpid_RL_B.rtb_CoordinateTransformationC_b +
+      FOpid_RL_B.rtb_CoordinateTransformationC_h;
 
     /* BusAssignment: '<Root>/Bus Assignment-IMU' incorporates:
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_imu'
      */
-    FOpid_RL_B.BusAssignmentIMU.orientation.x = -FOpid_RL_B.sinb;
+    FOpid_RL_B.BusAssignmentIMU.orientation.x = -FOpid_RL_B.sinc;
 
     /* MATLAB Function: '<Root>/MATLAB Function-ned_to_imu' incorporates:
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_gazebo'
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_odometry'
      */
-    FOpid_RL_B.sina = 0.0 * FOpid_RL_B.rtb_CoordinateTransformationC_b -
-      FOpid_RL_B.rtb_CoordinateTransformationC_l;
+    FOpid_RL_B.sina = 0.0 * FOpid_RL_B.rtb_CoordinateTransformationC_h -
+      FOpid_RL_B.rtb_CoordinateTransformationC_b;
 
     /* BusAssignment: '<Root>/Bus Assignment-IMU' incorporates:
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_imu'
@@ -1372,20 +1564,20 @@ void FOpid_RL::step()
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_gazebo'
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_odometry'
      */
-    FOpid_RL_B.sinc = 0.0 * FOpid_RL_B.rtb_CoordinateTransformationC_n -
-      FOpid_RL_B.cosc;
+    FOpid_RL_B.sinb = 0.0 * FOpid_RL_B.rtb_CoordinateTransformationC_l -
+      FOpid_RL_B.cosb;
 
     /* BusAssignment: '<Root>/Bus Assignment-IMU' incorporates:
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_imu'
      */
-    FOpid_RL_B.BusAssignmentIMU.orientation.z = -FOpid_RL_B.sinc;
+    FOpid_RL_B.BusAssignmentIMU.orientation.z = -FOpid_RL_B.sinb;
 
     /* MATLAB Function: '<Root>/MATLAB Function-ned_to_imu' incorporates:
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_gazebo'
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_odometry'
      */
-    FOpid_RL_B.cosa = 0.0 * FOpid_RL_B.cosc +
-      FOpid_RL_B.rtb_CoordinateTransformationC_n;
+    FOpid_RL_B.cosa = 0.0 * FOpid_RL_B.cosb +
+      FOpid_RL_B.rtb_CoordinateTransformationC_l;
 
     /* BusAssignment: '<Root>/Bus Assignment-IMU' incorporates:
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_imu'
@@ -1428,42 +1620,36 @@ void FOpid_RL::step()
       /* End of MATLAB Function: '<Root>/MATLAB Function-Odometry1' */
     }
 
-    /* Clock: '<Root>/Clock' incorporates:
-     *  Clock: '<S32>/Clock'
-     */
-    FOpid_RL_B.cosb = (&FOpid_RL_M)->Timing.t[0];
+    /* Clock: '<Root>/Clock' */
+    FOpid_RL_B.cosc = (&FOpid_RL_M)->Timing.t[0];
 
-    /* MATLAB Function: '<Root>/MATLAB Function-clocl' incorporates:
-     *  Clock: '<Root>/Clock'
-     */
-    FOpid_RL_B.CL_h_IGE = floor(FOpid_RL_B.cosb);
+    /* MATLAB Function: '<Root>/MATLAB Function-clocl' */
+    FOpid_RL_B.CL_w_IGE = floor(FOpid_RL_B.cosc);
 
     /* BusAssignment: '<Root>/Bus Assignment-ODOM' */
     memset(&FOpid_RL_B.BusAssignmentODOM, 0, sizeof(SL_Bus_nav_msgs_Odometry));
 
-    /* MATLAB Function: '<Root>/MATLAB Function-clocl' incorporates:
-     *  Clock: '<Root>/Clock'
-     */
-    if (FOpid_RL_B.CL_h_IGE < 2.147483648E+9) {
-      if (FOpid_RL_B.CL_h_IGE >= -2.147483648E+9) {
-        FOpid_RL_B.i = static_cast<int32_T>(FOpid_RL_B.CL_h_IGE);
+    /* MATLAB Function: '<Root>/MATLAB Function-clocl' */
+    if (FOpid_RL_B.CL_w_IGE < 2.147483648E+9) {
+      if (FOpid_RL_B.CL_w_IGE >= -2.147483648E+9) {
+        FOpid_RL_B.RelayEnableFlight = static_cast<int32_T>(FOpid_RL_B.CL_w_IGE);
       } else {
-        FOpid_RL_B.i = MIN_int32_T;
+        FOpid_RL_B.RelayEnableFlight = MIN_int32_T;
       }
     } else {
-      FOpid_RL_B.i = MAX_int32_T;
+      FOpid_RL_B.RelayEnableFlight = MAX_int32_T;
     }
 
-    FOpid_RL_B.CL_h_IGE = rt_roundd_snf((FOpid_RL_B.cosb - FOpid_RL_B.CL_h_IGE) *
+    FOpid_RL_B.cosc = rt_roundd_snf((FOpid_RL_B.cosc - FOpid_RL_B.CL_w_IGE) *
       1.0E+9);
-    if (FOpid_RL_B.CL_h_IGE < 4.294967296E+9) {
-      if (FOpid_RL_B.CL_h_IGE >= 0.0) {
-        FOpid_RL_B.rtb_nsec_n = static_cast<uint32_T>(FOpid_RL_B.CL_h_IGE);
+    if (FOpid_RL_B.cosc < 4.294967296E+9) {
+      if (FOpid_RL_B.cosc >= 0.0) {
+        FOpid_RL_B.rtb_nsec_e = static_cast<uint32_T>(FOpid_RL_B.cosc);
       } else {
-        FOpid_RL_B.rtb_nsec_n = 0U;
+        FOpid_RL_B.rtb_nsec_e = 0U;
       }
     } else {
-      FOpid_RL_B.rtb_nsec_n = MAX_uint32_T;
+      FOpid_RL_B.rtb_nsec_e = MAX_uint32_T;
     }
 
     /* BusAssignment: '<Root>/Bus Assignment-ODOM' incorporates:
@@ -1475,29 +1661,29 @@ void FOpid_RL::step()
     FOpid_RL_B.BusAssignmentODOM.pose.pose.position.z = -FOpid_RL_B.GainZ;
 
     /* MATLAB Function: '<Root>/MATLAB Function-ned_to_odometry' */
-    FOpid_RL_B.CL_h_IGE = 0.7071 * FOpid_RL_B.sina;
-    FOpid_RL_B.CD_iw_IGE = 0.7071 * -FOpid_RL_B.sinb;
+    FOpid_RL_B.cosc = 0.7071 * FOpid_RL_B.sina;
+    FOpid_RL_B.CL_w_IGE = 0.7071 * -FOpid_RL_B.sinc;
 
     /* BusAssignment: '<Root>/Bus Assignment-ODOM' incorporates:
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_odometry'
      */
-    FOpid_RL_B.BusAssignmentODOM.pose.pose.orientation.x = FOpid_RL_B.CD_iw_IGE
-      + FOpid_RL_B.CL_h_IGE;
-    FOpid_RL_B.BusAssignmentODOM.pose.pose.orientation.y = FOpid_RL_B.CL_h_IGE -
-      FOpid_RL_B.CD_iw_IGE;
+    FOpid_RL_B.BusAssignmentODOM.pose.pose.orientation.x = FOpid_RL_B.CL_w_IGE +
+      FOpid_RL_B.cosc;
+    FOpid_RL_B.BusAssignmentODOM.pose.pose.orientation.y = FOpid_RL_B.cosc -
+      FOpid_RL_B.CL_w_IGE;
 
     /* MATLAB Function: '<Root>/MATLAB Function-ned_to_odometry' */
-    FOpid_RL_B.CL_h_IGE = 0.7071 * FOpid_RL_B.cosa;
-    FOpid_RL_B.CD_iw_IGE = 0.7071 * FOpid_RL_B.sinc;
+    FOpid_RL_B.cosc = 0.7071 * FOpid_RL_B.cosa;
+    FOpid_RL_B.CL_w_IGE = 0.7071 * FOpid_RL_B.sinb;
 
     /* BusAssignment: '<Root>/Bus Assignment-ODOM' incorporates:
      *  MATLAB Function: '<Root>/MATLAB Function-clocl'
      *  MATLAB Function: '<Root>/MATLAB Function-ned_to_odometry'
      */
-    FOpid_RL_B.BusAssignmentODOM.pose.pose.orientation.z = FOpid_RL_B.CD_iw_IGE
-      + FOpid_RL_B.CL_h_IGE;
-    FOpid_RL_B.BusAssignmentODOM.pose.pose.orientation.w = FOpid_RL_B.CL_h_IGE -
-      FOpid_RL_B.CD_iw_IGE;
+    FOpid_RL_B.BusAssignmentODOM.pose.pose.orientation.z = FOpid_RL_B.CL_w_IGE +
+      FOpid_RL_B.cosc;
+    FOpid_RL_B.BusAssignmentODOM.pose.pose.orientation.w = FOpid_RL_B.cosc -
+      FOpid_RL_B.CL_w_IGE;
     FOpid_RL_B.BusAssignmentODOM.header.frame_id_SL_Info.CurrentLength =
       FOpid_RL_B.currentLen_b;
     FOpid_RL_B.BusAssignmentODOM.header.frame_id_SL_Info.ReceivedLength =
@@ -1510,8 +1696,8 @@ void FOpid_RL::step()
       FOpid_RL_B.currentLen;
     FOpid_RL_B.BusAssignmentODOM.child_frame_id_SL_Info.ReceivedLength =
       FOpid_RL_B.receivedLen;
-    FOpid_RL_B.BusAssignmentODOM.header.stamp.sec = FOpid_RL_B.i;
-    FOpid_RL_B.BusAssignmentODOM.header.stamp.nanosec = FOpid_RL_B.rtb_nsec_n;
+    FOpid_RL_B.BusAssignmentODOM.header.stamp.sec = FOpid_RL_B.RelayEnableFlight;
+    FOpid_RL_B.BusAssignmentODOM.header.stamp.nanosec = FOpid_RL_B.rtb_nsec_e;
 
     /* MATLABSystem: '<S28>/SinkBlock' */
     Pub_FOpid_RL_697.publish(&FOpid_RL_B.BusAssignmentODOM);
@@ -1537,18 +1723,19 @@ void FOpid_RL::step()
     FOpid_RL_B.BusAssignmentPoseStaamped.pose.position.y = FOpid_RL_B.x[9];
     FOpid_RL_B.BusAssignmentPoseStaamped.pose.position.z = -FOpid_RL_B.GainZ;
     FOpid_RL_B.BusAssignmentPoseStaamped.pose.orientation.x = 0.7071 *
-      FOpid_RL_B.rtb_CoordinateTransformationC_l + -0.7071 *
-      FOpid_RL_B.rtb_CoordinateTransformationC_b;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b + -0.7071 *
+      FOpid_RL_B.rtb_CoordinateTransformationC_h;
     FOpid_RL_B.BusAssignmentPoseStaamped.pose.orientation.y = 0.7071 *
-      FOpid_RL_B.rtb_CoordinateTransformationC_b - -0.7071 *
-      FOpid_RL_B.rtb_CoordinateTransformationC_l;
+      FOpid_RL_B.rtb_CoordinateTransformationC_h - -0.7071 *
+      FOpid_RL_B.rtb_CoordinateTransformationC_b;
     FOpid_RL_B.BusAssignmentPoseStaamped.pose.orientation.z = -(0.7071 *
-      FOpid_RL_B.cosc + -0.7071 * FOpid_RL_B.rtb_CoordinateTransformationC_n);
+      FOpid_RL_B.cosb + -0.7071 * FOpid_RL_B.rtb_CoordinateTransformationC_l);
     FOpid_RL_B.BusAssignmentPoseStaamped.pose.orientation.w = 0.7071 *
-      FOpid_RL_B.rtb_CoordinateTransformationC_n - -0.7071 * FOpid_RL_B.cosc;
-    FOpid_RL_B.BusAssignmentPoseStaamped.header.stamp.sec = FOpid_RL_B.i;
+      FOpid_RL_B.rtb_CoordinateTransformationC_l - -0.7071 * FOpid_RL_B.cosb;
+    FOpid_RL_B.BusAssignmentPoseStaamped.header.stamp.sec =
+      FOpid_RL_B.RelayEnableFlight;
     FOpid_RL_B.BusAssignmentPoseStaamped.header.stamp.nanosec =
-      FOpid_RL_B.rtb_nsec_n;
+      FOpid_RL_B.rtb_nsec_e;
 
     /* MATLABSystem: '<S29>/SinkBlock' */
     Pub_FOpid_RL_811.publish(&FOpid_RL_B.BusAssignmentPoseStaamped);
@@ -1572,9 +1759,10 @@ void FOpid_RL::step()
     FOpid_RL_B.BusAssignmentTwistStamped.twist.linear.x = FOpid_RL_B.x[1];
     FOpid_RL_B.BusAssignmentTwistStamped.twist.linear.y = FOpid_RL_B.x[0];
     FOpid_RL_B.BusAssignmentTwistStamped.twist.linear.z = -FOpid_RL_B.x[2];
-    FOpid_RL_B.BusAssignmentTwistStamped.header.stamp.sec = FOpid_RL_B.i;
+    FOpid_RL_B.BusAssignmentTwistStamped.header.stamp.sec =
+      FOpid_RL_B.RelayEnableFlight;
     FOpid_RL_B.BusAssignmentTwistStamped.header.stamp.nanosec =
-      FOpid_RL_B.rtb_nsec_n;
+      FOpid_RL_B.rtb_nsec_e;
 
     /* MATLABSystem: '<S30>/SinkBlock' */
     Pub_FOpid_RL_835.publish(&FOpid_RL_B.BusAssignmentTwistStamped);
@@ -1602,9 +1790,6 @@ void FOpid_RL::step()
 
       /* End of Switch: '<Root>/Switch3' */
 
-      /* UnitDelay: '<Root>/Unit Delay7' */
-      FOpid_RL_B.Saturation2 = FOpid_RL_DW.UnitDelay7_DSTATE;
-
       /* MATLABSystem: '<S35>/SourceBlock' */
       FOpid_RL_B.SourceBlock_o1 = Sub_FOpid_RL_377.getLatestMessage
         (&FOpid_RL_B.SourceBlock_o2);
@@ -1629,12 +1814,12 @@ void FOpid_RL::step()
       /* End of Switch: '<Root>/Switch2' */
 
       /* RateLimiter: '<Root>/Rate Limiter2' */
-      FOpid_RL_B.rtb_CoordinateTransformationC_n = FOpid_RL_B.Switch2 -
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_B.Switch2 -
         FOpid_RL_DW.PrevY;
-      if (FOpid_RL_B.rtb_CoordinateTransformationC_n > 0.005) {
+      if (FOpid_RL_B.rtb_CoordinateTransformationC_l > 0.005) {
         /* RateLimiter: '<Root>/Rate Limiter2' */
         FOpid_RL_B.RateLimiter2 = FOpid_RL_DW.PrevY + 0.005;
-      } else if (FOpid_RL_B.rtb_CoordinateTransformationC_n < -0.005) {
+      } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < -0.005) {
         /* RateLimiter: '<Root>/Rate Limiter2' */
         FOpid_RL_B.RateLimiter2 = FOpid_RL_DW.PrevY - 0.005;
       } else {
@@ -1656,18 +1841,22 @@ void FOpid_RL::step()
         (!(FOpid_RL_B.x[0] <= 12.0) && FOpid_RL_DW.RelayEnableFlight_Mode));
     }
 
+    /* BusAssignment: '<Root>/Bus Assignment-MODELO' */
+    memset(&FOpid_RL_B.BusAssignmentMODELO, 0, sizeof
+           (SL_Bus_gazebo_msgs_SetEntityStateRequest));
+
+    /* Relay: '<Root>/Relay-Enable-Flight' */
     if (FOpid_RL_DW.RelayEnableFlight_Mode) {
-      FOpid_RL_B.i = 1;
+      FOpid_RL_B.RelayEnableFlight = 1;
     } else {
-      FOpid_RL_B.i = 0;
+      FOpid_RL_B.RelayEnableFlight = 0;
     }
 
-    /* End of Relay: '<Root>/Relay-Enable-Flight' */
     if (tmp_0) {
       /* Outputs for Enabled SubSystem: '<Root>/Subsystem3' incorporates:
        *  EnablePort: '<S38>/Enable'
        */
-      if (FOpid_RL_B.i > 0) {
+      if (FOpid_RL_B.RelayEnableFlight > 0) {
         /* MATLAB Function: '<S38>/MATLAB Function - fopid_yaw' incorporates:
          *  Constant: '<Root>/Constant10'
          *  Constant: '<Root>/Constant11'
@@ -1726,12 +1915,12 @@ void FOpid_RL::step()
       /* RateLimiter: '<Root>/Rate Limiter3' incorporates:
        *  Gain: '<Root>/Gain-roll_sp'
        */
-      FOpid_RL_B.rtb_CoordinateTransformationC_n = -FOpid_RL_B.u -
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = -FOpid_RL_B.u -
         FOpid_RL_DW.PrevY_e;
-      if (FOpid_RL_B.rtb_CoordinateTransformationC_n > FOpid_RL_period) {
+      if (FOpid_RL_B.rtb_CoordinateTransformationC_l > FOpid_RL_period) {
         /* Gain: '<Root>/Gain2' */
         FOpid_RL_B.Saturation_roll_sp = FOpid_RL_DW.PrevY_e + FOpid_RL_period;
-      } else if (FOpid_RL_B.rtb_CoordinateTransformationC_n < -0.01) {
+      } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < -0.01) {
         /* Gain: '<Root>/Gain2' */
         FOpid_RL_B.Saturation_roll_sp = FOpid_RL_DW.PrevY_e - 0.01;
       }
@@ -1759,13 +1948,10 @@ void FOpid_RL::step()
     /* Sum: '<Root>/Sum4' */
     FOpid_RL_B.Sum4 = FOpid_RL_B.Saturation_roll_sp - FOpid_RL_B.x[6];
     if (tmp_0) {
-      /* Outputs for Enabled SubSystem: '<Root>/Subsystem-AlturaFOPID_RL' incorporates:
-       *  EnablePort: '<S36>/Enable'
-       */
       /* Outputs for Enabled SubSystem: '<Root>/Subsystem2' incorporates:
        *  EnablePort: '<S37>/Enable'
        */
-      if (FOpid_RL_B.i > 0) {
+      if (FOpid_RL_B.RelayEnableFlight > 0) {
         /* MATLAB Function: '<S37>/MATLAB Function - fopid_roll' incorporates:
          *  Constant: '<Root>/Constant'
          *  Constant: '<Root>/Constant1'
@@ -1814,75 +2000,18 @@ void FOpid_RL::step()
         FOpid_RL_DW.y1_g = FOpid_RL_B.x[6];
 
         /* End of MATLAB Function: '<S37>/MATLAB Function - fopid_roll' */
-
-        /* MATLAB Function: '<S36>/MATLAB Function' incorporates:
-         *  UnitDelay: '<Root>/Unit Delay4'
-         *  UnitDelay: '<Root>/Unit Delay6'
-         */
-        FOpid_RL_DW.init_done_not_empty = true;
-        FOpid_RL_B.rtb_UnitDelay_m[0] = FOpid_RL_DW.UnitDelay_DSTATE;
-        memcpy(&FOpid_RL_B.rtb_UnitDelay_m[1], &FOpid_RL_DW.eh_buf[0], 14U *
-               sizeof(real_T));
-        memcpy(&FOpid_RL_DW.eh_buf[0], &FOpid_RL_B.rtb_UnitDelay_m[0], 15U *
-               sizeof(real_T));
-        FOpid_RL_B.rtb_UnitDelay_m[0] = FOpid_RL_DW.UnitDelay5_DSTATE;
-        memcpy(&FOpid_RL_B.rtb_UnitDelay_m[1], &FOpid_RL_DW.ep_buf[0], 14U *
-               sizeof(real_T));
-        memcpy(&FOpid_RL_DW.ep_buf[0], &FOpid_RL_B.rtb_UnitDelay_m[0], 15U *
-               sizeof(real_T));
-        FOpid_RL_step_loop_rbf(FOpid_RL_DW.UnitDelay_DSTATE,
-          FOpid_RL_DW.UnitDelay4_DSTATE, FOpid_RL_DW.uh_prev, FOpid_RL_DW.eh_buf,
-          &FOpid_RL_DW.int_eh, FOpid_RL_DW.Wc_h, FOpid_RL_DW.Wi_h, b_2, c, 1.0,
-          0.5, &FOpid_RL_B.u_h, FOpid_RL_B.TmpSignalConversionAtSFunct);
-        FOpid_RL_step_loop_rbf(FOpid_RL_DW.UnitDelay5_DSTATE,
-          FOpid_RL_DW.UnitDelay6_DSTATE, FOpid_RL_DW.up_prev, FOpid_RL_DW.ep_buf,
-          &FOpid_RL_DW.int_ep, FOpid_RL_DW.Wc_p, FOpid_RL_DW.Wi_p, d, e, -1.0,
-          0.35, &FOpid_RL_B.u_p, FOpid_RL_B.TmpSignalConversionAtSFunct);
-        FOpid_RL_DW.uh_prev = FOpid_RL_B.u_h;
-        FOpid_RL_DW.up_prev = FOpid_RL_B.u_p;
       }
 
       /* End of Outputs for SubSystem: '<Root>/Subsystem2' */
-      /* End of Outputs for SubSystem: '<Root>/Subsystem-AlturaFOPID_RL' */
+
+      /* UnitDelay: '<Root>/Unit Delay8' */
+      FOpid_RL_B.UnitDelay8 = FOpid_RL_DW.UnitDelay8_DSTATE;
     }
 
-    /* Math: '<S32>/Math Function' incorporates:
-     *  Constant: '<S32>/Constant'
-     *  S-Function (sfun_tstart): '<S32>/startTime'
-     *  Sum: '<S32>/Sum'
+    /* Sum: '<Root>/Sum3' incorporates:
+     *  Constant: '<Root>/Constant_U'
      */
-    FOpid_RL_B.rtb_CoordinateTransformationC_b = rt_remd_snf(FOpid_RL_B.cosb -
-      (0.0), 300.0);
-
-    /* Lookup_n-D: '<S32>/Look-Up Table1' incorporates:
-     *  Math: '<S33>/Square2'
-     */
-    FOpid_RL_B.Saturation1 = look1_binlxpw
-      (FOpid_RL_B.rtb_CoordinateTransformationC_b,
-       FOpid_RL_ConstP.LookUpTable1_bp01Data,
-       FOpid_RL_ConstP.LookUpTable1_tableData, 16U);
-
-    /* BusAssignment: '<Root>/Bus Assignment-MODELO' */
-    memset(&FOpid_RL_B.BusAssignmentMODELO, 0, sizeof
-           (SL_Bus_gazebo_msgs_SetEntityStateRequest));
-
-    /* Saturate: '<Root>/Saturation1' */
-    if (FOpid_RL_B.Saturation1 > 25.0) {
-      /* Lookup_n-D: '<S32>/Look-Up Table1' incorporates:
-       *  Saturate: '<Root>/Saturation1'
-       */
-      FOpid_RL_B.Saturation1 = 25.0;
-    } else if (FOpid_RL_B.Saturation1 < 0.0) {
-      /* Lookup_n-D: '<S32>/Look-Up Table1' incorporates:
-       *  Saturate: '<Root>/Saturation1'
-       */
-      FOpid_RL_B.Saturation1 = 0.0;
-    }
-
-    /* End of Saturate: '<Root>/Saturation1' */
-
-    /* Sum: '<Root>/Sum3' */
-    FOpid_RL_B.Sum3 = FOpid_RL_B.Saturation1 - FOpid_RL_B.x[0];
+    FOpid_RL_B.Sum3 = 20.0 - FOpid_RL_B.x[0];
     if (tmp_0) {
       /* MATLAB Function: '<Root>/MATLAB Function - fopid_velocidad' incorporates:
        *  Constant: '<Root>/Constant12'
@@ -1961,9 +2090,9 @@ void FOpid_RL::step()
     FOpid_RL_B.BusAssignmentMODELO.state.pose.position.x = -FOpid_RL_B.x[10];
     FOpid_RL_B.BusAssignmentMODELO.state.pose.position.y = FOpid_RL_B.x[9];
     FOpid_RL_B.BusAssignmentMODELO.state.pose.position.z = FOpid_RL_B.GainZ;
-    FOpid_RL_B.BusAssignmentMODELO.state.pose.orientation.w = FOpid_RL_B.sinc;
+    FOpid_RL_B.BusAssignmentMODELO.state.pose.orientation.w = FOpid_RL_B.sinb;
     FOpid_RL_B.BusAssignmentMODELO.state.pose.orientation.z = FOpid_RL_B.cosa;
-    FOpid_RL_B.BusAssignmentMODELO.state.pose.orientation.y = FOpid_RL_B.sinb;
+    FOpid_RL_B.BusAssignmentMODELO.state.pose.orientation.y = FOpid_RL_B.sinc;
     FOpid_RL_B.BusAssignmentMODELO.state.pose.orientation.x = FOpid_RL_B.sina;
     memcpy(&FOpid_RL_B.BusAssignmentMODELO.state.name[0],
            &FOpid_RL_B.stringOut_d[0], sizeof(uint8_T) << 7U);
@@ -1981,53 +2110,26 @@ void FOpid_RL::step()
 
     /* End of MATLABSystem: '<S6>/ServiceCaller' */
     /* End of Outputs for SubSystem: '<Root>/Call Service' */
-    if (tmp_0) {
-      /* Saturate: '<Root>/Saturation2' */
-      if (FOpid_RL_B.Saturation2 > 0.1) {
-        FOpid_RL_B.Saturation2 = 0.1;
-      } else if (FOpid_RL_B.Saturation2 < -0.1) {
-        FOpid_RL_B.Saturation2 = -0.1;
-      }
-
-      /* End of Saturate: '<Root>/Saturation2' */
-
-      /* RateLimiter: '<Root>/Rate Limiter-theta_sp' */
-      FOpid_RL_B.rtb_CoordinateTransformationC_n = FOpid_RL_B.Saturation2 -
-        FOpid_RL_DW.PrevY_g;
-      if (FOpid_RL_B.rtb_CoordinateTransformationC_n > 0.004) {
-        /* RateLimiter: '<Root>/Rate Limiter-theta_sp' */
-        FOpid_RL_B.RateLimitertheta_sp = FOpid_RL_DW.PrevY_g + 0.004;
-      } else if (FOpid_RL_B.rtb_CoordinateTransformationC_n < -0.004) {
-        /* RateLimiter: '<Root>/Rate Limiter-theta_sp' */
-        FOpid_RL_B.RateLimitertheta_sp = FOpid_RL_DW.PrevY_g - 0.004;
-      } else {
-        /* RateLimiter: '<Root>/Rate Limiter-theta_sp' */
-        FOpid_RL_B.RateLimitertheta_sp = FOpid_RL_B.Saturation2;
-      }
-
-      FOpid_RL_DW.PrevY_g = FOpid_RL_B.RateLimitertheta_sp;
-
-      /* End of RateLimiter: '<Root>/Rate Limiter-theta_sp' */
-    }
 
     /* UnitConversion: '<S51>/Unit Conversion' */
     /* Unit Conversion - from: m to: ft
        Expression: output = (3.28084*input) + (0) */
-    FOpid_RL_B.Saturation2 = 3.280839895013123 * FOpid_RL_B.x[11];
+    FOpid_RL_B.rtb_CoordinateTransformationC_l = 3.280839895013123 *
+      FOpid_RL_B.x[11];
 
     /* Saturate: '<S84>/Limit Function 10ft to 1000ft' */
-    if (FOpid_RL_B.Saturation2 > 1000.0) {
-      FOpid_RL_B.rtb_CoordinateTransformationC_b = 1000.0;
-    } else if (FOpid_RL_B.Saturation2 < 10.0) {
-      FOpid_RL_B.rtb_CoordinateTransformationC_b = 10.0;
+    if (FOpid_RL_B.rtb_CoordinateTransformationC_l > 1000.0) {
+      FOpid_RL_B.sina = 1000.0;
+    } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < 10.0) {
+      FOpid_RL_B.sina = 10.0;
     } else {
-      FOpid_RL_B.rtb_CoordinateTransformationC_b = FOpid_RL_B.Saturation2;
+      FOpid_RL_B.sina = FOpid_RL_B.rtb_CoordinateTransformationC_l;
     }
 
     /* End of Saturate: '<S84>/Limit Function 10ft to 1000ft' */
 
     /* Gain: '<S56>/Lw' */
-    FOpid_RL_B.rtb_CoordinateTransformationC_l =
+    FOpid_RL_B.rtb_CoordinateTransformationC_b =
       FOpid_RL_ConstB.UnitConversion_c;
 
     /* Interpolation_n-D: '<S66>/Medium//High Altitude Intensity' incorporates:
@@ -2035,12 +2137,13 @@ void FOpid_RL::step()
      *  PreLookup: '<S66>/PreLook-Up Index Search  (prob of exceed)'
      *  UnitConversion: '<S51>/Unit Conversion'
      */
-    FOpid_RL_B.bpIndex[0] = plook_bincpa(FOpid_RL_B.Saturation2,
-      FOpid_RL_ConstP.PreLookUpIndexSearchaltitude_Br, 11U,
-      &FOpid_RL_B.Product1_l[0], &FOpid_RL_DW.PreLookUpIndexSearchaltitude_DW);
+    FOpid_RL_B.bpIndex[0] = plook_bincpa
+      (FOpid_RL_B.rtb_CoordinateTransformationC_l,
+       FOpid_RL_ConstP.PreLookUpIndexSearchaltitude_Br, 11U,
+       &FOpid_RL_B.Product1_l[0], &FOpid_RL_DW.PreLookUpIndexSearchaltitude_DW);
     FOpid_RL_B.bpIndex[1] = FOpid_RL_ConstB.PreLookUpIndexSearchprobo_g;
     FOpid_RL_B.Product1_l[1] = FOpid_RL_ConstB.PreLookUpIndexSearchprobofe;
-    FOpid_RL_B.rtb_CoordinateTransformationC_n = intrp2d_la_pw
+    FOpid_RL_B.rtb_CoordinateTransformationC_h = intrp2d_la_pw
       (FOpid_RL_B.bpIndex, FOpid_RL_B.Product1_l,
        FOpid_RL_ConstP.MediumHighAltitudeIntensity_Tab, 12U,
        FOpid_RL_ConstP.MediumHighAltitudeIntensity_max);
@@ -2088,8 +2191,8 @@ void FOpid_RL::step()
       FOpid_RL_B.u1 = -0.3490658503988659;
     }
 
-    if (FOpid_RL_B.u_p <= 0.3490658503988659) {
-      FOpid_RL_B.u2 = FOpid_RL_B.u_p;
+    if (FOpid_RL_B.UnitDelay8 <= 0.3490658503988659) {
+      FOpid_RL_B.u2 = FOpid_RL_B.UnitDelay8;
     } else {
       FOpid_RL_B.u2 = 0.3490658503988659;
     }
@@ -2098,67 +2201,66 @@ void FOpid_RL::step()
       FOpid_RL_B.u2 = -0.3490658503988659;
     }
 
-    _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_loadu_pd(&FOpid_RL_B.x[0]),
+    _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_loadu_pd(&FOpid_RL_B.x[0]),
       _mm_loadu_pd(&FOpid_RL_B.Memory[0])));
-    FOpid_RL_B.sinb = FOpid_RL_B.x[2] + FOpid_RL_B.Memory[2];
-    FOpid_RL_B.sina = sqrt((FOpid_RL_B.dv1[0] * FOpid_RL_B.dv1[0] +
-      FOpid_RL_B.dv1[1] * FOpid_RL_B.dv1[1]) + FOpid_RL_B.sinb * FOpid_RL_B.sinb);
-    if (FOpid_RL_B.sina < 0.5) {
-      FOpid_RL_B.sina = 0.5;
-      FOpid_RL_B.sinb = 0.0;
+    FOpid_RL_B.sinc = FOpid_RL_B.x[2] + FOpid_RL_B.Memory[2];
+    FOpid_RL_B.sinb = sqrt((FOpid_RL_B.dv2[0] * FOpid_RL_B.dv2[0] +
+      FOpid_RL_B.dv2[1] * FOpid_RL_B.dv2[1]) + FOpid_RL_B.sinc * FOpid_RL_B.sinc);
+    if (FOpid_RL_B.sinb < 0.5) {
+      FOpid_RL_B.sinb = 0.5;
       FOpid_RL_B.sinc = 0.0;
+      FOpid_RL_B.cosa = 0.0;
     } else {
-      FOpid_RL_B.sinb = rt_atan2d_snf(FOpid_RL_B.sinb, FOpid_RL_B.dv1[0]);
-      FOpid_RL_B.sinc = FOpid_RL_B.dv1[1] / FOpid_RL_B.sina;
-      if ((FOpid_RL_B.sinc >= 1.0) || rtIsNaN(FOpid_RL_B.sinc)) {
-        FOpid_RL_B.sinc = 1.0;
+      FOpid_RL_B.sinc = rt_atan2d_snf(FOpid_RL_B.sinc, FOpid_RL_B.dv2[0]);
+      FOpid_RL_B.cosa = FOpid_RL_B.dv2[1] / FOpid_RL_B.sinb;
+      if ((FOpid_RL_B.cosa >= 1.0) || rtIsNaN(FOpid_RL_B.cosa)) {
+        FOpid_RL_B.cosa = 1.0;
       }
 
-      if (FOpid_RL_B.sinc <= -1.0) {
-        FOpid_RL_B.sinc = -1.0;
+      if (FOpid_RL_B.cosa <= -1.0) {
+        FOpid_RL_B.cosa = -1.0;
       }
 
-      FOpid_RL_B.sinc = asin(FOpid_RL_B.sinc);
+      FOpid_RL_B.cosa = asin(FOpid_RL_B.cosa);
     }
 
     FOpid_RL_B.q_aero = FOpid_RL_B.Memory1[1] + FOpid_RL_B.x[4];
     if ((-FOpid_RL_B.x[11] - 0.0505 <= 0.001) || rtIsNaN(-FOpid_RL_B.x[11] -
          0.0505)) {
-      FOpid_RL_B.cosb = 0.001;
+      FOpid_RL_B.cosc = 0.001;
     } else {
-      FOpid_RL_B.cosb = -FOpid_RL_B.x[11] - 0.0505;
+      FOpid_RL_B.cosc = -FOpid_RL_B.x[11] - 0.0505;
     }
 
     if ((-FOpid_RL_B.x[11] + 0.3475 <= 0.001) || rtIsNaN(-FOpid_RL_B.x[11] +
          0.3475)) {
-      FOpid_RL_B.cosa = 0.001;
+      FOpid_RL_B.cosb = 0.001;
     } else {
-      FOpid_RL_B.cosa = -FOpid_RL_B.x[11] + 0.3475;
+      FOpid_RL_B.cosb = -FOpid_RL_B.x[11] + 0.3475;
     }
 
-    FOpid_RL_B.Q = FOpid_RL_B.sina * FOpid_RL_B.sina * 0.6125;
+    FOpid_RL_B.Q = FOpid_RL_B.sinb * FOpid_RL_B.sinb * 0.6125;
     FOpid_RL_B.wbe_b[0] = FOpid_RL_B.x[3];
     FOpid_RL_B.wbe_b[1] = FOpid_RL_B.x[4];
     FOpid_RL_B.wbe_b[2] = FOpid_RL_B.x[5];
-    FOpid_RL_B.Vd1 = FOpid_RL_B.cosb / 0.6977;
-    FOpid_RL_B.CD_ih_IGE = FOpid_RL_B.cosa / 0.3808;
-    FOpid_RL_B.cosa = ((FOpid_RL_B.sinb - -0.06544984694978735) +
+    FOpid_RL_B.Vd2 = FOpid_RL_B.cosc / 0.6977;
+    FOpid_RL_B.CD_ih_IGE = FOpid_RL_B.cosb / 0.3808;
+    FOpid_RL_B.cosb = ((FOpid_RL_B.sinc - -0.06544984694978735) +
                        0.02617993877991494) * 4.960409453036515;
-    FOpid_RL_B.cosb = (((FOpid_RL_B.sinb - -0.04363323129985824) +
-                        0.008726646259971648) - (0.56 / FOpid_RL_B.sina * 0.35 *
-      FOpid_RL_B.q_aero + (FOpid_RL_B.sinb - -0.06544984694978735) * 0.35)) *
+    FOpid_RL_B.cosc = (((FOpid_RL_B.sinc - -0.04363323129985824) +
+                        0.008726646259971648) - (0.56 / FOpid_RL_B.sinb * 0.35 *
+      FOpid_RL_B.q_aero + (FOpid_RL_B.sinc - -0.06544984694978735) * 0.35)) *
       4.838774891736003;
-    FOpid_RL_B.cosc = (FOpid_RL_rt_powd_snf(FOpid_RL_B.Vd1, 0.787) * 288.0 * exp
-                       (FOpid_RL_rt_powd_snf(FOpid_RL_B.Vd1, 0.327) * -9.14) *
-                       0.9798630886207249 / 5.912947654095886 + 1.0) *
-      FOpid_RL_B.cosa;
+    FOpid_RL_B.CL_w_IGE = (FOpid_RL_rt_powd_snf(FOpid_RL_B.Vd2, 0.787) * 288.0 *
+      exp(FOpid_RL_rt_powd_snf(FOpid_RL_B.Vd2, 0.327) * -9.14) *
+      0.9798630886207249 / 5.912947654095886 + 1.0) * FOpid_RL_B.cosb;
     FOpid_RL_B.CL_h_IGE = (FOpid_RL_rt_powd_snf(FOpid_RL_B.CD_ih_IGE, 0.787) *
       288.0 * exp(FOpid_RL_rt_powd_snf(FOpid_RL_B.CD_ih_IGE, 0.327) * -9.14) *
-      0.9562859020012823 / 5.35300902982722 + 1.0) * FOpid_RL_B.cosb;
-    FOpid_RL_B.CD_iw_IGE = ((1.0 - exp(FOpid_RL_rt_powd_snf(FOpid_RL_B.Vd1,
+      0.9562859020012823 / 5.35300902982722 + 1.0) * FOpid_RL_B.cosc;
+    FOpid_RL_B.CD_iw_IGE = ((1.0 - exp(FOpid_RL_rt_powd_snf(FOpid_RL_B.Vd2,
       0.814) * -4.74) * 0.9791664172678959) - exp(FOpid_RL_rt_powd_snf
-      (FOpid_RL_B.Vd1, 0.758) * -3.88) * (FOpid_RL_B.Vd1 * FOpid_RL_B.Vd1)) *
-      (FOpid_RL_B.cosc * FOpid_RL_B.cosc / 21.205750411731103);
+      (FOpid_RL_B.Vd2, 0.758) * -3.88) * (FOpid_RL_B.Vd2 * FOpid_RL_B.Vd2)) *
+      (FOpid_RL_B.CL_w_IGE * FOpid_RL_B.CL_w_IGE / 21.205750411731103);
     FOpid_RL_B.CD_ih_IGE = ((1.0 - exp(FOpid_RL_rt_powd_snf(FOpid_RL_B.CD_ih_IGE,
       0.814) * -4.74) * 0.9677063475148586) - exp(FOpid_RL_rt_powd_snf
       (FOpid_RL_B.CD_ih_IGE, 0.758) * -3.88) * (FOpid_RL_B.CD_ih_IGE *
@@ -2169,11 +2271,11 @@ void FOpid_RL::step()
                           0.000715 * FOpid_RL_B.u2_deg) * 0.02164 +
                          ((FOpid_RL_B.CD_iw_IGE * 0.0649 + 0.0027258) +
                           FOpid_RL_B.CD_ih_IGE * 0.02164)) * FOpid_RL_B.Q;
-    FOpid_RL_B.Ltot = (FOpid_RL_B.cosc * 0.0649 + FOpid_RL_B.CL_h_IGE * 0.02164)
-      * FOpid_RL_B.Q;
-    FOpid_RL_B.CQ = -0.019 * FOpid_RL_B.sinc * 180.0 / 3.141592653589793;
-    FOpid_RL_B.FA_b_idx_0 = sin(FOpid_RL_B.sinb);
-    FOpid_RL_B.FA_b_idx_1 = cos(FOpid_RL_B.sinb);
+    FOpid_RL_B.Ltot = (FOpid_RL_B.CL_w_IGE * 0.0649 + FOpid_RL_B.CL_h_IGE *
+                       0.02164) * FOpid_RL_B.Q;
+    FOpid_RL_B.CQ = -0.019 * FOpid_RL_B.cosa * 180.0 / 3.141592653589793;
+    FOpid_RL_B.FA_b_idx_0 = sin(FOpid_RL_B.sinc);
+    FOpid_RL_B.FA_b_idx_1 = cos(FOpid_RL_B.sinc);
     FOpid_RL_B.R[0] = FOpid_RL_B.FA_b_idx_1;
     FOpid_RL_B.R[3] = 0.0;
     FOpid_RL_B.R[6] = -FOpid_RL_B.FA_b_idx_0;
@@ -2190,81 +2292,80 @@ void FOpid_RL::step()
     FOpid_RL_B.R[7] = 0.0;
     FOpid_RL_B.FA_b_idx_2 = 0.0;
     for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 3; FOpid_RL_B.i++) {
-      _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
+      _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
         (&FOpid_RL_B.R[3 * FOpid_RL_B.i]), _mm_set1_pd
         (FOpid_RL_B.Dtot[FOpid_RL_B.i])), _mm_set_pd(FOpid_RL_B.FA_b_idx_1,
         FOpid_RL_B.FA_b_idx_0)));
-      FOpid_RL_B.FA_b_idx_0 = FOpid_RL_B.dv1[0];
-      FOpid_RL_B.FA_b_idx_1 = FOpid_RL_B.dv1[1];
+      FOpid_RL_B.FA_b_idx_0 = FOpid_RL_B.dv2[0];
+      FOpid_RL_B.FA_b_idx_1 = FOpid_RL_B.dv2[1];
       FOpid_RL_B.FA_b_idx_2 += FOpid_RL_B.R[3 * FOpid_RL_B.i + 2] *
         FOpid_RL_B.Dtot[FOpid_RL_B.i];
     }
 
-    FOpid_RL_B.Fg_b_idx_2 = 2.0 * FOpid_RL_B.sina;
+    FOpid_RL_B.Fg_b_idx_2 = 2.0 * FOpid_RL_B.sinb;
     FOpid_RL_B.Cl = ((FOpid_RL_B.Memory1[0] + FOpid_RL_B.x[3]) * 0.6977 /
-                     FOpid_RL_B.Fg_b_idx_2 * -2.0 + -0.12 * FOpid_RL_B.sinc) +
+                     FOpid_RL_B.Fg_b_idx_2 * -2.0 + -0.12 * FOpid_RL_B.cosa) +
       -0.5 * FOpid_RL_B.u1;
-    FOpid_RL_B.u2 = ((exp(FOpid_RL_B.Vd1 * -4.0) * -0.05 + -1.14 *
-                      FOpid_RL_B.sinb) + FOpid_RL_B.q_aero * 0.093 /
+    FOpid_RL_B.u2 = ((exp(FOpid_RL_B.Vd2 * -4.0) * -0.05 + -1.14 *
+                      FOpid_RL_B.sinc) + FOpid_RL_B.q_aero * 0.093 /
                      FOpid_RL_B.Fg_b_idx_2 * -5.0) + -3.0 * FOpid_RL_B.u2;
     if (FOpid_RL_B.u <= 0.2617993877991494) {
-      FOpid_RL_B.q_aero = FOpid_RL_B.u;
+      FOpid_RL_B.Vd2 = FOpid_RL_B.u;
     } else {
-      FOpid_RL_B.q_aero = 0.2617993877991494;
+      FOpid_RL_B.Vd2 = 0.2617993877991494;
     }
 
-    if (!(FOpid_RL_B.q_aero >= -0.2617993877991494)) {
-      FOpid_RL_B.q_aero = -0.2617993877991494;
+    if (!(FOpid_RL_B.Vd2 >= -0.2617993877991494)) {
+      FOpid_RL_B.Vd2 = -0.2617993877991494;
     }
 
     FOpid_RL_B.u1 = (((FOpid_RL_B.Memory1[2] + FOpid_RL_B.x[5]) * 0.6977 /
-                      FOpid_RL_B.Fg_b_idx_2 * -1.5 + -0.1146 * FOpid_RL_B.sinc)
-                     + -0.3 * FOpid_RL_B.q_aero) + -0.05 * FOpid_RL_B.u1;
+                      FOpid_RL_B.Fg_b_idx_2 * -1.5 + -0.1146 * FOpid_RL_B.cosa)
+                     + -0.3 * FOpid_RL_B.Vd2) + -0.05 * FOpid_RL_B.u1;
     if (FOpid_RL_B.u_j <= 1.0) {
-      FOpid_RL_B.q_aero = FOpid_RL_B.u_j;
+      FOpid_RL_B.Vd2 = FOpid_RL_B.u_j;
     } else {
-      FOpid_RL_B.q_aero = 1.0;
+      FOpid_RL_B.Vd2 = 1.0;
     }
 
-    if (!(FOpid_RL_B.q_aero >= 0.0)) {
-      FOpid_RL_B.q_aero = 0.0;
+    if (!(FOpid_RL_B.Vd2 >= 0.0)) {
+      FOpid_RL_B.Vd2 = 0.0;
     }
 
-    FOpid_RL_B.Vd1 = (32.0 - FOpid_RL_B.sina) * FOpid_RL_B.q_aero +
-      FOpid_RL_B.sina;
+    FOpid_RL_B.q_aero = (32.0 - FOpid_RL_B.sinb) * FOpid_RL_B.Vd2 +
+      FOpid_RL_B.sinb;
     if (FOpid_RL_B.u_j <= 1.0) {
-      FOpid_RL_B.q_aero = FOpid_RL_B.u_j;
+      FOpid_RL_B.Vd2 = FOpid_RL_B.u_j;
     } else {
-      FOpid_RL_B.q_aero = 1.0;
+      FOpid_RL_B.Vd2 = 1.0;
     }
 
-    if (!(FOpid_RL_B.q_aero >= 0.0)) {
-      FOpid_RL_B.q_aero = 0.0;
+    if (!(FOpid_RL_B.Vd2 >= 0.0)) {
+      FOpid_RL_B.Vd2 = 0.0;
     }
 
-    FOpid_RL_B.q_aero = (32.0 - FOpid_RL_B.sina) * FOpid_RL_B.q_aero +
-      FOpid_RL_B.sina;
-    FOpid_RL_B.Vd1 = 0.004422606215997847 * FOpid_RL_B.Vd1 * (FOpid_RL_B.Vd1 -
-      FOpid_RL_B.sina);
+    FOpid_RL_B.Vd2 = (32.0 - FOpid_RL_B.sinb) * FOpid_RL_B.Vd2 + FOpid_RL_B.sinb;
     FOpid_RL_B.q_aero = 0.004422606215997847 * FOpid_RL_B.q_aero *
-      (FOpid_RL_B.q_aero - FOpid_RL_B.sina);
-    FOpid_RL_B.FE1_b[0] = FOpid_RL_B.Vd1 * 0.9961946980917455;
-    FOpid_RL_B.FE1_b[2] = -FOpid_RL_B.Vd1 * 0.08715574274765817;
-    FOpid_RL_B.FE2_b_idx_0 = FOpid_RL_B.q_aero * 0.9961946980917455;
-    FOpid_RL_B.FE2_b_idx_2 = -FOpid_RL_B.q_aero * 0.08715574274765817;
-    FOpid_RL_B.q_aero = -9.81 * sin(FOpid_RL_B.x[7]) * 1.2;
-    _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_mul_pd(_mm_mul_pd(_mm_mul_pd
+      (FOpid_RL_B.q_aero - FOpid_RL_B.sinb);
+    FOpid_RL_B.Vd2 = 0.004422606215997847 * FOpid_RL_B.Vd2 * (FOpid_RL_B.Vd2 -
+      FOpid_RL_B.sinb);
+    FOpid_RL_B.FE1_b[0] = FOpid_RL_B.q_aero * 0.9961946980917455;
+    FOpid_RL_B.FE1_b[2] = -FOpid_RL_B.q_aero * 0.08715574274765817;
+    FOpid_RL_B.FE2_b_idx_0 = FOpid_RL_B.Vd2 * 0.9961946980917455;
+    FOpid_RL_B.FE2_b_idx_2 = -FOpid_RL_B.Vd2 * 0.08715574274765817;
+    FOpid_RL_B.Vd2 = -9.81 * sin(FOpid_RL_B.x[7]) * 1.2;
+    _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_mul_pd(_mm_mul_pd(_mm_mul_pd
       (_mm_set1_pd(9.81), _mm_set1_pd(cos(FOpid_RL_B.x[7]))), _mm_set_pd(cos
       (FOpid_RL_B.x[6]), sin(FOpid_RL_B.x[6]))), _mm_set1_pd(1.2)));
-    FOpid_RL_B.Vd1 = FOpid_RL_B.dv1[0];
-    FOpid_RL_B.Fg_b_idx_2 = FOpid_RL_B.dv1[1];
+    FOpid_RL_B.q_aero = FOpid_RL_B.dv2[0];
+    FOpid_RL_B.Fg_b_idx_2 = FOpid_RL_B.dv2[1];
     FOpid_RL_B.FE_b = FOpid_RL_B.FE1_b[0] + FOpid_RL_B.FE2_b_idx_0;
     FOpid_RL_B.FE_b_idx_0 = FOpid_RL_B.FE_b;
-    FOpid_RL_B.F_b[0] = (FOpid_RL_B.q_aero + FOpid_RL_B.FE_b) +
+    FOpid_RL_B.F_b[0] = (FOpid_RL_B.Vd2 + FOpid_RL_B.FE_b) +
       FOpid_RL_B.FA_b_idx_0;
-    FOpid_RL_B.F_b[1] = FOpid_RL_B.dv1[0] + FOpid_RL_B.FA_b_idx_1;
+    FOpid_RL_B.F_b[1] = FOpid_RL_B.dv2[0] + FOpid_RL_B.FA_b_idx_1;
     FOpid_RL_B.FE_b = FOpid_RL_B.FE1_b[2] + FOpid_RL_B.FE2_b_idx_2;
-    FOpid_RL_B.F_b[2] = (FOpid_RL_B.dv1[1] + FOpid_RL_B.FE_b) +
+    FOpid_RL_B.F_b[2] = (FOpid_RL_B.dv2[1] + FOpid_RL_B.FE_b) +
       FOpid_RL_B.FA_b_idx_2;
     FOpid_RL_B.L_dec = 0.6977 * FOpid_RL_B.Q * 0.0649;
     FOpid_RL_B.Mcg_b_idx_0 = (0.0834 * FOpid_RL_B.FE1_b[2] + -0.0834 *
@@ -2292,13 +2393,13 @@ void FOpid_RL::step()
     FOpid_RL_B.R_tmp = FOpid_RL_B.s_phi * FOpid_RL_B.s_the;
     FOpid_RL_B.R[3] = FOpid_RL_B.R_tmp * FOpid_RL_B.c_psi - FOpid_RL_B.c_phi *
       FOpid_RL_B.s_psi;
-    FOpid_RL_B.R_tmp_h = FOpid_RL_B.c_phi * FOpid_RL_B.s_the;
-    FOpid_RL_B.R[6] = FOpid_RL_B.R_tmp_h * FOpid_RL_B.c_psi + FOpid_RL_B.s_phi *
+    FOpid_RL_B.R_tmp_d = FOpid_RL_B.c_phi * FOpid_RL_B.s_the;
+    FOpid_RL_B.R[6] = FOpid_RL_B.R_tmp_d * FOpid_RL_B.c_psi + FOpid_RL_B.s_phi *
       FOpid_RL_B.s_psi;
     FOpid_RL_B.R[1] = FOpid_RL_B.c_the * FOpid_RL_B.s_psi;
     FOpid_RL_B.R[4] = FOpid_RL_B.R_tmp * FOpid_RL_B.s_psi + FOpid_RL_B.c_phi *
       FOpid_RL_B.c_psi;
-    FOpid_RL_B.R[7] = FOpid_RL_B.R_tmp_h * FOpid_RL_B.s_psi - FOpid_RL_B.s_phi *
+    FOpid_RL_B.R[7] = FOpid_RL_B.R_tmp_d * FOpid_RL_B.s_psi - FOpid_RL_B.s_phi *
       FOpid_RL_B.c_psi;
     FOpid_RL_B.R[2] = -FOpid_RL_B.s_the;
     FOpid_RL_B.R[5] = FOpid_RL_B.s_phi * FOpid_RL_B.c_the;
@@ -2309,19 +2410,19 @@ void FOpid_RL::step()
       FOpid_RL_B.x[5]))));
     FOpid_RL_B.Dtot[2] = FOpid_RL_B.x[1] * FOpid_RL_B.x[3] - FOpid_RL_B.x[0] *
       FOpid_RL_B.x[4];
-    FOpid_RL_B.dv[0] = 1.0;
-    _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_mul_pd(_mm_set_pd(cos(FOpid_RL_B.x[6]),
+    FOpid_RL_B.dv1[0] = 1.0;
+    _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_mul_pd(_mm_set_pd(cos(FOpid_RL_B.x[6]),
       sin(FOpid_RL_B.x[6])), _mm_set1_pd(tan(FOpid_RL_B.x[7]))));
-    FOpid_RL_B.dv[3] = FOpid_RL_B.dv1[0];
-    FOpid_RL_B.dv[6] = FOpid_RL_B.dv1[1];
-    FOpid_RL_B.dv[1] = 0.0;
-    FOpid_RL_B.dv[4] = cos(FOpid_RL_B.x[6]);
-    FOpid_RL_B.dv[7] = -sin(FOpid_RL_B.x[6]);
-    FOpid_RL_B.dv[2] = 0.0;
-    _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_div_pd(_mm_set_pd(cos(FOpid_RL_B.x[6]),
+    FOpid_RL_B.dv1[3] = FOpid_RL_B.dv2[0];
+    FOpid_RL_B.dv1[6] = FOpid_RL_B.dv2[1];
+    FOpid_RL_B.dv1[1] = 0.0;
+    FOpid_RL_B.dv1[4] = cos(FOpid_RL_B.x[6]);
+    FOpid_RL_B.dv1[7] = -sin(FOpid_RL_B.x[6]);
+    FOpid_RL_B.dv1[2] = 0.0;
+    _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_div_pd(_mm_set_pd(cos(FOpid_RL_B.x[6]),
       sin(FOpid_RL_B.x[6])), _mm_set1_pd(cos(FOpid_RL_B.x[7]))));
-    FOpid_RL_B.dv[5] = FOpid_RL_B.dv1[0];
-    FOpid_RL_B.dv[8] = FOpid_RL_B.dv1[1];
+    FOpid_RL_B.dv1[5] = FOpid_RL_B.dv2[0];
+    FOpid_RL_B.dv1[8] = FOpid_RL_B.dv2[1];
     FOpid_RL_B.c_phi = 0.0;
     FOpid_RL_B.s_phi = 0.0;
     FOpid_RL_B.c_the = 0.0;
@@ -2329,24 +2430,24 @@ void FOpid_RL::step()
     FOpid_RL_B.c_psi = 0.0;
     FOpid_RL_B.s_psi = 0.0;
     for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 3; FOpid_RL_B.i++) {
-      _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
-        (&FOpid_RL_B.dv[3 * FOpid_RL_B.i]), _mm_set1_pd
+      _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
+        (&FOpid_RL_B.dv1[3 * FOpid_RL_B.i]), _mm_set1_pd
         (FOpid_RL_B.wbe_b[FOpid_RL_B.i])), _mm_set_pd(FOpid_RL_B.s_phi,
         FOpid_RL_B.c_phi)));
-      FOpid_RL_B.c_phi = FOpid_RL_B.dv1[0];
-      FOpid_RL_B.s_phi = FOpid_RL_B.dv1[1];
-      _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_mul_pd(_mm_set_pd
-        (FOpid_RL_B.R[3 * FOpid_RL_B.i], FOpid_RL_B.dv[3 * FOpid_RL_B.i + 2]),
+      FOpid_RL_B.c_phi = FOpid_RL_B.dv2[0];
+      FOpid_RL_B.s_phi = FOpid_RL_B.dv2[1];
+      _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_set_pd
+        (FOpid_RL_B.R[3 * FOpid_RL_B.i], FOpid_RL_B.dv1[3 * FOpid_RL_B.i + 2]),
         _mm_set_pd(FOpid_RL_B.FE1_b[FOpid_RL_B.i], FOpid_RL_B.wbe_b[FOpid_RL_B.i])),
         _mm_set_pd(FOpid_RL_B.s_the, FOpid_RL_B.c_the)));
-      FOpid_RL_B.c_the = FOpid_RL_B.dv1[0];
-      FOpid_RL_B.s_the = FOpid_RL_B.dv1[1];
-      _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
+      FOpid_RL_B.c_the = FOpid_RL_B.dv2[0];
+      FOpid_RL_B.s_the = FOpid_RL_B.dv2[1];
+      _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
         (&FOpid_RL_B.R[3 * FOpid_RL_B.i + 1]), _mm_set1_pd
         (FOpid_RL_B.FE1_b[FOpid_RL_B.i])), _mm_set_pd(FOpid_RL_B.s_psi,
         FOpid_RL_B.c_psi)));
-      FOpid_RL_B.c_psi = FOpid_RL_B.dv1[0];
-      FOpid_RL_B.s_psi = FOpid_RL_B.dv1[1];
+      FOpid_RL_B.c_psi = FOpid_RL_B.dv2[0];
+      FOpid_RL_B.s_psi = FOpid_RL_B.dv2[1];
       FOpid_RL_B.XDOT[FOpid_RL_B.i] = 0.8333333333333334 *
         FOpid_RL_B.F_b[FOpid_RL_B.i] - FOpid_RL_B.Dtot[FOpid_RL_B.i];
     }
@@ -2372,24 +2473,24 @@ void FOpid_RL::step()
     FOpid_RL_B.XDOT[20] = FOpid_RL_B.Cl;
     FOpid_RL_B.XDOT[21] = FOpid_RL_B.u2;
     FOpid_RL_B.XDOT[22] = FOpid_RL_B.u1;
-    FOpid_RL_B.XDOT[23] = FOpid_RL_B.sinb;
-    FOpid_RL_B.XDOT[24] = FOpid_RL_B.sinc;
-    FOpid_RL_B.XDOT[25] = FOpid_RL_B.cosa;
-    FOpid_RL_B.XDOT[26] = FOpid_RL_B.cosb;
-    FOpid_RL_B.XDOT[27] = FOpid_RL_B.cosc;
+    FOpid_RL_B.XDOT[23] = FOpid_RL_B.sinc;
+    FOpid_RL_B.XDOT[24] = FOpid_RL_B.cosa;
+    FOpid_RL_B.XDOT[25] = FOpid_RL_B.cosb;
+    FOpid_RL_B.XDOT[26] = FOpid_RL_B.cosc;
+    FOpid_RL_B.XDOT[27] = FOpid_RL_B.CL_w_IGE;
     FOpid_RL_B.XDOT[28] = FOpid_RL_B.CL_h_IGE;
     FOpid_RL_B.XDOT[29] = FOpid_RL_B.CD_iw_IGE;
     FOpid_RL_B.XDOT[30] = FOpid_RL_B.CD_ih_IGE;
     FOpid_RL_B.XDOT[6] = FOpid_RL_B.c_phi;
     FOpid_RL_B.XDOT[13] = FOpid_RL_B.F_b[0];
     FOpid_RL_B.XDOT[16] = FOpid_RL_B.Mcg_b_idx_0;
-    FOpid_RL_B.XDOT[31] = FOpid_RL_B.q_aero;
+    FOpid_RL_B.XDOT[31] = FOpid_RL_B.Vd2;
     FOpid_RL_B.XDOT[34] = FOpid_RL_B.FE_b_idx_0;
     FOpid_RL_B.XDOT[37] = FOpid_RL_B.FA_b_idx_0;
     FOpid_RL_B.XDOT[7] = FOpid_RL_B.s_phi;
     FOpid_RL_B.XDOT[14] = FOpid_RL_B.F_b[1];
     FOpid_RL_B.XDOT[17] = FOpid_RL_B.Q;
-    FOpid_RL_B.XDOT[32] = FOpid_RL_B.Vd1;
+    FOpid_RL_B.XDOT[32] = FOpid_RL_B.q_aero;
     FOpid_RL_B.XDOT[35] = 0.0;
     FOpid_RL_B.XDOT[38] = FOpid_RL_B.FA_b_idx_1;
     FOpid_RL_B.XDOT[8] = FOpid_RL_B.c_the;
@@ -2404,7 +2505,7 @@ void FOpid_RL::step()
      */
     /* Unit Conversion - from: m/s to: ft/s
        Expression: output = (3.28084*input) + (0) */
-    FOpid_RL_B.sina *= 3.280839895013123;
+    FOpid_RL_B.sinb *= 3.280839895013123;
 
     /* Outputs for Enabled SubSystem: '<S49>/Hpgw' incorporates:
      *  EnablePort: '<S60>/Enable'
@@ -2422,10 +2523,10 @@ void FOpid_RL::step()
 
     if (FOpid_RL_DW.Hpgw_MODE) {
       /* Fcn: '<S60>/sqrt(0.8//V)' */
-      FOpid_RL_B.sinb = sqrt(0.8 / FOpid_RL_B.sina);
+      FOpid_RL_B.sinc = sqrt(0.8 / FOpid_RL_B.sinb);
 
       /* Product: '<S60>/w3' */
-      FOpid_RL_B.sinc = FOpid_RL_B.sina * FOpid_RL_ConstB.w4;
+      FOpid_RL_B.cosa = FOpid_RL_B.sinb * FOpid_RL_ConstB.w4;
 
       /* Product: '<S60>/w' incorporates:
        *  Fcn: '<S60>/sqrt(0.8//V)'
@@ -2437,19 +2538,18 @@ void FOpid_RL::step()
        *  Product: '<S60>/w2'
        *  Sum: '<S60>/Sum'
        */
-      FOpid_RL_B.w_o[0] = (FOpid_RL_B.sinb / FOpid_RL_rt_powd_snf
-                           (FOpid_RL_B.rtb_CoordinateTransformationC_b,
-                            0.3333333333333333) * FOpid_RL_ConstB.u16 *
-                           FOpid_RL_B.Product[3] - FOpid_RL_X.pgw_p_CSTATE[0]) *
-        FOpid_RL_B.sinc;
+      FOpid_RL_B.w_o[0] = (FOpid_RL_B.sinc / FOpid_RL_rt_powd_snf
+                           (FOpid_RL_B.sina, 0.3333333333333333) *
+                           FOpid_RL_ConstB.u16 * FOpid_RL_B.Product[3] -
+                           FOpid_RL_X.pgw_p_CSTATE[0]) * FOpid_RL_B.cosa;
 
       /* Math: '<S60>/L^1//3' */
-      if (FOpid_RL_B.rtb_CoordinateTransformationC_l < 0.0) {
-        FOpid_RL_B.q_aero = -FOpid_RL_rt_powd_snf
-          (-FOpid_RL_B.rtb_CoordinateTransformationC_l, 0.3333333333333333);
+      if (FOpid_RL_B.rtb_CoordinateTransformationC_b < 0.0) {
+        FOpid_RL_B.Vd2 = -FOpid_RL_rt_powd_snf
+          (-FOpid_RL_B.rtb_CoordinateTransformationC_b, 0.3333333333333333);
       } else {
-        FOpid_RL_B.q_aero = FOpid_RL_rt_powd_snf
-          (FOpid_RL_B.rtb_CoordinateTransformationC_l, 0.3333333333333333);
+        FOpid_RL_B.Vd2 = FOpid_RL_rt_powd_snf
+          (FOpid_RL_B.rtb_CoordinateTransformationC_b, 0.3333333333333333);
       }
 
       /* Product: '<S60>/w' incorporates:
@@ -2460,15 +2560,15 @@ void FOpid_RL::step()
        *  Product: '<S60>/w2'
        *  Sum: '<S60>/Sum'
        */
-      FOpid_RL_B.w_o[1] = (FOpid_RL_B.sinb / FOpid_RL_B.q_aero *
+      FOpid_RL_B.w_o[1] = (FOpid_RL_B.sinc / FOpid_RL_B.Vd2 *
                            FOpid_RL_ConstB.u16 * FOpid_RL_B.Product[3] -
-                           FOpid_RL_X.pgw_p_CSTATE[1]) * FOpid_RL_B.sinc;
+                           FOpid_RL_X.pgw_p_CSTATE[1]) * FOpid_RL_B.cosa;
 
       /* Product: '<S60>/sigma_w' incorporates:
        *  Integrator: '<S60>/pgw_p'
        */
       _mm_storeu_pd(&FOpid_RL_B.sigma_w[0], _mm_mul_pd(_mm_set_pd
-        (FOpid_RL_B.rtb_CoordinateTransformationC_n, FOpid_RL_ConstB.sigma_wg),
+        (FOpid_RL_B.rtb_CoordinateTransformationC_h, FOpid_RL_ConstB.sigma_wg),
         _mm_loadu_pd(&FOpid_RL_X.pgw_p_CSTATE[0])));
     }
 
@@ -2500,8 +2600,7 @@ void FOpid_RL::step()
       /* Product: '<S65>/Lwg//V' incorporates:
        *  Gain: '<S56>/Lw'
        */
-      FOpid_RL_B.sinc = FOpid_RL_B.rtb_CoordinateTransformationC_b /
-        FOpid_RL_B.sina;
+      FOpid_RL_B.cosa = FOpid_RL_B.sina / FOpid_RL_B.sinb;
 
       /* Product: '<S65>/w' incorporates:
        *  Gain: '<S65>/1//pi'
@@ -2510,10 +2609,10 @@ void FOpid_RL::step()
        *  Sqrt: '<S65>/sqrt1'
        *  Sum: '<S65>/Sum'
        */
-      FOpid_RL_B.sinb = (sqrt(0.3183098861837907 * FOpid_RL_B.sinc) *
+      FOpid_RL_B.sinc = (sqrt(0.3183098861837907 * FOpid_RL_B.cosa) *
                          FOpid_RL_B.Product[2] - FOpid_RL_X.wg_p1_CSTATE[0]) /
-        FOpid_RL_B.sinc;
-      FOpid_RL_B.w[0] = FOpid_RL_B.sinb;
+        FOpid_RL_B.cosa;
+      FOpid_RL_B.w[0] = FOpid_RL_B.sinc;
 
       /* Product: '<S65>/w ' incorporates:
        *  Integrator: '<S65>/wg_p1'
@@ -2521,13 +2620,13 @@ void FOpid_RL::step()
        *  Product: '<S65>/Lwg//V '
        *  Sum: '<S65>/Sum1'
        */
-      FOpid_RL_B.w_a[0] = (FOpid_RL_B.sinb * FOpid_RL_ConstB.sqrt_a *
-                           FOpid_RL_B.sinc + (FOpid_RL_X.wg_p1_CSTATE[0] -
-        FOpid_RL_X.wg_p2_CSTATE[0])) / FOpid_RL_B.sinc;
+      FOpid_RL_B.w_a[0] = (FOpid_RL_B.sinc * FOpid_RL_ConstB.sqrt_a *
+                           FOpid_RL_B.cosa + (FOpid_RL_X.wg_p1_CSTATE[0] -
+        FOpid_RL_X.wg_p2_CSTATE[0])) / FOpid_RL_B.cosa;
 
       /* Product: '<S65>/Lwg//V' */
-      FOpid_RL_B.sinc = FOpid_RL_B.rtb_CoordinateTransformationC_l /
-        FOpid_RL_B.sina;
+      FOpid_RL_B.cosa = FOpid_RL_B.rtb_CoordinateTransformationC_b /
+        FOpid_RL_B.sinb;
 
       /* Product: '<S65>/w' incorporates:
        *  Gain: '<S65>/1//pi'
@@ -2536,10 +2635,10 @@ void FOpid_RL::step()
        *  Sqrt: '<S65>/sqrt1'
        *  Sum: '<S65>/Sum'
        */
-      FOpid_RL_B.sinb = (sqrt(0.3183098861837907 * FOpid_RL_B.sinc) *
+      FOpid_RL_B.sinc = (sqrt(0.3183098861837907 * FOpid_RL_B.cosa) *
                          FOpid_RL_B.Product[2] - FOpid_RL_X.wg_p1_CSTATE[1]) /
-        FOpid_RL_B.sinc;
-      FOpid_RL_B.w[1] = FOpid_RL_B.sinb;
+        FOpid_RL_B.cosa;
+      FOpid_RL_B.w[1] = FOpid_RL_B.sinc;
 
       /* Product: '<S65>/w ' incorporates:
        *  Integrator: '<S65>/wg_p1'
@@ -2547,15 +2646,15 @@ void FOpid_RL::step()
        *  Product: '<S65>/Lwg//V '
        *  Sum: '<S65>/Sum1'
        */
-      FOpid_RL_B.w_a[1] = (FOpid_RL_B.sinb * FOpid_RL_ConstB.sqrt_a *
-                           FOpid_RL_B.sinc + (FOpid_RL_X.wg_p1_CSTATE[1] -
-        FOpid_RL_X.wg_p2_CSTATE[1])) / FOpid_RL_B.sinc;
+      FOpid_RL_B.w_a[1] = (FOpid_RL_B.sinc * FOpid_RL_ConstB.sqrt_a *
+                           FOpid_RL_B.cosa + (FOpid_RL_X.wg_p1_CSTATE[1] -
+        FOpid_RL_X.wg_p2_CSTATE[1])) / FOpid_RL_B.cosa;
 
       /* Product: '<S65>/Lwg//V 1' incorporates:
        *  Integrator: '<S65>/wg_p2'
        */
       _mm_storeu_pd(&FOpid_RL_B.LwgV1[0], _mm_mul_pd(_mm_set_pd
-        (FOpid_RL_B.rtb_CoordinateTransformationC_n, FOpid_RL_ConstB.sigma_wg),
+        (FOpid_RL_B.rtb_CoordinateTransformationC_h, FOpid_RL_ConstB.sigma_wg),
         _mm_loadu_pd(&FOpid_RL_X.wg_p2_CSTATE[0])));
     }
 
@@ -2577,62 +2676,62 @@ void FOpid_RL::step()
 
     if (FOpid_RL_DW.Hqgw_MODE) {
       /* Gain: '<S61>/pi//4' */
-      FOpid_RL_B.rtb_CoordinateTransformationC_l = 0.7853981633974483 *
-        FOpid_RL_B.sina;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.7853981633974483 *
+        FOpid_RL_B.sinb;
 
       /* Product: '<S61>/w' incorporates:
        *  Integrator: '<S61>/qgw_p'
        *  Product: '<S61>/wg//V'
        *  Sum: '<S61>/Sum'
        */
-      FOpid_RL_B.sinb = (FOpid_RL_B.LwgV1[0] / FOpid_RL_B.sina -
+      FOpid_RL_B.sinc = (FOpid_RL_B.LwgV1[0] / FOpid_RL_B.sinb -
                          FOpid_RL_X.qgw_p_CSTATE[0]) *
-        (FOpid_RL_B.rtb_CoordinateTransformationC_l /
+        (FOpid_RL_B.rtb_CoordinateTransformationC_b /
          FOpid_RL_ConstB.UnitConversion_n);
-      FOpid_RL_B.w_e0[0] = FOpid_RL_B.sinb;
+      FOpid_RL_B.w_e0[0] = FOpid_RL_B.sinc;
 
       /* UnaryMinus: '<S61>/Unary Minus' */
-      FOpid_RL_B.UnaryMinus[0] = -FOpid_RL_B.sinb;
+      FOpid_RL_B.UnaryMinus[0] = -FOpid_RL_B.sinc;
 
       /* Product: '<S61>/w' incorporates:
        *  Integrator: '<S61>/qgw_p'
        *  Product: '<S61>/wg//V'
        *  Sum: '<S61>/Sum'
        */
-      FOpid_RL_B.sinb = (FOpid_RL_B.LwgV1[1] / FOpid_RL_B.sina -
+      FOpid_RL_B.sinc = (FOpid_RL_B.LwgV1[1] / FOpid_RL_B.sinb -
                          FOpid_RL_X.qgw_p_CSTATE[1]) *
-        (FOpid_RL_B.rtb_CoordinateTransformationC_l /
+        (FOpid_RL_B.rtb_CoordinateTransformationC_b /
          FOpid_RL_ConstB.UnitConversion_n);
-      FOpid_RL_B.w_e0[1] = FOpid_RL_B.sinb;
+      FOpid_RL_B.w_e0[1] = FOpid_RL_B.sinc;
 
       /* UnaryMinus: '<S61>/Unary Minus' */
-      FOpid_RL_B.UnaryMinus[1] = -FOpid_RL_B.sinb;
+      FOpid_RL_B.UnaryMinus[1] = -FOpid_RL_B.sinc;
     }
 
     /* End of Outputs for SubSystem: '<S49>/Hqgw' */
 
     /* Saturate: '<S67>/Limit Height h<1000ft' */
-    if (FOpid_RL_B.Saturation2 > 1000.0) {
-      FOpid_RL_B.sinb = 1000.0;
-    } else if (FOpid_RL_B.Saturation2 < 0.0) {
-      FOpid_RL_B.sinb = 0.0;
+    if (FOpid_RL_B.rtb_CoordinateTransformationC_l > 1000.0) {
+      FOpid_RL_B.sinc = 1000.0;
+    } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < 0.0) {
+      FOpid_RL_B.sinc = 0.0;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_B.Saturation2;
+      FOpid_RL_B.sinc = FOpid_RL_B.rtb_CoordinateTransformationC_l;
     }
 
     /* Product: '<S67>/sigma_ug, sigma_vg' incorporates:
      *  Fcn: '<S67>/Low Altitude Intensity'
      *  Saturate: '<S67>/Limit Height h<1000ft'
      */
-    FOpid_RL_B.sinb = 1.0 / FOpid_RL_rt_powd_snf(0.000823 * FOpid_RL_B.sinb +
+    FOpid_RL_B.sinc = 1.0 / FOpid_RL_rt_powd_snf(0.000823 * FOpid_RL_B.sinc +
       0.177, 0.4) * FOpid_RL_ConstB.sigma_wg;
 
     /* Fcn: '<S84>/Low Altitude Scale Length' */
-    FOpid_RL_B.rtb_CoordinateTransformationC_b /= FOpid_RL_rt_powd_snf(0.000823 *
-      FOpid_RL_B.rtb_CoordinateTransformationC_b + 0.177, 1.2);
+    FOpid_RL_B.sina /= FOpid_RL_rt_powd_snf(0.000823 * FOpid_RL_B.sina + 0.177,
+      1.2);
 
     /* Gain: '<S56>/Lv' */
-    FOpid_RL_B.rtb_CoordinateTransformationC_l =
+    FOpid_RL_B.rtb_CoordinateTransformationC_b =
       FOpid_RL_ConstB.UnitConversion_c;
 
     /* Outputs for Enabled SubSystem: '<S50>/Hvgw(s)' incorporates:
@@ -2661,8 +2760,7 @@ void FOpid_RL::step()
       /* Product: '<S64>/Lvg//V' incorporates:
        *  Gain: '<S56>/Lv'
        */
-      FOpid_RL_B.sinc = FOpid_RL_B.rtb_CoordinateTransformationC_b /
-        FOpid_RL_B.sina;
+      FOpid_RL_B.cosa = FOpid_RL_B.sina / FOpid_RL_B.sinb;
 
       /* Product: '<S64>/w' incorporates:
        *  Gain: '<S64>/(1//pi)'
@@ -2671,10 +2769,10 @@ void FOpid_RL::step()
        *  Sqrt: '<S64>/sqrt'
        *  Sum: '<S64>/Sum'
        */
-      FOpid_RL_B.cosa = (sqrt(0.3183098861837907 * FOpid_RL_B.sinc) *
+      FOpid_RL_B.cosb = (sqrt(0.3183098861837907 * FOpid_RL_B.cosa) *
                          FOpid_RL_B.Product[1] - FOpid_RL_X.vg_p1_CSTATE[0]) /
-        FOpid_RL_B.sinc;
-      FOpid_RL_B.w_g[0] = FOpid_RL_B.cosa;
+        FOpid_RL_B.cosa;
+      FOpid_RL_B.w_g[0] = FOpid_RL_B.cosb;
 
       /* Product: '<S64>/w ' incorporates:
        *  Gain: '<S64>/sqrt(3)'
@@ -2683,13 +2781,13 @@ void FOpid_RL::step()
        *  Product: '<S64>/Lvg//V '
        *  Sum: '<S64>/Sum1'
        */
-      FOpid_RL_B.w_e[0] = (FOpid_RL_B.cosa * FOpid_RL_B.sinc *
+      FOpid_RL_B.w_e[0] = (FOpid_RL_B.cosb * FOpid_RL_B.cosa *
                            1.7320508075688772 + (FOpid_RL_X.vg_p1_CSTATE[0] -
-        FOpid_RL_X.vgw_p2_CSTATE[0])) / FOpid_RL_B.sinc;
+        FOpid_RL_X.vgw_p2_CSTATE[0])) / FOpid_RL_B.cosa;
 
       /* Product: '<S64>/Lvg//V' */
-      FOpid_RL_B.sinc = FOpid_RL_B.rtb_CoordinateTransformationC_l /
-        FOpid_RL_B.sina;
+      FOpid_RL_B.cosa = FOpid_RL_B.rtb_CoordinateTransformationC_b /
+        FOpid_RL_B.sinb;
 
       /* Product: '<S64>/w' incorporates:
        *  Gain: '<S64>/(1//pi)'
@@ -2698,10 +2796,10 @@ void FOpid_RL::step()
        *  Sqrt: '<S64>/sqrt'
        *  Sum: '<S64>/Sum'
        */
-      FOpid_RL_B.cosa = (sqrt(0.3183098861837907 * FOpid_RL_B.sinc) *
+      FOpid_RL_B.cosb = (sqrt(0.3183098861837907 * FOpid_RL_B.cosa) *
                          FOpid_RL_B.Product[1] - FOpid_RL_X.vg_p1_CSTATE[1]) /
-        FOpid_RL_B.sinc;
-      FOpid_RL_B.w_g[1] = FOpid_RL_B.cosa;
+        FOpid_RL_B.cosa;
+      FOpid_RL_B.w_g[1] = FOpid_RL_B.cosb;
 
       /* Product: '<S64>/w ' incorporates:
        *  Gain: '<S64>/sqrt(3)'
@@ -2710,15 +2808,15 @@ void FOpid_RL::step()
        *  Product: '<S64>/Lvg//V '
        *  Sum: '<S64>/Sum1'
        */
-      FOpid_RL_B.w_e[1] = (FOpid_RL_B.cosa * FOpid_RL_B.sinc *
+      FOpid_RL_B.w_e[1] = (FOpid_RL_B.cosb * FOpid_RL_B.cosa *
                            1.7320508075688772 + (FOpid_RL_X.vg_p1_CSTATE[1] -
-        FOpid_RL_X.vgw_p2_CSTATE[1])) / FOpid_RL_B.sinc;
+        FOpid_RL_X.vgw_p2_CSTATE[1])) / FOpid_RL_B.cosa;
 
       /* Product: '<S64>/w 1' incorporates:
        *  Integrator: '<S64>/vgw_p2'
        */
       _mm_storeu_pd(&FOpid_RL_B.w1[0], _mm_mul_pd(_mm_set_pd
-        (FOpid_RL_B.rtb_CoordinateTransformationC_n, FOpid_RL_B.sinb),
+        (FOpid_RL_B.rtb_CoordinateTransformationC_h, FOpid_RL_B.sinc),
         _mm_loadu_pd(&FOpid_RL_X.vgw_p2_CSTATE[0])));
     }
 
@@ -2745,67 +2843,67 @@ void FOpid_RL::step()
        *  Product: '<S62>/vg//V'
        */
       _mm_storeu_pd(&FOpid_RL_B.w_d[0], _mm_mul_pd(_mm_sub_pd(_mm_div_pd
-        (_mm_loadu_pd(&FOpid_RL_B.w1[0]), _mm_set1_pd(FOpid_RL_B.sina)),
+        (_mm_loadu_pd(&FOpid_RL_B.w1[0]), _mm_set1_pd(FOpid_RL_B.sinb)),
         _mm_loadu_pd(&FOpid_RL_X.rgw_p_CSTATE[0])), _mm_div_pd(_mm_set1_pd
-        (1.0471975511965976 * FOpid_RL_B.sina), _mm_set1_pd
+        (1.0471975511965976 * FOpid_RL_B.sinb), _mm_set1_pd
         (FOpid_RL_ConstB.UnitConversion_n))));
     }
 
     /* End of Outputs for SubSystem: '<S49>/Hrgw' */
 
     /* Angle2Dcm: '<S33>/Rotation Angles to Direction Cosine Matrix' */
-    FOpid_RL_B.rtb_CoordinateTransformationC_l = cos(FOpid_RL_B.x[6]);
-    FOpid_RL_B.sinc = sin(FOpid_RL_B.x[6]);
-    FOpid_RL_B.cosa = -sin(FOpid_RL_B.x[6]);
-    FOpid_RL_B.cosb = cos(FOpid_RL_B.x[6]);
+    FOpid_RL_B.rtb_CoordinateTransformationC_b = cos(FOpid_RL_B.x[6]);
+    FOpid_RL_B.cosa = sin(FOpid_RL_B.x[6]);
+    FOpid_RL_B.cosb = -sin(FOpid_RL_B.x[6]);
+    FOpid_RL_B.cosc = cos(FOpid_RL_B.x[6]);
     FOpid_RL_B.FA_b_idx_0 = cos(FOpid_RL_B.x[7]);
     FOpid_RL_B.u2 = -sin(FOpid_RL_B.x[7]);
-    FOpid_RL_B.cosc = sin(FOpid_RL_B.x[7]);
+    FOpid_RL_B.CL_w_IGE = sin(FOpid_RL_B.x[7]);
     FOpid_RL_B.CL_h_IGE = cos(FOpid_RL_B.x[7]);
     FOpid_RL_B.CD_iw_IGE = cos(FOpid_RL_B.x[8]);
     FOpid_RL_B.CD_ih_IGE = sin(FOpid_RL_B.x[8]);
     FOpid_RL_B.u2_deg = -sin(FOpid_RL_B.x[8]);
     FOpid_RL_B.FA_b_idx_1 = cos(FOpid_RL_B.x[8]);
-    FOpid_RL_B.Ltot = 0.0 * FOpid_RL_B.cosc + FOpid_RL_B.FA_b_idx_0;
+    FOpid_RL_B.Ltot = 0.0 * FOpid_RL_B.CL_w_IGE + FOpid_RL_B.FA_b_idx_0;
     FOpid_RL_B.CQ = 0.0 * FOpid_RL_B.CL_h_IGE + FOpid_RL_B.u2;
     FOpid_RL_B.FA_b_idx_2 = FOpid_RL_B.CD_iw_IGE * 0.0;
     FOpid_RL_B.Cl = 0.0 * FOpid_RL_B.FA_b_idx_0;
     FOpid_RL_B.FA_b_idx_0 = (FOpid_RL_B.Cl + FOpid_RL_B.FA_b_idx_2) +
-      FOpid_RL_B.CD_ih_IGE * FOpid_RL_B.cosc;
+      FOpid_RL_B.CD_ih_IGE * FOpid_RL_B.CL_w_IGE;
     FOpid_RL_B.CD_iw_IGE += FOpid_RL_B.CD_ih_IGE * 0.0;
     FOpid_RL_B.u2 *= 0.0;
     FOpid_RL_B.CD_ih_IGE = (FOpid_RL_B.u2 + FOpid_RL_B.FA_b_idx_2) +
       FOpid_RL_B.CD_ih_IGE * FOpid_RL_B.CL_h_IGE;
     FOpid_RL_B.FA_b_idx_2 = FOpid_RL_B.u2_deg * 0.0;
-    FOpid_RL_B.cosc = (FOpid_RL_B.Cl + FOpid_RL_B.FA_b_idx_2) + FOpid_RL_B.cosc *
-      FOpid_RL_B.FA_b_idx_1;
+    FOpid_RL_B.CL_w_IGE = (FOpid_RL_B.Cl + FOpid_RL_B.FA_b_idx_2) +
+      FOpid_RL_B.CL_w_IGE * FOpid_RL_B.FA_b_idx_1;
     FOpid_RL_B.u2_deg += FOpid_RL_B.FA_b_idx_1 * 0.0;
     FOpid_RL_B.CL_h_IGE = (FOpid_RL_B.u2 + FOpid_RL_B.FA_b_idx_2) +
       FOpid_RL_B.FA_b_idx_1 * FOpid_RL_B.CL_h_IGE;
     FOpid_RL_B.FA_b_idx_1 = FOpid_RL_B.CQ * 0.0;
     FOpid_RL_B.RotationAnglestoDirectionCo[0] = (FOpid_RL_B.Ltot *
-      FOpid_RL_B.rtb_CoordinateTransformationC_l + 0.0 * FOpid_RL_B.cosa) +
+      FOpid_RL_B.rtb_CoordinateTransformationC_b + 0.0 * FOpid_RL_B.cosb) +
       FOpid_RL_B.FA_b_idx_1;
     FOpid_RL_B.FA_b_idx_2 = FOpid_RL_B.CD_ih_IGE * 0.0;
     FOpid_RL_B.RotationAnglestoDirectionCo[1] =
-      (FOpid_RL_B.rtb_CoordinateTransformationC_l * FOpid_RL_B.FA_b_idx_0 +
-       FOpid_RL_B.cosa * FOpid_RL_B.CD_iw_IGE) + FOpid_RL_B.FA_b_idx_2;
+      (FOpid_RL_B.rtb_CoordinateTransformationC_b * FOpid_RL_B.FA_b_idx_0 +
+       FOpid_RL_B.cosb * FOpid_RL_B.CD_iw_IGE) + FOpid_RL_B.FA_b_idx_2;
     FOpid_RL_B.Cl = FOpid_RL_B.CL_h_IGE * 0.0;
     FOpid_RL_B.RotationAnglestoDirectionCo[2] =
-      (FOpid_RL_B.rtb_CoordinateTransformationC_l * FOpid_RL_B.cosc +
-       FOpid_RL_B.cosa * FOpid_RL_B.u2_deg) + FOpid_RL_B.Cl;
+      (FOpid_RL_B.rtb_CoordinateTransformationC_b * FOpid_RL_B.CL_w_IGE +
+       FOpid_RL_B.cosb * FOpid_RL_B.u2_deg) + FOpid_RL_B.Cl;
     FOpid_RL_B.RotationAnglestoDirectionCo[3] = (FOpid_RL_B.Ltot *
-      FOpid_RL_B.sinc + 0.0 * FOpid_RL_B.cosb) + FOpid_RL_B.FA_b_idx_1;
-    FOpid_RL_B.RotationAnglestoDirectionCo[4] = (FOpid_RL_B.sinc *
-      FOpid_RL_B.FA_b_idx_0 + FOpid_RL_B.CD_iw_IGE * FOpid_RL_B.cosb) +
+      FOpid_RL_B.cosa + 0.0 * FOpid_RL_B.cosc) + FOpid_RL_B.FA_b_idx_1;
+    FOpid_RL_B.RotationAnglestoDirectionCo[4] = (FOpid_RL_B.cosa *
+      FOpid_RL_B.FA_b_idx_0 + FOpid_RL_B.CD_iw_IGE * FOpid_RL_B.cosc) +
       FOpid_RL_B.FA_b_idx_2;
-    FOpid_RL_B.RotationAnglestoDirectionCo[5] = (FOpid_RL_B.sinc *
-      FOpid_RL_B.cosc + FOpid_RL_B.cosb * FOpid_RL_B.u2_deg) + FOpid_RL_B.Cl;
+    FOpid_RL_B.RotationAnglestoDirectionCo[5] = (FOpid_RL_B.cosa *
+      FOpid_RL_B.CL_w_IGE + FOpid_RL_B.cosc * FOpid_RL_B.u2_deg) + FOpid_RL_B.Cl;
     FOpid_RL_B.RotationAnglestoDirectionCo[6] = FOpid_RL_B.Ltot * 0.0 +
       FOpid_RL_B.CQ;
     FOpid_RL_B.RotationAnglestoDirectionCo[7] = (FOpid_RL_B.FA_b_idx_0 * 0.0 +
       FOpid_RL_B.CD_iw_IGE * 0.0) + FOpid_RL_B.CD_ih_IGE;
-    FOpid_RL_B.RotationAnglestoDirectionCo[8] = (FOpid_RL_B.cosc * 0.0 +
+    FOpid_RL_B.RotationAnglestoDirectionCo[8] = (FOpid_RL_B.CL_w_IGE * 0.0 +
       FOpid_RL_B.u2_deg * 0.0) + FOpid_RL_B.CL_h_IGE;
 
     /* If: '<S54>/if Height < Max low altitude  elseif Height > Min isotropic altitude ' incorporates:
@@ -2823,9 +2921,9 @@ void FOpid_RL::step()
      */
     rtPrevAction = FOpid_RL_DW.ifHeightMaxlowaltitudeelseifHei;
     if (rtsiIsModeUpdateTimeStep(&(&FOpid_RL_M)->solverInfo)) {
-      if (FOpid_RL_B.Saturation2 <= 1000.0) {
+      if (FOpid_RL_B.rtb_CoordinateTransformationC_l <= 1000.0) {
         rtAction = 0;
-      } else if (FOpid_RL_B.Saturation2 >= 2000.0) {
+      } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l >= 2000.0) {
         rtAction = 1;
       } else {
         rtAction = 2;
@@ -2850,14 +2948,14 @@ void FOpid_RL::step()
       FOpid_RL_B.Reshape1_b[2] = FOpid_RL_B.w_d[0];
 
       /* Trigonometry: '<S75>/Trigonometric Function1' */
-      FOpid_RL_B.rtb_CoordinateTransformationC_l = sin
+      FOpid_RL_B.rtb_CoordinateTransformationC_b = sin
         (FOpid_RL_ConstB.UnitConversion);
-      FOpid_RL_B.sinc = cos(FOpid_RL_ConstB.UnitConversion);
+      FOpid_RL_B.cosa = cos(FOpid_RL_ConstB.UnitConversion);
       _mm_storeu_pd(&FOpid_RL_B.Reshape1_b[0], _mm_add_pd(_mm_mul_pd(_mm_set_pd
-        (FOpid_RL_B.rtb_CoordinateTransformationC_l, FOpid_RL_B.sigma_w[0]),
-        _mm_set_pd(FOpid_RL_B.sigma_w[0], FOpid_RL_B.sinc)), _mm_mul_pd
+        (FOpid_RL_B.rtb_CoordinateTransformationC_b, FOpid_RL_B.sigma_w[0]),
+        _mm_set_pd(FOpid_RL_B.sigma_w[0], FOpid_RL_B.cosa)), _mm_mul_pd
         (_mm_mul_pd(_mm_set_pd(FOpid_RL_B.UnaryMinus[0],
-        FOpid_RL_B.rtb_CoordinateTransformationC_l), _mm_set_pd(FOpid_RL_B.sinc,
+        FOpid_RL_B.rtb_CoordinateTransformationC_b), _mm_set_pd(FOpid_RL_B.cosa,
         FOpid_RL_B.UnaryMinus[0])), _mm_set_pd(1.0, -1.0))));
 
       /* Product: '<S74>/Product' incorporates:
@@ -2868,23 +2966,23 @@ void FOpid_RL::step()
        *  Reshape: '<S74>/Reshape1'
        *  Sum: '<S75>/Sum'
        */
-      FOpid_RL_B.rtb_CoordinateTransformationC_l = 0.0;
-      FOpid_RL_B.sinc = 0.0;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.0;
       FOpid_RL_B.cosa = 0.0;
+      FOpid_RL_B.cosb = 0.0;
       for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 3; FOpid_RL_B.i++) {
-        _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
+        _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
           (&FOpid_RL_B.RotationAnglestoDirectionCo[3 * FOpid_RL_B.i]),
           _mm_set1_pd(FOpid_RL_B.Reshape1_b[FOpid_RL_B.i])), _mm_set_pd
-          (FOpid_RL_B.sinc, FOpid_RL_B.rtb_CoordinateTransformationC_l)));
-        FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_B.dv1[0];
-        FOpid_RL_B.sinc = FOpid_RL_B.dv1[1];
-        FOpid_RL_B.cosa += FOpid_RL_B.RotationAnglestoDirectionCo[3 *
+          (FOpid_RL_B.cosa, FOpid_RL_B.rtb_CoordinateTransformationC_b)));
+        FOpid_RL_B.rtb_CoordinateTransformationC_b = FOpid_RL_B.dv2[0];
+        FOpid_RL_B.cosa = FOpid_RL_B.dv2[1];
+        FOpid_RL_B.cosb += FOpid_RL_B.RotationAnglestoDirectionCo[3 *
           FOpid_RL_B.i + 2] * FOpid_RL_B.Reshape1_b[FOpid_RL_B.i];
       }
 
-      FOpid_RL_B.wbe_b[2] = FOpid_RL_B.cosa;
-      FOpid_RL_B.wbe_b[1] = FOpid_RL_B.sinc;
-      FOpid_RL_B.wbe_b[0] = FOpid_RL_B.rtb_CoordinateTransformationC_l;
+      FOpid_RL_B.wbe_b[2] = FOpid_RL_B.cosb;
+      FOpid_RL_B.wbe_b[1] = FOpid_RL_B.cosa;
+      FOpid_RL_B.wbe_b[0] = FOpid_RL_B.rtb_CoordinateTransformationC_b;
 
       /* End of Product: '<S74>/Product' */
       /* End of Outputs for SubSystem: '<S54>/Low altitude  rates' */
@@ -2907,14 +3005,14 @@ void FOpid_RL::step()
        *  ActionPort: '<S68>/Action Port'
        */
       /* Trigonometry: '<S73>/Trigonometric Function' */
-      FOpid_RL_B.rtb_CoordinateTransformationC_l = sin
+      FOpid_RL_B.rtb_CoordinateTransformationC_b = sin
         (FOpid_RL_ConstB.UnitConversion);
-      FOpid_RL_B.sinc = cos(FOpid_RL_ConstB.UnitConversion);
+      FOpid_RL_B.cosa = cos(FOpid_RL_ConstB.UnitConversion);
       _mm_storeu_pd(&FOpid_RL_B.wbe_b[0], _mm_add_pd(_mm_mul_pd(_mm_set_pd
-        (FOpid_RL_B.rtb_CoordinateTransformationC_l, FOpid_RL_B.sigma_w[0]),
-        _mm_set_pd(FOpid_RL_B.sigma_w[0], FOpid_RL_B.sinc)), _mm_mul_pd
+        (FOpid_RL_B.rtb_CoordinateTransformationC_b, FOpid_RL_B.sigma_w[0]),
+        _mm_set_pd(FOpid_RL_B.sigma_w[0], FOpid_RL_B.cosa)), _mm_mul_pd
         (_mm_mul_pd(_mm_set_pd(FOpid_RL_B.UnaryMinus[0],
-        FOpid_RL_B.rtb_CoordinateTransformationC_l), _mm_set_pd(FOpid_RL_B.sinc,
+        FOpid_RL_B.rtb_CoordinateTransformationC_b), _mm_set_pd(FOpid_RL_B.cosa,
         FOpid_RL_B.UnaryMinus[0])), _mm_set_pd(1.0, -1.0))));
 
       /* SignalConversion generated from: '<S72>/Vector Concatenate' incorporates:
@@ -2929,28 +3027,28 @@ void FOpid_RL::step()
        *  Reshape: '<S72>/Reshape'
        *  Reshape: '<S72>/Reshape1'
        */
-      FOpid_RL_B.rtb_CoordinateTransformationC_l = 0.0;
-      FOpid_RL_B.sinc = 0.0;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.0;
       FOpid_RL_B.cosa = 0.0;
+      FOpid_RL_B.cosb = 0.0;
       for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 3; FOpid_RL_B.i++) {
-        _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
+        _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
           (&FOpid_RL_B.RotationAnglestoDirectionCo[3 * FOpid_RL_B.i]),
           _mm_set1_pd(FOpid_RL_B.wbe_b[FOpid_RL_B.i])), _mm_set_pd
-          (FOpid_RL_B.sinc, FOpid_RL_B.rtb_CoordinateTransformationC_l)));
-        FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_B.dv1[0];
-        FOpid_RL_B.sinc = FOpid_RL_B.dv1[1];
-        FOpid_RL_B.cosa += FOpid_RL_B.RotationAnglestoDirectionCo[3 *
+          (FOpid_RL_B.cosa, FOpid_RL_B.rtb_CoordinateTransformationC_b)));
+        FOpid_RL_B.rtb_CoordinateTransformationC_b = FOpid_RL_B.dv2[0];
+        FOpid_RL_B.cosa = FOpid_RL_B.dv2[1];
+        FOpid_RL_B.cosb += FOpid_RL_B.RotationAnglestoDirectionCo[3 *
           FOpid_RL_B.i + 2] * FOpid_RL_B.wbe_b[FOpid_RL_B.i];
       }
 
-      FOpid_RL_B.Reshape1_b[2] = FOpid_RL_B.cosa;
-      FOpid_RL_B.Reshape1_b[1] = FOpid_RL_B.sinc;
-      FOpid_RL_B.Reshape1_b[0] = FOpid_RL_B.rtb_CoordinateTransformationC_l;
+      FOpid_RL_B.Reshape1_b[2] = FOpid_RL_B.cosb;
+      FOpid_RL_B.Reshape1_b[1] = FOpid_RL_B.cosa;
+      FOpid_RL_B.Reshape1_b[0] = FOpid_RL_B.rtb_CoordinateTransformationC_b;
       _mm_storeu_pd(&FOpid_RL_B.wbe_b[0], _mm_add_pd(_mm_div_pd(_mm_mul_pd
         (_mm_sub_pd(_mm_set_pd(FOpid_RL_B.UnaryMinus[1], FOpid_RL_B.sigma_w[1]),
                     _mm_loadu_pd(&FOpid_RL_B.Reshape1_b[0])), _mm_sub_pd
-         (_mm_set1_pd(FOpid_RL_B.Saturation2), _mm_set1_pd(1000.0))),
-        _mm_set1_pd(FOpid_RL_ConstB.Sum_a)), _mm_loadu_pd
+         (_mm_set1_pd(FOpid_RL_B.rtb_CoordinateTransformationC_l), _mm_set1_pd
+          (1000.0))), _mm_set1_pd(FOpid_RL_ConstB.Sum_a)), _mm_loadu_pd
         (&FOpid_RL_B.Reshape1_b[0])));
 
       /* Sum: '<S68>/Sum3' incorporates:
@@ -2961,9 +3059,9 @@ void FOpid_RL::step()
        *  Sum: '<S68>/Sum1'
        *  Sum: '<S68>/Sum2'
        */
-      FOpid_RL_B.wbe_b[2] = (FOpid_RL_B.w_d[1] - FOpid_RL_B.cosa) *
-        (FOpid_RL_B.Saturation2 - 1000.0) / FOpid_RL_ConstB.Sum_a +
-        FOpid_RL_B.cosa;
+      FOpid_RL_B.wbe_b[2] = (FOpid_RL_B.w_d[1] - FOpid_RL_B.cosb) *
+        (FOpid_RL_B.rtb_CoordinateTransformationC_l - 1000.0) /
+        FOpid_RL_ConstB.Sum_a + FOpid_RL_B.cosb;
 
       /* End of Outputs for SubSystem: '<S54>/Interpolate  rates' */
       break;
@@ -2999,7 +3097,7 @@ void FOpid_RL::step()
     /* End of Switch: '<S33>/Switch1' */
 
     /* TransferFcn: '<S33>/Transfer Fcn1' */
-    FOpid_RL_B.rtb_CoordinateTransformationC_l = -0.0003571 *
+    FOpid_RL_B.rtb_CoordinateTransformationC_b = -0.0003571 *
       FOpid_RL_X.TransferFcn1_CSTATE + 0.03571 * FOpid_RL_B.Output;
     if (tmp_0) {
       /* MATLABSystem: '<S46>/SourceBlock' */
@@ -3017,7 +3115,7 @@ void FOpid_RL::step()
      *  Constant: '<S33>/Constant4'
      */
     if (!(FOpid_RL_B.EnabledSubsystem_p.In1.data != 0.0)) {
-      FOpid_RL_B.rtb_CoordinateTransformationC_l = 0.0;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.0;
     }
 
     /* End of Switch: '<S33>/Switch3' */
@@ -3025,7 +3123,7 @@ void FOpid_RL::step()
     /* Sum: '<S33>/SumOLA1' */
     FOpid_RL_B.SumOLA1[0] = FOpid_RL_B.wbe_b[0];
     FOpid_RL_B.SumOLA1[1] = FOpid_RL_B.wbe_b[1] +
-      FOpid_RL_B.rtb_CoordinateTransformationC_l;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b;
     FOpid_RL_B.SumOLA1[2] = FOpid_RL_B.wbe_b[2];
 
     /* Outputs for Enabled SubSystem: '<S50>/Hugw(s)' incorporates:
@@ -3044,9 +3142,9 @@ void FOpid_RL::step()
 
     if (FOpid_RL_DW.Hugws_MODE) {
       /* Product: '<S63>/Lug//V' */
-      FOpid_RL_B.rtb_CoordinateTransformationC_b /= FOpid_RL_B.sina;
-      FOpid_RL_B.rtb_CoordinateTransformationC_l =
-        FOpid_RL_ConstB.UnitConversion_c / FOpid_RL_B.sina;
+      FOpid_RL_B.sina /= FOpid_RL_B.sinb;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b =
+        FOpid_RL_ConstB.UnitConversion_c / FOpid_RL_B.sinb;
 
       /* Product: '<S63>/w' incorporates:
        *  Gain: '<S63>/(2//pi)'
@@ -3056,19 +3154,17 @@ void FOpid_RL::step()
        */
       _mm_storeu_pd(&FOpid_RL_B.w_n[0], _mm_div_pd(_mm_sub_pd(_mm_mul_pd
         (_mm_set_pd(sqrt(0.6366197723675814 *
-                         FOpid_RL_B.rtb_CoordinateTransformationC_l), sqrt
-                    (0.6366197723675814 *
-                     FOpid_RL_B.rtb_CoordinateTransformationC_b)), _mm_set1_pd
+                         FOpid_RL_B.rtb_CoordinateTransformationC_b), sqrt
+                    (0.6366197723675814 * FOpid_RL_B.sina)), _mm_set1_pd
          (FOpid_RL_B.Product[0])), _mm_loadu_pd(&FOpid_RL_X.ug_p_CSTATE[0])),
-        _mm_set_pd(FOpid_RL_B.rtb_CoordinateTransformationC_l,
-                   FOpid_RL_B.rtb_CoordinateTransformationC_b)));
+        _mm_set_pd(FOpid_RL_B.rtb_CoordinateTransformationC_b, FOpid_RL_B.sina)));
 
       /* Product: '<S63>/w1' incorporates:
        *  Integrator: '<S63>/ug_p'
        */
       _mm_storeu_pd(&FOpid_RL_B.w1_c[0], _mm_mul_pd(_mm_loadu_pd
         (&FOpid_RL_X.ug_p_CSTATE[0]), _mm_set_pd
-        (FOpid_RL_B.rtb_CoordinateTransformationC_n, FOpid_RL_B.sinb)));
+        (FOpid_RL_B.rtb_CoordinateTransformationC_h, FOpid_RL_B.sinc)));
     }
 
     /* End of Outputs for SubSystem: '<S50>/Hugw(s)' */
@@ -3088,9 +3184,9 @@ void FOpid_RL::step()
      */
     rtPrevAction = FOpid_RL_DW.ifHeightMaxlowaltitudeelseifH_k;
     if (rtsiIsModeUpdateTimeStep(&(&FOpid_RL_M)->solverInfo)) {
-      if (FOpid_RL_B.Saturation2 <= 1000.0) {
+      if (FOpid_RL_B.rtb_CoordinateTransformationC_l <= 1000.0) {
         rtAction = 0;
-      } else if (FOpid_RL_B.Saturation2 >= 2000.0) {
+      } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l >= 2000.0) {
         rtAction = 1;
       } else {
         rtAction = 2;
@@ -3115,16 +3211,18 @@ void FOpid_RL::step()
       FOpid_RL_B.Reshape1_b[2] = FOpid_RL_B.LwgV1[0];
 
       /* Trigonometry: '<S83>/Trigonometric Function' */
-      FOpid_RL_B.Saturation2 = sin(FOpid_RL_ConstB.UnitConversion);
-      FOpid_RL_B.rtb_CoordinateTransformationC_n = cos
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = sin
+        (FOpid_RL_ConstB.UnitConversion);
+      FOpid_RL_B.rtb_CoordinateTransformationC_h = cos
         (FOpid_RL_ConstB.UnitConversion);
       _mm_storeu_pd(&FOpid_RL_B.Reshape1_b[0], _mm_add_pd(_mm_mul_pd(_mm_set_pd
-        (FOpid_RL_B.Saturation2, FOpid_RL_B.w1_c[0]), _mm_set_pd
-        (FOpid_RL_B.w1_c[0], FOpid_RL_B.rtb_CoordinateTransformationC_n)),
-        _mm_mul_pd(_mm_mul_pd(_mm_set_pd(FOpid_RL_B.w1[0],
-        FOpid_RL_B.Saturation2), _mm_set_pd
-        (FOpid_RL_B.rtb_CoordinateTransformationC_n, FOpid_RL_B.w1[0])),
-                   _mm_set_pd(1.0, -1.0))));
+        (FOpid_RL_B.rtb_CoordinateTransformationC_l, FOpid_RL_B.w1_c[0]),
+        _mm_set_pd(FOpid_RL_B.w1_c[0],
+                   FOpid_RL_B.rtb_CoordinateTransformationC_h)), _mm_mul_pd
+        (_mm_mul_pd(_mm_set_pd(FOpid_RL_B.w1[0],
+        FOpid_RL_B.rtb_CoordinateTransformationC_l), _mm_set_pd
+                    (FOpid_RL_B.rtb_CoordinateTransformationC_h, FOpid_RL_B.w1[0])),
+         _mm_set_pd(1.0, -1.0))));
 
       /* Product: '<S82>/Product' incorporates:
        *  Angle2Dcm: '<S33>/Rotation Angles to Direction Cosine Matrix'
@@ -3134,23 +3232,23 @@ void FOpid_RL::step()
        *  Reshape: '<S82>/Reshape1'
        *  Sum: '<S83>/Sum'
        */
-      FOpid_RL_B.rtb_CoordinateTransformationC_l = 0.0;
-      FOpid_RL_B.sinc = 0.0;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.0;
       FOpid_RL_B.cosa = 0.0;
+      FOpid_RL_B.cosb = 0.0;
       for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 3; FOpid_RL_B.i++) {
-        _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
+        _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
           (&FOpid_RL_B.RotationAnglestoDirectionCo[3 * FOpid_RL_B.i]),
           _mm_set1_pd(FOpid_RL_B.Reshape1_b[FOpid_RL_B.i])), _mm_set_pd
-          (FOpid_RL_B.sinc, FOpid_RL_B.rtb_CoordinateTransformationC_l)));
-        FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_B.dv1[0];
-        FOpid_RL_B.sinc = FOpid_RL_B.dv1[1];
-        FOpid_RL_B.cosa += FOpid_RL_B.RotationAnglestoDirectionCo[3 *
+          (FOpid_RL_B.cosa, FOpid_RL_B.rtb_CoordinateTransformationC_b)));
+        FOpid_RL_B.rtb_CoordinateTransformationC_b = FOpid_RL_B.dv2[0];
+        FOpid_RL_B.cosa = FOpid_RL_B.dv2[1];
+        FOpid_RL_B.cosb += FOpid_RL_B.RotationAnglestoDirectionCo[3 *
           FOpid_RL_B.i + 2] * FOpid_RL_B.Reshape1_b[FOpid_RL_B.i];
       }
 
-      FOpid_RL_B.wbe_b[2] = FOpid_RL_B.cosa;
-      FOpid_RL_B.wbe_b[1] = FOpid_RL_B.sinc;
-      FOpid_RL_B.wbe_b[0] = FOpid_RL_B.rtb_CoordinateTransformationC_l;
+      FOpid_RL_B.wbe_b[2] = FOpid_RL_B.cosb;
+      FOpid_RL_B.wbe_b[1] = FOpid_RL_B.cosa;
+      FOpid_RL_B.wbe_b[0] = FOpid_RL_B.rtb_CoordinateTransformationC_b;
 
       /* End of Product: '<S82>/Product' */
       /* End of Outputs for SubSystem: '<S55>/Low altitude  velocities' */
@@ -3173,16 +3271,16 @@ void FOpid_RL::step()
        *  ActionPort: '<S76>/Action Port'
        */
       /* Trigonometry: '<S81>/Trigonometric Function' */
-      FOpid_RL_B.rtb_CoordinateTransformationC_n = sin
+      FOpid_RL_B.rtb_CoordinateTransformationC_h = sin
         (FOpid_RL_ConstB.UnitConversion);
       FOpid_RL_B.rtb_CoordinateTransformationC_b = cos
         (FOpid_RL_ConstB.UnitConversion);
       _mm_storeu_pd(&FOpid_RL_B.wbe_b[0], _mm_add_pd(_mm_mul_pd(_mm_set_pd
-        (FOpid_RL_B.rtb_CoordinateTransformationC_n, FOpid_RL_B.w1_c[0]),
+        (FOpid_RL_B.rtb_CoordinateTransformationC_h, FOpid_RL_B.w1_c[0]),
         _mm_set_pd(FOpid_RL_B.w1_c[0],
                    FOpid_RL_B.rtb_CoordinateTransformationC_b)), _mm_mul_pd
         (_mm_mul_pd(_mm_set_pd(FOpid_RL_B.w1[0],
-        FOpid_RL_B.rtb_CoordinateTransformationC_n), _mm_set_pd
+        FOpid_RL_B.rtb_CoordinateTransformationC_h), _mm_set_pd
                     (FOpid_RL_B.rtb_CoordinateTransformationC_b, FOpid_RL_B.w1[0])),
          _mm_set_pd(1.0, -1.0))));
 
@@ -3198,28 +3296,29 @@ void FOpid_RL::step()
        *  Reshape: '<S80>/Reshape'
        *  Reshape: '<S80>/Reshape1'
        */
-      FOpid_RL_B.rtb_CoordinateTransformationC_l = 0.0;
-      FOpid_RL_B.sinc = 0.0;
+      FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.0;
       FOpid_RL_B.cosa = 0.0;
+      FOpid_RL_B.cosb = 0.0;
       for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 3; FOpid_RL_B.i++) {
-        _mm_storeu_pd(&FOpid_RL_B.dv1[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
+        _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_loadu_pd
           (&FOpid_RL_B.RotationAnglestoDirectionCo[3 * FOpid_RL_B.i]),
           _mm_set1_pd(FOpid_RL_B.wbe_b[FOpid_RL_B.i])), _mm_set_pd
-          (FOpid_RL_B.sinc, FOpid_RL_B.rtb_CoordinateTransformationC_l)));
-        FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_B.dv1[0];
-        FOpid_RL_B.sinc = FOpid_RL_B.dv1[1];
-        FOpid_RL_B.cosa += FOpid_RL_B.RotationAnglestoDirectionCo[3 *
+          (FOpid_RL_B.cosa, FOpid_RL_B.rtb_CoordinateTransformationC_b)));
+        FOpid_RL_B.rtb_CoordinateTransformationC_b = FOpid_RL_B.dv2[0];
+        FOpid_RL_B.cosa = FOpid_RL_B.dv2[1];
+        FOpid_RL_B.cosb += FOpid_RL_B.RotationAnglestoDirectionCo[3 *
           FOpid_RL_B.i + 2] * FOpid_RL_B.wbe_b[FOpid_RL_B.i];
       }
 
-      FOpid_RL_B.Reshape1_b[2] = FOpid_RL_B.cosa;
-      FOpid_RL_B.Reshape1_b[1] = FOpid_RL_B.sinc;
-      FOpid_RL_B.Reshape1_b[0] = FOpid_RL_B.rtb_CoordinateTransformationC_l;
+      FOpid_RL_B.Reshape1_b[2] = FOpid_RL_B.cosb;
+      FOpid_RL_B.Reshape1_b[1] = FOpid_RL_B.cosa;
+      FOpid_RL_B.Reshape1_b[0] = FOpid_RL_B.rtb_CoordinateTransformationC_b;
       _mm_storeu_pd(&FOpid_RL_B.wbe_b[0], _mm_add_pd(_mm_div_pd(_mm_mul_pd
         (_mm_sub_pd(_mm_set_pd(FOpid_RL_B.w1[1], FOpid_RL_B.w1_c[1]),
                     _mm_loadu_pd(&FOpid_RL_B.Reshape1_b[0])), _mm_sub_pd
-         (_mm_set1_pd(FOpid_RL_B.Saturation2), _mm_set1_pd(1000.0))),
-        _mm_set1_pd(FOpid_RL_ConstB.Sum)), _mm_loadu_pd(&FOpid_RL_B.Reshape1_b[0])));
+         (_mm_set1_pd(FOpid_RL_B.rtb_CoordinateTransformationC_l), _mm_set1_pd
+          (1000.0))), _mm_set1_pd(FOpid_RL_ConstB.Sum)), _mm_loadu_pd
+        (&FOpid_RL_B.Reshape1_b[0])));
 
       /* Sum: '<S76>/Sum3' incorporates:
        *  Constant: '<S76>/max_height_low'
@@ -3229,9 +3328,9 @@ void FOpid_RL::step()
        *  Sum: '<S76>/Sum1'
        *  Sum: '<S76>/Sum2'
        */
-      FOpid_RL_B.wbe_b[2] = (FOpid_RL_B.LwgV1[1] - FOpid_RL_B.cosa) *
-        (FOpid_RL_B.Saturation2 - 1000.0) / FOpid_RL_ConstB.Sum +
-        FOpid_RL_B.cosa;
+      FOpid_RL_B.wbe_b[2] = (FOpid_RL_B.LwgV1[1] - FOpid_RL_B.cosb) *
+        (FOpid_RL_B.rtb_CoordinateTransformationC_l - 1000.0) /
+        FOpid_RL_ConstB.Sum + FOpid_RL_B.cosb;
 
       /* End of Outputs for SubSystem: '<S55>/Interpolate  velocities' */
       break;
@@ -3287,16 +3386,16 @@ void FOpid_RL::step()
      *  TransferFcn: '<S33>/Transfer Fcn'
      */
     if (FOpid_RL_B.EnabledSubsystem_k.In1.data != 0.0) {
-      FOpid_RL_B.sinb = 0.5303 * FOpid_RL_X.TransferFcn_CSTATE[0] + 0.0 *
+      FOpid_RL_B.sinc = 0.5303 * FOpid_RL_X.TransferFcn_CSTATE[0] + 0.0 *
         FOpid_RL_X.TransferFcn_CSTATE[1];
     } else {
-      FOpid_RL_B.sinb = 0.0;
+      FOpid_RL_B.sinc = 0.0;
     }
 
     /* Sum: '<S33>/SumOLA' incorporates:
      *  Switch: '<S33>/Switch2'
      */
-    FOpid_RL_B.SumOLA[1] = FOpid_RL_B.wbe_b[1] + FOpid_RL_B.sinb;
+    FOpid_RL_B.SumOLA[1] = FOpid_RL_B.wbe_b[1] + FOpid_RL_B.sinc;
     FOpid_RL_B.SumOLA[2] = FOpid_RL_B.wbe_b[2];
 
     /* Product: '<S33>/Product2' incorporates:
@@ -3325,9 +3424,363 @@ void FOpid_RL::step()
 
     /* Product: '<S33>/Divide1' */
     FOpid_RL_B.loadtorque = FOpid_RL_B.powerdemand / FOpid_RL_ConstB.motorspeed;
+    if (tmp_0) {
+      /* Outputs for Enabled SubSystem: '<Root>/Subsystem-AlturaFOPID_RL' incorporates:
+       *  EnablePort: '<S36>/Enable'
+       */
+      if (FOpid_RL_B.RelayEnableFlight > 0) {
+        /* MATLAB Function: '<S36>/MATLAB Function' incorporates:
+         *  UnitDelay: '<Root>/Unit Delay4'
+         */
+        if (!FOpid_RL_DW.init_done_not_empty) {
+          FOpid_RL_DW.init_done_not_empty = true;
+          FOpid_RL_DW.ema_h = fabs(FOpid_RL_DW.UnitDelay9_DSTATE);
+        }
 
-    /* Sum: '<Root>/Sum1' */
-    FOpid_RL_B.Sum1 = FOpid_RL_B.RateLimitertheta_sp - FOpid_RL_B.x[7];
+        FOpid_RL_B.TmpSignalConversionAtSFunct[0] =
+          FOpid_RL_DW.UnitDelay9_DSTATE;
+        FOpid_RL_B.TmpSignalConversionAtSFunct[1] = FOpid_RL_DW.eh_buf[0];
+        FOpid_RL_B.TmpSignalConversionAtSFunct[2] = FOpid_RL_DW.eh_buf[1];
+        FOpid_RL_B.TmpSignalConversionAtSFunct[3] = FOpid_RL_DW.eh_buf[2];
+        FOpid_RL_B.TmpSignalConversionAtSFunct[4] = FOpid_RL_DW.eh_buf[3];
+        for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 5; FOpid_RL_B.i++) {
+          FOpid_RL_DW.eh_buf[FOpid_RL_B.i] =
+            FOpid_RL_B.TmpSignalConversionAtSFunct[FOpid_RL_B.i];
+        }
+
+        FOpid_RL_B.rtb_CoordinateTransformationC_l = tanh
+          (FOpid_RL_DW.UnitDelay9_DSTATE * 2.5);
+        FOpid_RL_B.rtb_CoordinateTransformationC_h = tanh((FOpid_RL_DW.eh_buf[0]
+          - FOpid_RL_DW.eh_buf[1]) * 100.0 * 0.4);
+        FOpid_RL_B.rtb_CoordinateTransformationC_b = tanh(FOpid_RL_DW.uh_prev /
+          0.15);
+        FOpid_RL_B.sina = 0.0;
+        FOpid_RL_B.sinc = 0.0;
+        for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 7; FOpid_RL_B.i++) {
+          _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_sub_pd(_mm_set_pd
+            (FOpid_RL_B.rtb_CoordinateTransformationC_h,
+             FOpid_RL_B.rtb_CoordinateTransformationC_l), _mm_set1_pd
+            (b_2[FOpid_RL_B.i])));
+          FOpid_RL_B.sinb = FOpid_RL_B.rtb_CoordinateTransformationC_b -
+            b_2[FOpid_RL_B.i];
+          FOpid_RL_B.sinb = exp(-((FOpid_RL_B.dv2[0] * FOpid_RL_B.dv2[0] +
+            FOpid_RL_B.dv2[1] * FOpid_RL_B.dv2[1]) + FOpid_RL_B.sinb *
+            FOpid_RL_B.sinb) * 1.0204081632653064);
+          FOpid_RL_B.phi[FOpid_RL_B.i] = FOpid_RL_B.sinb;
+          FOpid_RL_B.sina += FOpid_RL_B.sinb * FOpid_RL_B.sinb;
+          FOpid_RL_B.sinc += FOpid_RL_DW.Wi_h[FOpid_RL_B.i] * FOpid_RL_B.sinb;
+        }
+
+        FOpid_RL_B.rtb_CoordinateTransformationC_l = sqrt(FOpid_RL_B.sina);
+        FOpid_RL_B.rtb_CoordinateTransformationC_h =
+          FOpid_RL_DW.UnitDelay4_DSTATE - FOpid_RL_B.sinc;
+        if (fabs(FOpid_RL_B.rtb_CoordinateTransformationC_h) > 0.002) {
+          FOpid_RL_B.Vd2 = 0.03 * FOpid_RL_B.rtb_CoordinateTransformationC_h;
+          for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 7; FOpid_RL_B.i++) {
+            FOpid_RL_B.rtb_CoordinateTransformationC_h =
+              FOpid_RL_DW.Wi_h[FOpid_RL_B.i];
+            FOpid_RL_B.rtb_CoordinateTransformationC_h = (FOpid_RL_B.Vd2 *
+              FOpid_RL_B.phi[FOpid_RL_B.i] +
+              FOpid_RL_B.rtb_CoordinateTransformationC_h) - 0.004 *
+              FOpid_RL_B.rtb_CoordinateTransformationC_h;
+            FOpid_RL_DW.Wi_h[FOpid_RL_B.i] =
+              FOpid_RL_B.rtb_CoordinateTransformationC_h;
+            if (FOpid_RL_B.rtb_CoordinateTransformationC_h > 2.0) {
+              FOpid_RL_B.rtb_CoordinateTransformationC_h = 2.0;
+              FOpid_RL_DW.Wi_h[FOpid_RL_B.i] = 2.0;
+            }
+
+            if (FOpid_RL_B.rtb_CoordinateTransformationC_h < -2.0) {
+              FOpid_RL_DW.Wi_h[FOpid_RL_B.i] = -2.0;
+            }
+          }
+        }
+
+        FOpid_RL_B.sinc = 0.0;
+        for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 7; FOpid_RL_B.i++) {
+          FOpid_RL_B.sinc += FOpid_RL_DW.Wi_h[FOpid_RL_B.i] *
+            FOpid_RL_B.phi[FOpid_RL_B.i];
+        }
+
+        FOpid_RL_B.Vd2 = fabs(FOpid_RL_B.sinc);
+        FOpid_RL_B.rtb_CoordinateTransformationC_h = FOpid_RL_B.Vd2 + 0.08;
+        if (FOpid_RL_B.Vd2 + 0.08 > 1.2) {
+          FOpid_RL_B.rtb_CoordinateTransformationC_h = 1.2;
+        }
+
+        FOpid_RL_DW.jhat_h = 0.95 * FOpid_RL_DW.jhat_h + 0.05 *
+          FOpid_RL_B.rtb_CoordinateTransformationC_h;
+        FOpid_RL_B.rtb_CoordinateTransformationC_h = fabs
+          (FOpid_RL_DW.UnitDelay9_DSTATE);
+        FOpid_RL_DW.ema_h = 0.995 * FOpid_RL_DW.ema_h + 0.005 *
+          FOpid_RL_B.rtb_CoordinateTransformationC_h;
+        if (FOpid_RL_DW.ema_h >= 0.001) {
+          FOpid_RL_B.sinc = FOpid_RL_DW.ema_h;
+        } else {
+          FOpid_RL_B.sinc = 0.001;
+        }
+
+        if ((FOpid_RL_B.rtb_CoordinateTransformationC_h > 1.8 * FOpid_RL_B.sinc)
+            && (FOpid_RL_B.rtb_CoordinateTransformationC_h > 0.02)) {
+          FOpid_RL_DW.bad_h++;
+        } else if (FOpid_RL_DW.bad_h - 1.0 >= 0.0) {
+          FOpid_RL_DW.bad_h--;
+        } else {
+          FOpid_RL_DW.bad_h = 0.0;
+        }
+
+        if (FOpid_RL_DW.bad_h > 40.0) {
+          FOpid_RL_DW.freeze_h = true;
+          for (FOpid_RL_B.i = 0; FOpid_RL_B.i <= 32; FOpid_RL_B.i += 2) {
+            _mm_storeu_pd(&FOpid_RL_DW.Wc_h[FOpid_RL_B.i], _mm_mul_pd
+                          (_mm_set1_pd(0.98), _mm_loadu_pd
+                           (&FOpid_RL_DW.Wc_h[FOpid_RL_B.i])));
+          }
+
+          FOpid_RL_DW.Wc_h[34] *= 0.98;
+        } else {
+          FOpid_RL_DW.freeze_h = (!(FOpid_RL_DW.bad_h == 0.0) &&
+            FOpid_RL_DW.freeze_h);
+        }
+
+        for (FOpid_RL_B.RelayEnableFlight = 0; FOpid_RL_B.RelayEnableFlight < 5;
+             FOpid_RL_B.RelayEnableFlight++) {
+          FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.0;
+          for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 7; FOpid_RL_B.i++) {
+            FOpid_RL_B.rtb_CoordinateTransformationC_b += FOpid_RL_DW.Wc_h[7 *
+              FOpid_RL_B.RelayEnableFlight + FOpid_RL_B.i] *
+              FOpid_RL_B.phi[FOpid_RL_B.i];
+          }
+
+          FOpid_RL_B.TmpSignalConversionAtSFunct[FOpid_RL_B.RelayEnableFlight] =
+            FOpid_RL_B.rtb_CoordinateTransformationC_b;
+          FOpid_RL_B.sens[FOpid_RL_B.RelayEnableFlight] =
+            lim_p[FOpid_RL_B.RelayEnableFlight] * tanh
+            (FOpid_RL_B.rtb_CoordinateTransformationC_b) +
+            base_p[FOpid_RL_B.RelayEnableFlight];
+        }
+
+        FOpid_RL_B.rtb_CoordinateTransformationC_b = FOpid_RL_B.sens[0];
+        if (FOpid_RL_B.sens[0] < 0.05) {
+          FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.05;
+        }
+
+        if (FOpid_RL_B.rtb_CoordinateTransformationC_b > 0.33) {
+          FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.33;
+        }
+
+        FOpid_RL_B.sina = FOpid_RL_B.sens[1];
+        if (FOpid_RL_B.sens[1] < 0.0) {
+          FOpid_RL_B.sina = 0.0;
+        }
+
+        if (FOpid_RL_B.sina > 0.07) {
+          FOpid_RL_B.sina = 0.07;
+        }
+
+        FOpid_RL_B.sinb = FOpid_RL_B.sens[2];
+        if (FOpid_RL_B.sens[2] < 0.0) {
+          FOpid_RL_B.sinb = 0.0;
+        }
+
+        if (FOpid_RL_B.sinb > 0.11) {
+          FOpid_RL_B.sinb = 0.11;
+        }
+
+        FOpid_RL_B.sinc = FOpid_RL_B.sens[3];
+        if (FOpid_RL_B.sens[3] < 0.45) {
+          FOpid_RL_B.sinc = 0.45;
+        }
+
+        if (FOpid_RL_B.sinc > 1.15) {
+          FOpid_RL_B.sinc = 1.15;
+        }
+
+        FOpid_RL_B.cosa = FOpid_RL_B.sens[4];
+        if (FOpid_RL_B.sens[4] < 0.4) {
+          FOpid_RL_B.cosa = 0.4;
+        }
+
+        if (FOpid_RL_B.cosa > 1.05) {
+          FOpid_RL_B.cosa = 1.05;
+        }
+
+        if ((fabs(FOpid_RL_B.cosa - FOpid_RL_DW.mu_h_prev) > 0.0001) || (fabs
+             (FOpid_RL_B.sinc - FOpid_RL_DW.lam_h_prev) > 0.0001)) {
+          for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 5; FOpid_RL_B.i++) {
+            FOpid_RL_DW.cD_h[FOpid_RL_B.i] = 0.0;
+            FOpid_RL_DW.cI_h[FOpid_RL_B.i] = 0.0;
+          }
+
+          FOpid_RL_DW.cD_h[0] = 1.0;
+          FOpid_RL_DW.cD_h[1] = (1.0 - (FOpid_RL_B.cosa + 1.0)) *
+            FOpid_RL_DW.cD_h[0];
+          FOpid_RL_DW.cD_h[2] = (1.0 - (FOpid_RL_B.cosa + 1.0) / 2.0) *
+            FOpid_RL_DW.cD_h[1];
+          FOpid_RL_DW.cD_h[3] = (1.0 - (FOpid_RL_B.cosa + 1.0) / 3.0) *
+            FOpid_RL_DW.cD_h[2];
+          FOpid_RL_DW.cD_h[4] = (1.0 - (FOpid_RL_B.cosa + 1.0) / 4.0) *
+            FOpid_RL_DW.cD_h[3];
+          FOpid_RL_DW.cI_h[0] = 1.0;
+          FOpid_RL_DW.cI_h[1] = (1.0 - (1.0 - (FOpid_RL_B.sinc - 1.0))) *
+            FOpid_RL_DW.cI_h[0];
+          FOpid_RL_DW.cI_h[2] = (1.0 - (1.0 - (FOpid_RL_B.sinc - 1.0)) / 2.0) *
+            FOpid_RL_DW.cI_h[1];
+          FOpid_RL_DW.cI_h[3] = (1.0 - (1.0 - (FOpid_RL_B.sinc - 1.0)) / 3.0) *
+            FOpid_RL_DW.cI_h[2];
+          FOpid_RL_DW.cI_h[4] = (1.0 - (1.0 - (FOpid_RL_B.sinc - 1.0)) / 4.0) *
+            FOpid_RL_DW.cI_h[3];
+          FOpid_RL_DW.Ts_pow_h[0] = FOpid_RL_rt_powd_snf(0.01, -FOpid_RL_B.cosa);
+          FOpid_RL_DW.Ts_pow_h[1] = FOpid_RL_rt_powd_snf(0.01, FOpid_RL_B.sinc);
+          FOpid_RL_DW.mu_h_prev = FOpid_RL_B.cosa;
+          FOpid_RL_DW.lam_h_prev = FOpid_RL_B.sinc;
+        }
+
+        FOpid_RL_B.sinc = 0.0;
+        FOpid_RL_B.cosa = 0.0;
+        for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 5; FOpid_RL_B.i++) {
+          _mm_storeu_pd(&FOpid_RL_B.dv2[0], _mm_add_pd(_mm_mul_pd(_mm_set_pd
+            (FOpid_RL_DW.cI_h[FOpid_RL_B.i], FOpid_RL_DW.cD_h[FOpid_RL_B.i]),
+            _mm_set1_pd(FOpid_RL_DW.eh_buf[FOpid_RL_B.i])), _mm_set_pd
+            (FOpid_RL_B.cosa, FOpid_RL_B.sinc)));
+          FOpid_RL_B.sinc = FOpid_RL_B.dv2[0];
+          FOpid_RL_B.cosa = FOpid_RL_B.dv2[1];
+        }
+
+        FOpid_RL_B.sinc *= FOpid_RL_DW.Ts_pow_h[0];
+        if (FOpid_RL_B.sinc > 6.0) {
+          FOpid_RL_B.sinc = 6.0;
+        }
+
+        if (FOpid_RL_B.sinc < -6.0) {
+          FOpid_RL_B.sinc = -6.0;
+        }
+
+        FOpid_RL_B.cosb = FOpid_RL_DW.UnitDelay9_DSTATE * 0.01;
+        FOpid_RL_DW.int_eh += FOpid_RL_B.cosb;
+        if (FOpid_RL_DW.int_eh > 0.6) {
+          FOpid_RL_DW.int_eh = 0.6;
+        }
+
+        if (FOpid_RL_DW.int_eh < -0.6) {
+          FOpid_RL_DW.int_eh = -0.6;
+        }
+
+        if (((FOpid_RL_DW.uh_prev >= 0.147) && (FOpid_RL_DW.UnitDelay9_DSTATE >
+              0.0)) || ((FOpid_RL_DW.uh_prev <= -0.147) &&
+                        (FOpid_RL_DW.UnitDelay9_DSTATE < 0.0))) {
+          FOpid_RL_DW.int_eh -= FOpid_RL_B.cosb;
+        }
+
+        FOpid_RL_B.cosa = 0.2 * FOpid_RL_B.cosa * FOpid_RL_DW.Ts_pow_h[1] + 0.8 *
+          FOpid_RL_DW.int_eh;
+        FOpid_RL_DW.uh_prev = (FOpid_RL_B.rtb_CoordinateTransformationC_b *
+          FOpid_RL_DW.UnitDelay9_DSTATE + FOpid_RL_B.sina * FOpid_RL_B.cosa) +
+          FOpid_RL_B.sinb * FOpid_RL_B.sinc;
+        if (FOpid_RL_DW.uh_prev > 0.15) {
+          FOpid_RL_DW.uh_prev = 0.15;
+        } else if (FOpid_RL_DW.uh_prev < -0.15) {
+          FOpid_RL_DW.uh_prev = -0.15;
+        }
+
+        if (!FOpid_RL_DW.freeze_h) {
+          FOpid_RL_B.sens[0] = FOpid_RL_DW.UnitDelay9_DSTATE;
+          FOpid_RL_B.sens[1] = FOpid_RL_B.cosa;
+          FOpid_RL_B.sens[2] = FOpid_RL_B.sinc;
+          FOpid_RL_B.sens[3] = FOpid_RL_B.cosa * -4.595219855134923 * 0.05 *
+            FOpid_RL_B.sina;
+          FOpid_RL_B.sens[4] = -FOpid_RL_B.sinc * -4.595219855134923 * 0.05 *
+            FOpid_RL_B.sinb;
+          for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 5; FOpid_RL_B.i++) {
+            FOpid_RL_B.rtb_CoordinateTransformationC_b = tanh
+              (FOpid_RL_B.TmpSignalConversionAtSFunct[FOpid_RL_B.i]);
+            FOpid_RL_B.TmpSignalConversionAtSFunct[FOpid_RL_B.i] =
+              FOpid_RL_B.rtb_CoordinateTransformationC_b;
+            FOpid_RL_B.dtanh[FOpid_RL_B.i] = 1.0 -
+              FOpid_RL_B.rtb_CoordinateTransformationC_b *
+              FOpid_RL_B.rtb_CoordinateTransformationC_b;
+          }
+
+          FOpid_RL_B.rtb_CoordinateTransformationC_b =
+            FOpid_RL_DW.UnitDelay9_DSTATE;
+          if (FOpid_RL_B.rtb_CoordinateTransformationC_h < 0.004) {
+            FOpid_RL_B.rtb_CoordinateTransformationC_b = 0.0;
+          }
+
+          for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 5; FOpid_RL_B.i++) {
+            FOpid_RL_B.rtb_CoordinateTransformationC_h =
+              FOpid_RL_B.rtb_CoordinateTransformationC_b * FOpid_RL_DW.jhat_h *
+              FOpid_RL_B.sens[FOpid_RL_B.i] * lim_p[FOpid_RL_B.i] *
+              FOpid_RL_B.dtanh[FOpid_RL_B.i] /
+              (FOpid_RL_B.rtb_CoordinateTransformationC_l + 0.001);
+            if (FOpid_RL_B.rtb_CoordinateTransformationC_h > 1.0) {
+              FOpid_RL_B.rtb_CoordinateTransformationC_h = 1.0;
+            }
+
+            if (FOpid_RL_B.rtb_CoordinateTransformationC_h < -1.0) {
+              FOpid_RL_B.rtb_CoordinateTransformationC_h = -1.0;
+            }
+
+            FOpid_RL_B.CD_ih_IGE = d[FOpid_RL_B.i] *
+              FOpid_RL_B.rtb_CoordinateTransformationC_h;
+            for (FOpid_RL_B.RelayEnableFlight = 0; FOpid_RL_B.RelayEnableFlight <
+                 7; FOpid_RL_B.RelayEnableFlight++) {
+              FOpid_RL_B.Wc_h_tmp = 7 * FOpid_RL_B.i +
+                FOpid_RL_B.RelayEnableFlight;
+              FOpid_RL_B.rtb_CoordinateTransformationC_h =
+                FOpid_RL_DW.Wc_h[FOpid_RL_B.Wc_h_tmp];
+              FOpid_RL_B.rtb_CoordinateTransformationC_h = (FOpid_RL_B.CD_ih_IGE
+                * FOpid_RL_B.phi[FOpid_RL_B.RelayEnableFlight] +
+                FOpid_RL_B.rtb_CoordinateTransformationC_h) - 0.008 *
+                FOpid_RL_B.rtb_CoordinateTransformationC_h;
+              FOpid_RL_DW.Wc_h[FOpid_RL_B.Wc_h_tmp] =
+                FOpid_RL_B.rtb_CoordinateTransformationC_h;
+              if (FOpid_RL_B.rtb_CoordinateTransformationC_h > 2.0) {
+                FOpid_RL_B.rtb_CoordinateTransformationC_h = 2.0;
+                FOpid_RL_DW.Wc_h[FOpid_RL_B.Wc_h_tmp] = 2.0;
+              }
+
+              if (FOpid_RL_B.rtb_CoordinateTransformationC_h < -2.0) {
+                FOpid_RL_DW.Wc_h[FOpid_RL_B.Wc_h_tmp] = -2.0;
+              }
+            }
+          }
+        }
+
+        FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_DW.uh_prev -
+          FOpid_RL_DW.UnitDelay6_DSTATE;
+        FOpid_RL_B.TmpSignalConversionAtSFunct[0] =
+          FOpid_RL_B.rtb_CoordinateTransformationC_l;
+        FOpid_RL_B.TmpSignalConversionAtSFunct[1] = FOpid_RL_DW.ep_buf[0];
+        FOpid_RL_B.TmpSignalConversionAtSFunct[2] = FOpid_RL_DW.ep_buf[1];
+        FOpid_RL_B.TmpSignalConversionAtSFunct[3] = FOpid_RL_DW.ep_buf[2];
+        FOpid_RL_B.TmpSignalConversionAtSFunct[4] = FOpid_RL_DW.ep_buf[3];
+        for (FOpid_RL_B.i = 0; FOpid_RL_B.i < 5; FOpid_RL_B.i++) {
+          FOpid_RL_DW.ep_buf[FOpid_RL_B.i] =
+            FOpid_RL_B.TmpSignalConversionAtSFunct[FOpid_RL_B.i];
+        }
+
+        if (FOpid_RL_DW.ema_p == 0.0) {
+          FOpid_RL_DW.ema_p = fabs(FOpid_RL_B.rtb_CoordinateTransformationC_l);
+        }
+
+        FOpid_RL_step_fast(FOpid_RL_B.rtb_CoordinateTransformationC_l,
+                           FOpid_RL_DW.UnitDelay6_DSTATE, FOpid_RL_DW.up_prev,
+                           FOpid_RL_DW.ep_buf, &FOpid_RL_DW.int_ep,
+                           FOpid_RL_DW.Wc_p, FOpid_RL_DW.Wi_p, e, f,
+                           &FOpid_RL_DW.jhat_p, &FOpid_RL_DW.freeze_p,
+                           &FOpid_RL_DW.ema_p, &FOpid_RL_DW.bad_p,
+                           FOpid_RL_DW.cD_p, FOpid_RL_DW.cI_p,
+                           &FOpid_RL_DW.lam_p_prev, &FOpid_RL_DW.mu_p_prev,
+                           FOpid_RL_DW.Ts_pow_p, &FOpid_RL_B.u_elev,
+                           FOpid_RL_B.sens);
+        FOpid_RL_DW.up_prev = FOpid_RL_B.u_elev;
+
+        /* End of MATLAB Function: '<S36>/MATLAB Function' */
+      }
+
+      /* End of Outputs for SubSystem: '<Root>/Subsystem-AlturaFOPID_RL' */
+    }
 
     /* Sum: '<Root>/Sum2' */
     FOpid_RL_B.Sum2 = FOpid_RL_B.Switch3 - FOpid_RL_B.GainZ;
@@ -3464,34 +3917,36 @@ void FOpid_RL::step()
     }
 
     if (FOpid_RL_X.IntegratorSecondOrderLimited_CS[0] < -0.3490658503988659) {
-      FOpid_RL_B.sinb = -0.3490658503988659;
+      FOpid_RL_B.sinc = -0.3490658503988659;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited_CS[0] >
                0.2617993877991494) {
-      FOpid_RL_B.sinb = 0.2617993877991494;
+      FOpid_RL_B.sinc = 0.2617993877991494;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited_CS[0];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited_CS[0];
     }
 
     /* Sum: '<S22>/Sum3' incorporates:
      *  SecondOrderIntegrator: '<S22>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Saturation2 = FOpid_RL_ConstB.Demandlimits - FOpid_RL_B.sinb;
+    FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_ConstB.Demandlimits -
+      FOpid_RL_B.sinc;
 
     /* Saturate: '<S22>/rate limit*2*zeta//wn' */
-    if (FOpid_RL_B.Saturation2 > 1.0471975511965976) {
-      FOpid_RL_B.Saturation2 = 1.0471975511965976;
-    } else if (FOpid_RL_B.Saturation2 < -1.0471975511965976) {
-      FOpid_RL_B.Saturation2 = -1.0471975511965976;
+    if (FOpid_RL_B.rtb_CoordinateTransformationC_l > 1.0471975511965976) {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = 1.0471975511965976;
+    } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < -1.0471975511965976)
+    {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = -1.0471975511965976;
     }
 
     /* SecondOrderIntegrator: '<S22>/Integrator, Second-Order Limited' */
     if (FOpid_RL_X.IntegratorSecondOrderLimited_CS[1] < -1.7453292519943295) {
-      FOpid_RL_B.sinb = -1.7453292519943295;
+      FOpid_RL_B.sinc = -1.7453292519943295;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited_CS[1] >
                1.7453292519943295) {
-      FOpid_RL_B.sinb = 1.7453292519943295;
+      FOpid_RL_B.sinc = 1.7453292519943295;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited_CS[1];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited_CS[1];
     }
 
     /* Sum: '<S22>/Sum2' incorporates:
@@ -3499,7 +3954,8 @@ void FOpid_RL::step()
      *  Saturate: '<S22>/rate limit*2*zeta//wn'
      *  SecondOrderIntegrator: '<S22>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Sum2_j = FOpid_RL_B.Saturation2 - 0.6 * FOpid_RL_B.sinb;
+    FOpid_RL_B.Sum2_j = FOpid_RL_B.rtb_CoordinateTransformationC_l - 0.6 *
+      FOpid_RL_B.sinc;
 
     /* SecondOrderIntegrator: '<S23>/Integrator, Second-Order Limited' */
     if (rtsiIsModeUpdateTimeStep(&(&FOpid_RL_M)->solverInfo)) {
@@ -3632,34 +4088,36 @@ void FOpid_RL::step()
     }
 
     if (FOpid_RL_X.IntegratorSecondOrderLimited__n[0] < -0.3490658503988659) {
-      FOpid_RL_B.sinb = -0.3490658503988659;
+      FOpid_RL_B.sinc = -0.3490658503988659;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited__n[0] >
                0.3490658503988659) {
-      FOpid_RL_B.sinb = 0.3490658503988659;
+      FOpid_RL_B.sinc = 0.3490658503988659;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited__n[0];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited__n[0];
     }
 
     /* Sum: '<S23>/Sum3' incorporates:
      *  SecondOrderIntegrator: '<S23>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Saturation2 = FOpid_RL_ConstB.Demandlimits_c - FOpid_RL_B.sinb;
+    FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_ConstB.Demandlimits_c
+      - FOpid_RL_B.sinc;
 
     /* Saturate: '<S23>/rate limit*2*zeta//wn' */
-    if (FOpid_RL_B.Saturation2 > 5.235987755982988) {
-      FOpid_RL_B.Saturation2 = 5.235987755982988;
-    } else if (FOpid_RL_B.Saturation2 < -5.235987755982988) {
-      FOpid_RL_B.Saturation2 = -5.235987755982988;
+    if (FOpid_RL_B.rtb_CoordinateTransformationC_l > 5.235987755982988) {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = 5.235987755982988;
+    } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < -5.235987755982988)
+    {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = -5.235987755982988;
     }
 
     /* SecondOrderIntegrator: '<S23>/Integrator, Second-Order Limited' */
     if (FOpid_RL_X.IntegratorSecondOrderLimited__n[1] < -8.726646259971647) {
-      FOpid_RL_B.sinb = -8.726646259971647;
+      FOpid_RL_B.sinc = -8.726646259971647;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited__n[1] > 8.726646259971647)
     {
-      FOpid_RL_B.sinb = 8.726646259971647;
+      FOpid_RL_B.sinc = 8.726646259971647;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited__n[1];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited__n[1];
     }
 
     /* Sum: '<S23>/Sum2' incorporates:
@@ -3667,7 +4125,8 @@ void FOpid_RL::step()
      *  Saturate: '<S23>/rate limit*2*zeta//wn'
      *  SecondOrderIntegrator: '<S23>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Sum2_f = FOpid_RL_B.Saturation2 - 0.6 * FOpid_RL_B.sinb;
+    FOpid_RL_B.Sum2_f = FOpid_RL_B.rtb_CoordinateTransformationC_l - 0.6 *
+      FOpid_RL_B.sinc;
 
     /* SecondOrderIntegrator: '<S24>/Integrator, Second-Order Limited' */
     if (rtsiIsModeUpdateTimeStep(&(&FOpid_RL_M)->solverInfo)) {
@@ -3800,34 +4259,36 @@ void FOpid_RL::step()
     }
 
     if (FOpid_RL_X.IntegratorSecondOrderLimited__a[0] < -0.2617993877991494) {
-      FOpid_RL_B.sinb = -0.2617993877991494;
+      FOpid_RL_B.sinc = -0.2617993877991494;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited__a[0] >
                0.2617993877991494) {
-      FOpid_RL_B.sinb = 0.2617993877991494;
+      FOpid_RL_B.sinc = 0.2617993877991494;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited__a[0];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited__a[0];
     }
 
     /* Sum: '<S24>/Sum3' incorporates:
      *  SecondOrderIntegrator: '<S24>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Saturation2 = FOpid_RL_ConstB.Demandlimits_n - FOpid_RL_B.sinb;
+    FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_ConstB.Demandlimits_n
+      - FOpid_RL_B.sinc;
 
     /* Saturate: '<S24>/rate limit*2*zeta//wn' */
-    if (FOpid_RL_B.Saturation2 > 5.235987755982988) {
-      FOpid_RL_B.Saturation2 = 5.235987755982988;
-    } else if (FOpid_RL_B.Saturation2 < -5.235987755982988) {
-      FOpid_RL_B.Saturation2 = -5.235987755982988;
+    if (FOpid_RL_B.rtb_CoordinateTransformationC_l > 5.235987755982988) {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = 5.235987755982988;
+    } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < -5.235987755982988)
+    {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = -5.235987755982988;
     }
 
     /* SecondOrderIntegrator: '<S24>/Integrator, Second-Order Limited' */
     if (FOpid_RL_X.IntegratorSecondOrderLimited__a[1] < -8.726646259971647) {
-      FOpid_RL_B.sinb = -8.726646259971647;
+      FOpid_RL_B.sinc = -8.726646259971647;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited__a[1] > 8.726646259971647)
     {
-      FOpid_RL_B.sinb = 8.726646259971647;
+      FOpid_RL_B.sinc = 8.726646259971647;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited__a[1];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited__a[1];
     }
 
     /* Sum: '<S24>/Sum2' incorporates:
@@ -3835,7 +4296,8 @@ void FOpid_RL::step()
      *  Saturate: '<S24>/rate limit*2*zeta//wn'
      *  SecondOrderIntegrator: '<S24>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Sum2_b = FOpid_RL_B.Saturation2 - 0.6 * FOpid_RL_B.sinb;
+    FOpid_RL_B.Sum2_b = FOpid_RL_B.rtb_CoordinateTransformationC_l - 0.6 *
+      FOpid_RL_B.sinc;
 
     /* SecondOrderIntegrator: '<S25>/Integrator, Second-Order Limited' */
     if (rtsiIsModeUpdateTimeStep(&(&FOpid_RL_M)->solverInfo)) {
@@ -3960,33 +4422,35 @@ void FOpid_RL::step()
     }
 
     if (FOpid_RL_X.IntegratorSecondOrderLimited__i[0] < 0.0) {
-      FOpid_RL_B.sinb = 0.0;
+      FOpid_RL_B.sinc = 0.0;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited__i[0] > 100.0) {
-      FOpid_RL_B.sinb = 100.0;
+      FOpid_RL_B.sinc = 100.0;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited__i[0];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited__i[0];
     }
 
     /* Sum: '<S25>/Sum3' incorporates:
      *  SecondOrderIntegrator: '<S25>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Saturation2 = FOpid_RL_ConstB.Demandlimits_g - FOpid_RL_B.sinb;
+    FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_ConstB.Demandlimits_g
+      - FOpid_RL_B.sinc;
 
     /* Saturate: '<S25>/rate limit*2*zeta//wn' */
-    if (FOpid_RL_B.Saturation2 > 5.235987755982988) {
-      FOpid_RL_B.Saturation2 = 5.235987755982988;
-    } else if (FOpid_RL_B.Saturation2 < -5.235987755982988) {
-      FOpid_RL_B.Saturation2 = -5.235987755982988;
+    if (FOpid_RL_B.rtb_CoordinateTransformationC_l > 5.235987755982988) {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = 5.235987755982988;
+    } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < -5.235987755982988)
+    {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = -5.235987755982988;
     }
 
     /* SecondOrderIntegrator: '<S25>/Integrator, Second-Order Limited' */
     if (FOpid_RL_X.IntegratorSecondOrderLimited__i[1] < -8.726646259971647) {
-      FOpid_RL_B.sinb = -8.726646259971647;
+      FOpid_RL_B.sinc = -8.726646259971647;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited__i[1] > 8.726646259971647)
     {
-      FOpid_RL_B.sinb = 8.726646259971647;
+      FOpid_RL_B.sinc = 8.726646259971647;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited__i[1];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited__i[1];
     }
 
     /* Sum: '<S25>/Sum2' incorporates:
@@ -3994,7 +4458,8 @@ void FOpid_RL::step()
      *  Saturate: '<S25>/rate limit*2*zeta//wn'
      *  SecondOrderIntegrator: '<S25>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Sum2_jg = FOpid_RL_B.Saturation2 - 0.6 * FOpid_RL_B.sinb;
+    FOpid_RL_B.Sum2_jg = FOpid_RL_B.rtb_CoordinateTransformationC_l - 0.6 *
+      FOpid_RL_B.sinc;
 
     /* SecondOrderIntegrator: '<S26>/Integrator, Second-Order Limited' */
     if (rtsiIsModeUpdateTimeStep(&(&FOpid_RL_M)->solverInfo)) {
@@ -4119,33 +4584,35 @@ void FOpid_RL::step()
     }
 
     if (FOpid_RL_X.IntegratorSecondOrderLimited__f[0] < 0.0) {
-      FOpid_RL_B.sinb = 0.0;
+      FOpid_RL_B.sinc = 0.0;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited__f[0] > 100.0) {
-      FOpid_RL_B.sinb = 100.0;
+      FOpid_RL_B.sinc = 100.0;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited__f[0];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited__f[0];
     }
 
     /* Sum: '<S26>/Sum3' incorporates:
      *  SecondOrderIntegrator: '<S26>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Saturation2 = FOpid_RL_ConstB.Demandlimits_p - FOpid_RL_B.sinb;
+    FOpid_RL_B.rtb_CoordinateTransformationC_l = FOpid_RL_ConstB.Demandlimits_p
+      - FOpid_RL_B.sinc;
 
     /* Saturate: '<S26>/rate limit*2*zeta//wn' */
-    if (FOpid_RL_B.Saturation2 > 5.235987755982988) {
-      FOpid_RL_B.Saturation2 = 5.235987755982988;
-    } else if (FOpid_RL_B.Saturation2 < -5.235987755982988) {
-      FOpid_RL_B.Saturation2 = -5.235987755982988;
+    if (FOpid_RL_B.rtb_CoordinateTransformationC_l > 5.235987755982988) {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = 5.235987755982988;
+    } else if (FOpid_RL_B.rtb_CoordinateTransformationC_l < -5.235987755982988)
+    {
+      FOpid_RL_B.rtb_CoordinateTransformationC_l = -5.235987755982988;
     }
 
     /* SecondOrderIntegrator: '<S26>/Integrator, Second-Order Limited' */
     if (FOpid_RL_X.IntegratorSecondOrderLimited__f[1] < -8.726646259971647) {
-      FOpid_RL_B.sinb = -8.726646259971647;
+      FOpid_RL_B.sinc = -8.726646259971647;
     } else if (FOpid_RL_X.IntegratorSecondOrderLimited__f[1] > 8.726646259971647)
     {
-      FOpid_RL_B.sinb = 8.726646259971647;
+      FOpid_RL_B.sinc = 8.726646259971647;
     } else {
-      FOpid_RL_B.sinb = FOpid_RL_X.IntegratorSecondOrderLimited__f[1];
+      FOpid_RL_B.sinc = FOpid_RL_X.IntegratorSecondOrderLimited__f[1];
     }
 
     /* Sum: '<S26>/Sum2' incorporates:
@@ -4153,32 +4620,32 @@ void FOpid_RL::step()
      *  Saturate: '<S26>/rate limit*2*zeta//wn'
      *  SecondOrderIntegrator: '<S26>/Integrator, Second-Order Limited'
      */
-    FOpid_RL_B.Sum2_ba = FOpid_RL_B.Saturation2 - 0.6 * FOpid_RL_B.sinb;
+    FOpid_RL_B.Sum2_ba = FOpid_RL_B.rtb_CoordinateTransformationC_l - 0.6 *
+      FOpid_RL_B.sinc;
     if (tmp_0) {
       /* MATLAB Function: '<Root>/MATLAB Function1' */
       FOpid_RL_DW.init_done_not_empty_e = true;
-      FOpid_RL_B.rtb_UnitDelay_m[0] = 0.0;
-      memcpy(&FOpid_RL_B.rtb_UnitDelay_m[1], &FOpid_RL_DW.eh_buf_k[0], 14U *
-             sizeof(real_T));
-      memcpy(&FOpid_RL_DW.eh_buf_k[0], &FOpid_RL_B.rtb_UnitDelay_m[0], 15U *
-             sizeof(real_T));
-      FOpid_RL_B.rtb_UnitDelay_m[0] = 0.0;
-      memcpy(&FOpid_RL_B.rtb_UnitDelay_m[1], &FOpid_RL_DW.ep_buf_m[0], 14U *
-             sizeof(real_T));
-      memcpy(&FOpid_RL_DW.ep_buf_m[0], &FOpid_RL_B.rtb_UnitDelay_m[0], 15U *
-             sizeof(real_T));
+      FOpid_RL_B.dv[0] = 0.0;
+      memcpy(&FOpid_RL_B.dv[1], &FOpid_RL_DW.eh_buf_k[0], 14U * sizeof(real_T));
+      memcpy(&FOpid_RL_DW.eh_buf_k[0], &FOpid_RL_B.dv[0], 15U * sizeof(real_T));
+      FOpid_RL_B.dv[0] = 0.0;
+      memcpy(&FOpid_RL_B.dv[1], &FOpid_RL_DW.ep_buf_m[0], 14U * sizeof(real_T));
+      memcpy(&FOpid_RL_DW.ep_buf_m[0], &FOpid_RL_B.dv[0], 15U * sizeof(real_T));
       FOpid_RL_step_loop_rbf(0.0, 0.0, FOpid_RL_DW.uh_prev_k,
         FOpid_RL_DW.eh_buf_k, &FOpid_RL_DW.int_eh_i, FOpid_RL_DW.Wc_h_j,
-        FOpid_RL_DW.Wi_h_l, b_2, c, 1.0, 0.5, &FOpid_RL_DW.uh_prev_k,
+        FOpid_RL_DW.Wi_h_l, b_3, c, 1.0, 0.5, &FOpid_RL_DW.uh_prev_k,
         FOpid_RL_B.TmpSignalConversionAtSFunct);
       FOpid_RL_step_loop_rbf(0.0, 0.0, FOpid_RL_DW.up_prev_k,
         FOpid_RL_DW.ep_buf_m, &FOpid_RL_DW.int_ep_e, FOpid_RL_DW.Wc_p_g,
-        FOpid_RL_DW.Wi_p_a, d, e, -1.0, 0.35, &FOpid_RL_DW.up_prev_k,
+        FOpid_RL_DW.Wi_p_a, d_0, e_0, -1.0, 0.35, &FOpid_RL_DW.up_prev_k,
         FOpid_RL_B.TmpSignalConversionAtSFunct);
     }
 
     /* S-Function (sfun_tstart): '<S31>/startTime' */
     FOpid_RL_B.startTime = 0.0;
+
+    /* S-Function (sfun_tstart): '<S32>/startTime' */
+    FOpid_RL_B.startTime_m = 0.0;
   }
 
   if (rtmIsMajorTimeStep((&FOpid_RL_M))) {
@@ -4197,23 +4664,11 @@ void FOpid_RL::step()
       /* Update for UnitDelay: '<Root>/Unit Delay3' */
       FOpid_RL_DW.UnitDelay3_DSTATE = FOpid_RL_B.Switch3;
 
-      /* Update for UnitDelay: '<Root>/Unit Delay7' */
-      FOpid_RL_DW.UnitDelay7_DSTATE = FOpid_RL_B.u_h;
-
       /* Update for UnitDelay: '<Root>/Unit Delay2' */
       FOpid_RL_DW.UnitDelay2_DSTATE = FOpid_RL_B.Switch2;
 
-      /* Update for UnitDelay: '<Root>/Unit Delay' */
-      FOpid_RL_DW.UnitDelay_DSTATE = FOpid_RL_B.Sum2;
-
-      /* Update for UnitDelay: '<Root>/Unit Delay4' */
-      FOpid_RL_DW.UnitDelay4_DSTATE = FOpid_RL_B.GainZ;
-
-      /* Update for UnitDelay: '<Root>/Unit Delay5' */
-      FOpid_RL_DW.UnitDelay5_DSTATE = FOpid_RL_B.Sum1;
-
-      /* Update for UnitDelay: '<Root>/Unit Delay6' */
-      FOpid_RL_DW.UnitDelay6_DSTATE = FOpid_RL_B.x[7];
+      /* Update for UnitDelay: '<Root>/Unit Delay8' */
+      FOpid_RL_DW.UnitDelay8_DSTATE = FOpid_RL_B.u_elev;
 
       /* Update for RandomNumber: '<S59>/White Noise' */
       FOpid_RL_DW.NextOutput[0] = rt_nrand_Upu32_Yd_f_pw_snf
@@ -4258,6 +4713,15 @@ void FOpid_RL::step()
       /* Update for RandomNumber: '<S39>/White Noise' */
       FOpid_RL_DW.NextOutput_k = rt_nrand_Upu32_Yd_f_pw_snf
         (&FOpid_RL_DW.RandSeed_a);
+
+      /* Update for UnitDelay: '<Root>/Unit Delay9' */
+      FOpid_RL_DW.UnitDelay9_DSTATE = FOpid_RL_B.Sum2;
+
+      /* Update for UnitDelay: '<Root>/Unit Delay4' */
+      FOpid_RL_DW.UnitDelay4_DSTATE = FOpid_RL_B.GainZ;
+
+      /* Update for UnitDelay: '<Root>/Unit Delay6' */
+      FOpid_RL_DW.UnitDelay6_DSTATE = FOpid_RL_B.x[7];
     }
 
     /* Update for SecondOrderIntegrator: '<S22>/Integrator, Second-Order Limited' */
@@ -4817,10 +5281,10 @@ void FOpid_RL::initialize()
       (rtInf), (rtInf), (rtInf),
       FOpid_RL_DW.obj_o.QOSAvoidROSNamespaceConventions);
     for (i = 0; i < 18; i++) {
-      FOpid_RL_B.b_zeroDelimTopic_g[i] = b_zeroDelimTopic[i];
+      FOpid_RL_B.b_zeroDelimTopic_m[i] = b_zeroDelimTopic[i];
     }
 
-    Pub_FOpid_RL_697.createPublisher(&FOpid_RL_B.b_zeroDelimTopic_g[0],
+    Pub_FOpid_RL_697.createPublisher(&FOpid_RL_B.b_zeroDelimTopic_m[0],
       qos_profile);
     FOpid_RL_DW.obj_o.isSetupComplete = true;
 
@@ -5044,16 +5508,6 @@ void FOpid_RL::initialize()
 
     /* End of SystemInitialize for SubSystem: '<S35>/Enabled Subsystem' */
 
-    /* SystemInitialize for Enabled SubSystem: '<Root>/Subsystem-AlturaFOPID_RL' */
-    /* SystemInitialize for MATLAB Function: '<S36>/MATLAB Function' */
-    for (i = 0; i < 7; i++) {
-      FOpid_RL_DW.Wi_h[i] = 0.5;
-      FOpid_RL_DW.Wi_p[i] = -0.5;
-    }
-
-    /* End of SystemInitialize for MATLAB Function: '<S36>/MATLAB Function' */
-    /* End of SystemInitialize for SubSystem: '<Root>/Subsystem-AlturaFOPID_RL' */
-
     /* SystemInitialize for Enabled SubSystem: '<S49>/Hpgw' */
     /* InitializeConditions for Integrator: '<S60>/pgw_p' */
     FOpid_RL_X.pgw_p_CSTATE[0] = 0.0;
@@ -5153,13 +5607,29 @@ void FOpid_RL::initialize()
 
     /* End of SystemInitialize for SubSystem: '<S45>/Enabled Subsystem' */
 
-    /* SystemInitialize for MATLAB Function: '<Root>/MATLAB Function1' */
+    /* SystemInitialize for Enabled SubSystem: '<Root>/Subsystem-AlturaFOPID_RL' */
+    /* SystemInitialize for MATLAB Function: '<S36>/MATLAB Function' */
+    FOpid_RL_DW.jhat_h = 0.4;
+    FOpid_RL_DW.jhat_p = 0.4;
+    FOpid_RL_DW.lam_h_prev = -1.0;
+    FOpid_RL_DW.mu_h_prev = -1.0;
+    FOpid_RL_DW.lam_p_prev = -1.0;
+    FOpid_RL_DW.mu_p_prev = -1.0;
+    FOpid_RL_DW.Ts_pow_h[0] = 1.0;
+    FOpid_RL_DW.Ts_pow_p[0] = 1.0;
+    FOpid_RL_DW.Ts_pow_h[1] = 1.0;
+    FOpid_RL_DW.Ts_pow_p[1] = 1.0;
     for (i = 0; i < 7; i++) {
+      FOpid_RL_DW.Wi_h[i] = 0.4;
+      FOpid_RL_DW.Wi_p[i] = -0.4;
+
+      /* SystemInitialize for MATLAB Function: '<Root>/MATLAB Function1' */
       FOpid_RL_DW.Wi_h_l[i] = 0.5;
       FOpid_RL_DW.Wi_p_a[i] = -0.5;
     }
 
-    /* End of SystemInitialize for MATLAB Function: '<Root>/MATLAB Function1' */
+    /* End of SystemInitialize for MATLAB Function: '<S36>/MATLAB Function' */
+    /* End of SystemInitialize for SubSystem: '<Root>/Subsystem-AlturaFOPID_RL' */
 
     /* set "at time zero" to false */
     if (rtmIsFirstInitCond((&FOpid_RL_M))) {

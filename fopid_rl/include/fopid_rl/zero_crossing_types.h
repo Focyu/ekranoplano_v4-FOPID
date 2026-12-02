@@ -6,9 +6,9 @@
  *
  * Code generation for model "FOpid_RL".
  *
- * Model version              : 14.3
+ * Model version              : 14.4
  * Simulink Coder version : 26.2 (R2026b) 22-May-2026
- * C++ source code generated on : Tue Nov 24 12:04:19 2026
+ * C++ source code generated on : Wed Dec  2 08:42:40 2026
  *
  * Target selection: ert.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
